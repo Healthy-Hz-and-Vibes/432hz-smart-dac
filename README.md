@@ -1,9 +1,9 @@
 # 🎵 432 Hz Smart DAC Player (v10)
 
 > **👉 Open the Player directly:**
-> - **▶️ [Open 432 Hz Smart DAC Player (App)](https://walter-hz.github.io/432hz-smart-dac/app.html)**
-> - **🏠 [Website, Info & Downloads](https://walter-hz.github.io/432hz-smart-dac/)**
-> - **📖 [Full Guide & Background](https://walter-hz.github.io/432hz-smart-dac/uitleg.html)**
+> - **▶️ [Open 432 Hz Smart DAC Player (App)](https://healthy-hz-and-vibes.github.io/432hz-smart-dac/app.html)**
+> - **🏠 [Website, Info & Downloads](https://healthy-hz-and-vibes.github.io/432hz-smart-dac/)**
+> - **📖 [Full Guide & Background](https://healthy-hz-and-vibes.github.io/432hz-smart-dac/uitleg.html)**
 
 ---
 
