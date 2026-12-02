@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+  <title>432 Hz Smart DAC v10</title>
+</head>
+<body data-title-key="page_title_home">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="icon-192.png" alt="432 Hz DAC" />
+        <span>432 Hz Smart DAC</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-pill active" href="index.html" data-i18n="nav_home">🏠 Start &amp; Downloads</a>
+        <a class="nav-pill" href="app.html" data-i18n="nav_app">🎵 App voorbeeld</a>
+        <a class="nav-pill" href="uitleg.html" data-i18n="nav_guide">📖 Uitgebreide Uitleg</a>
+      </nav>
+      <div class="lang-switcher" role="group" aria-label="Language">
+        <span class="lang-icon" aria-hidden="true">🌐</span>
+        <button type="button" class="lang-btn" data-lang="en">🇬🇧 EN</button>
+        <button type="button" class="lang-btn" data-lang="de">🇩🇪 DE</button>
+        <button type="button" class="lang-btn" data-lang="fr">🇫🇷 FR</button>
+        <button type="button" class="lang-btn" data-lang="es">🇪🇸 ES</button>
+        <button type="button" class="lang-btn" data-lang="nl">🇳🇱 NL</button>
+        <button type="button" id="translateToggleBtn" class="translate-btn" data-i18n="btn_translate">🌍 Vertaal</button>
+        <div id="translatePopover" class="translate-popover">
+          <h4 data-i18n="tr_title"></h4>
+          <p data-i18n="tr_desc"></p>
+          <a id="globalTranslateWebBtn" class="btn btn-blue btn-sm" target="_blank" rel="noopener" href="#" data-i18n="tr_btn_web"></a>
+          <p id="globalTranslateLocalNote" style="margin-bottom:0;" data-i18n="tr_local_note"></p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero">
+      <div class="version-pill" data-i18n="hero_badge">✨ Versie 10 • Zuivere 432 Hz Editie • 100% Offline &amp; Gratis</div>
+      <h1 data-i18n="hero_title">432 Hz Smart DAC Speler</h1>
+      <p class="hero-lead" data-i18n="hero_lead"></p>
+
+      <div class="concise-box">
+        <strong data-i18n="concise_title">⚡ In het kort — wat maakt deze app bijzonder en uniek?</strong>
+        <div class="concise-grid">
+          <div class="concise-item">
+            <strong data-i18n="c1_title"></strong><br />
+            <span data-i18n="c1_desc"></span>
+          </div>
+          <div class="concise-item">
+            <strong data-i18n="c2_title"></strong><br />
+            <span data-i18n="c2_desc"></span>
+          </div>
+          <div class="concise-item">
+            <strong data-i18n="c3_title"></strong><br />
+            <span data-i18n="c3_desc"></span>
+          </div>
+          <div class="concise-item">
+            <strong data-i18n="c4_title"></strong><br />
+            <span data-i18n="c4_desc"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="app.html" data-i18n="cta_open_app">▶ Open &amp; Installeer 432 Hz App (v10)</a>
+        <a class="btn btn-amber" href="uitleg.html" data-i18n="cta_read_guide">📖 Lees uitgebreide uitleg &amp; achtergronden</a>
+        <a class="btn btn-ghost" href="#downloads" data-i18n="cta_downloads">⬇️ Bekijk alle 4 download-vormen</a>
+      </div>
+    </section>
+
+    <section class="teaser-highlight">
+      <div>
+        <h2 data-i18n="teaser_title"></h2>
+        <p data-i18n="teaser_desc"></p>
+      </div>
+      <a class="btn btn-amber btn-sm" href="uitleg.html#digitaal-geluid" data-i18n="teaser_btn">Lees het volledige verhaal →</a>
+    </section>
+
+    <section id="downloads">
+      <h2 class="section-heading" data-i18n="dl_heading">⬇️ Kies jouw gewenste vorm (4 opties)</h2>
+      <p class="section-sub" data-i18n="dl_sub"></p>
+
+      <div class="cards-grid">
+        <article class="card recommended">
+          <div>
+            <span class="card-tag tag-green" data-i18n="card1_tag"></span>
+            <h3 data-i18n="card1_title"></h3>
+            <p data-i18n="card1_desc"></p>
+            <ul>
+              <li data-i18n="card1_li1"></li>
+              <li data-i18n="card1_li2"></li>
+              <li data-i18n="card1_li3"></li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="app.html" data-i18n="card1_btn"></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-tag tag-blue" data-i18n="card2_tag"></span>
+            <h3 data-i18n="card2_title"></h3>
+            <p data-i18n="card2_desc"></p>
+            <ul>
+              <li data-i18n="card2_li1"></li>
+              <li data-i18n="card2_li2"></li>
+              <li data-i18n="card2_li3"></li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-blue btn-sm" href="downloads/432Hz_Smart_DAC_v10_Offline.html" download="432Hz_Smart_DAC_v10_Offline.html" data-i18n="card2_btn"></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-tag tag-blue" data-i18n="card3_tag"></span>
+            <h3 data-i18n="card3_title"></h3>
+            <p data-i18n="card3_desc"></p>
+            <ul>
+              <li data-i18n="card3_li1"></li>
+              <li data-i18n="card3_li2"></li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-ghost btn-sm" href="downloads/432Hz_Smart_DAC_v10_Windows_Mac.zip" download="432Hz_Smart_DAC_v10_Windows_Mac.zip" data-i18n="card3_btn_win"></a>
+            <a class="btn btn-ghost btn-sm" href="downloads/432Hz_Smart_DAC_v10_Linux_PC.zip" download="432Hz_Smart_DAC_v10_Linux_PC.zip" data-i18n="card3_btn_lin"></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-tag tag-amber" data-i18n="card4_tag"></span>
+            <h3 data-i18n="card4_title"></h3>
+            <p data-i18n="card4_desc"></p>
+            <ul>
+              <li data-i18n="card4_li1"></li>
+              <li data-i18n="card4_li2"></li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="app.html" data-i18n="card4_btn_app"></a>
+            <a class="btn btn-ghost btn-sm" href="downloads/432Hz_Smart_DAC_Firefox.user.js" download="432Hz_Smart_DAC_Firefox.user.js" data-i18n="card4_btn_yt"></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="browsers-feedback" class="article-card" style="margin-top: 24px;">
+      <h2 data-i18n="bf_title">🌐 Verschillen tussen browsers &amp; samen verbeteren</h2>
+      <p data-i18n="bf_intro"></p>
+      <ul>
+        <li data-i18n-html="bf_li1"></li>
+        <li data-i18n-html="bf_li2"></li>
+        <li data-i18n-html="bf_li3"></li>
+      </ul>
+      <div style="margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(59,130,246,0.12);border:1px solid rgba(96,165,250,0.4);color:#dbeafe;font-size:0.92rem;" data-i18n-html="bf_invite"></div>
+    </section>
+
+    <section id="reacties" class="article-card">
+      <h2 data-i18n="cmt_title">💬 Reacties, vragen &amp; verbeterpunten</h2>
+      <p style="margin-bottom:0;" data-i18n="cmt_desc"></p>
+      <div id="giscus-comments-slot" style="margin-top:16px;"></div>
+    </section>
+
+    <footer class="footer">
+      <div data-i18n="footer_text"></div>
+      <div style="margin-top:8px;color:#cbd5e1;font-size:0.83rem;" data-i18n-html="footer_collab"></div>
+    </footer>
+  </main>
+
+  <script src="i18n.js"></script>
+</body>
+</html>

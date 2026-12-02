@@ -1,0 +1,3567 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <!-- PWA_HEAD_START -->
+  <link rel="shortcut icon" type="image/png" href="icon-192.png" />
+  <!-- PWA_HEAD_END -->
+  <title>432 Hz Smart DAC Speler v10.1</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --accent: #10b981;
+      --accent-blue: #3b82f6;
+      --accent-warn: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 12px 14px 28px 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b2a47 0%, #0b1120 75%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 560px;
+    }
+    .app-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .top-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .top-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid var(--border);
+    }
+    .top-link.amber {
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.14);
+    }
+    .lang-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 4px;
+    }
+    .lang-pill {
+      flex: none;
+      min-width: 0;
+      padding: 4px 7px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lang-pill.active {
+      background: var(--accent);
+      color: #052e16;
+    }
+    .app-tr-btn {
+      flex: none;
+      min-width: 0;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .app-tr-pop {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: min(310px, 88vw);
+      background: #0f172a;
+      border: 1px solid rgba(96, 165, 250, 0.55);
+      border-radius: 14px;
+      padding: 13px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      z-index: 90;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .app-tr-pop.open { display: block; }
+    .app-tr-pop strong { color: #f8fafc; display: block; margin-bottom: 5px; }
+    .app-tr-pop a.action-link { display: block; width: 100%; margin: 8px 0 6px 0; padding: 9px 10px; font-size: 0.8rem; }
+    .install-banner {
+      display: none;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1.5px solid #10b981;
+      color: #d1fae5;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .install-banner strong { color: #34d399; }
+    .guide-strip {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(180, 83, 9, 0.12));
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-left: 4px solid #f59e0b;
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      line-height: 1.42;
+      color: #f1f5f9;
+    }
+    .guide-strip a, .guide-strip button.inline-guide-btn {
+      color: #fde68a;
+      font-weight: 700;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      min-width: 0;
+      flex: none;
+      font-size: inherit;
+      cursor: pointer;
+    }
+    .offline-guide-panel {
+      display: none;
+      background: #0b1220;
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .offline-guide-panel.open { display: block; }
+    .offline-guide-panel h3 {
+      margin: 0 0 8px 0;
+      color: #fde68a;
+      font-size: 0.96rem;
+    }
+    .offline-guide-panel ul {
+      margin: 6px 0 8px 0;
+      padding-left: 18px;
+    }
+    .offline-guide-panel li { margin-bottom: 5px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      font-size: 1.26rem;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .subtitle {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .status-box {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .badge-direct { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid #10b981; }
+    .badge-convert { background: rgba(59, 130, 246, 0.18); color: #60a5fa; border: 1px solid #3b82f6; }
+    .badge-measure { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid #f59e0b; }
+    .status-line {
+      font-size: 0.93rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .reason-line {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    canvas {
+      width: 100%;
+      height: 66px;
+      background: #070b13;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+      display: block;
+    }
+    .section-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 8px;
+    }
+    .radio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 8px;
+    }
+    .radio-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #0f172a;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.85rem;
+      line-height: 1.38;
+    }
+    .radio-item input {
+      margin-top: 3px;
+      transform: scale(1.15);
+      accent-color: var(--accent);
+    }
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    button, .file-label, a.action-link {
+      flex: 1;
+      min-width: 96px;
+      background: #334155;
+      color: var(--text);
+      border: 1px solid #475569;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.15s, transform 0.08s;
+      user-select: none;
+    }
+    button:active, .file-label:active, a.action-link:active { transform: scale(0.98); }
+    button.primary, .file-label.primary {
+      background: var(--accent);
+      color: #052e1f;
+      border-color: #34d399;
+    }
+    button.blue, .file-label.blue, a.action-link.blue {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border-color: #60a5fa;
+    }
+    button.small-btn {
+      flex: 0 0 auto;
+      min-width: 56px;
+      padding: 10px 14px;
+    }
+    input[type="file"] { display: none; }
+    .now-playing {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+    .now-playing-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .now-playing-title {
+      font-weight: 700;
+      margin-top: 3px;
+      word-break: break-word;
+    }
+    .seek-box {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+    .seek-times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .seek-times strong { color: var(--text); font-weight: 700; }
+    .seek-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--accent) 0%, #334155 0%);
+      outline: none;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .seek-slider:disabled { opacity: 0.45; cursor: default; }
+    .seek-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #34d399;
+      border: 2px solid #052e1f;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+    .seek-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #34d399;
+      border: 2px solid #052e1f;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+    .seek-slider::-moz-range-track {
+      height: 10px;
+      border-radius: 999px;
+      background: transparent;
+    }
+    button.seek-btn { flex: 1; min-width: 0; padding: 11px 6px; font-size: 0.84rem; }
+    .playlist {
+      list-style: none;
+      margin: 12px 0 0 0;
+      padding: 0;
+      max-height: 230px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #0b1220;
+      display: none;
+    }
+    .playlist.has-items { display: block; }
+    .playlist li {
+      padding: 10px 12px;
+      border-bottom: 1px solid #1e293b;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .playlist li:last-child { border-bottom: none; }
+    .playlist li.active {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+    .track-num { color: var(--muted); font-size: 0.78rem; min-width: 24px; }
+    .track-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .track-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .track-act-btn {
+      flex: none;
+      min-width: 0;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: var(--muted);
+      font-size: 0.72rem;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+    .track-act-btn:hover { color: var(--text); border-color: #64748b; background: #1e293b; }
+    .track-act-btn.del:hover { color: #fca5a5; border-color: #ef4444; background: rgba(239, 68, 68, 0.16); }
+    .card.drop-active {
+      border-color: #10b981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.4), 0 12px 28px rgba(0, 0, 0, 0.4);
+      background: #162436;
+    }
+    .pl-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .pl-count { font-size: 0.81rem; font-weight: 700; color: #cbd5e1; }
+    .pl-toolbar-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mini-btn { flex: none; min-width: 0; padding: 6px 10px; font-size: 0.79rem; border-radius: 8px; }
+    .pl-save-row {
+      display: none;
+      gap: 6px;
+      margin-top: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: #0b1220;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .pl-save-row.open { display: flex; }
+    .pl-name-input {
+      flex: 1;
+      min-width: 140px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .pl-name-input:focus { border-color: #10b981; }
+    .pl-feedback { font-size: 0.79rem; color: #6ee7b7; margin-top: 6px; }
+    .pl-feedback.err { color: #fca5a5; }
+    .saved-pl-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .saved-pl-title {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .saved-pl-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .saved-pl-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .saved-pl-chip:hover { border-color: #10b981; background: rgba(16, 185, 129, 0.14); }
+    .saved-pl-chip .chip-del { color: var(--muted); font-weight: 700; padding: 0 3px; border-radius: 4px; }
+    .saved-pl-chip .chip-del:hover { color: #fca5a5; background: rgba(239, 68, 68, 0.2); }
+    .saved-pl-empty { font-size: 0.78rem; color: var(--muted); }
+
+    /* 5-Bands Equalizer */
+    .eq-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .eq-toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .eq-toggle-text {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 28px;
+      text-align: right;
+    }
+    .eq-toggle-text.is-on { color: #34d399; }
+    .eq-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .eq-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .eq-switch-track {
+      position: absolute;
+      inset: 0;
+      background: #334155;
+      border: 1px solid #475569;
+      border-radius: 999px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .eq-switch-track::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 2px;
+      top: 2px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .eq-switch input:checked + .eq-switch-track {
+      background: rgba(16, 185, 129, 0.35);
+      border-color: #10b981;
+    }
+    .eq-switch input:checked + .eq-switch-track::before {
+      transform: translateX(22px);
+      background: #34d399;
+    }
+    .eq-status-pill {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.81rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.38;
+    }
+    .eq-status-pill strong { color: var(--text); }
+    .eq-status-pill.is-on {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .eq-status-pill.is-on strong { color: #34d399; }
+    .eq-body { transition: opacity 0.2s; }
+    .eq-body.is-bypassed { opacity: 0.72; }
+    .eq-presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    button.eq-preset-btn {
+      flex: none;
+      min-width: 0;
+      padding: 9px 6px;
+      font-size: 0.78rem;
+      border-radius: 9px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    button.eq-preset-btn.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+    .eq-bands {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 8px 12px 8px;
+      position: relative;
+    }
+    .eq-band-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .eq-band-val {
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      color: var(--muted);
+      min-height: 20px;
+      line-height: 20px;
+      margin-bottom: 6px;
+      padding: 0 4px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #1e293b;
+      min-width: 46px;
+    }
+    .eq-band-val.pos {
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .eq-band-val.neg {
+      color: #60a5fa;
+      border-color: rgba(59, 130, 246, 0.4);
+      background: rgba(59, 130, 246, 0.12);
+    }
+    .eq-fader-area {
+      position: relative;
+      width: 100%;
+      height: 214px;
+      padding: 15px 0;
+      display: flex;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .eq-fader-rail {
+      position: relative;
+      width: 12px;
+      height: 100%;
+      border-radius: 999px;
+      background: #172033;
+      border: 1px solid #334155;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+    .eq-fader-rail::before {
+      content: "";
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      top: 50%;
+      height: 2px;
+      transform: translateY(-50%);
+      background: #475569;
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .eq-fader-tick {
+      position: absolute;
+      left: -6px;
+      right: -6px;
+      height: 1px;
+      background: rgba(148, 163, 184, 0.25);
+      pointer-events: none;
+    }
+    .eq-fader-fill {
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      border-radius: 999px;
+      pointer-events: none;
+      transition: background-color 0.12s;
+    }
+    .eq-fader-fill.pos {
+      background: linear-gradient(to top, #059669, #34d399);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.45);
+    }
+    .eq-fader-fill.neg {
+      background: linear-gradient(to bottom, #2563eb, #60a5fa);
+      box-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
+    }
+    .eq-fader-thumb {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 38px;
+      height: 25px;
+      transform: translate(-50%, -50%);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #475569 0%, #1e293b 100%);
+      border: 2px solid #34d399;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      pointer-events: none;
+      transition: transform 0.08s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .eq-fader-thumb::before,
+    .eq-fader-thumb::after {
+      content: "";
+      width: 17px;
+      height: 2px;
+      border-radius: 2px;
+      background: #94a3b8;
+    }
+    .eq-fader-area.dragging .eq-fader-thumb {
+      transform: translate(-50%, -50%) scale(1.08);
+      border-color: #6ee7b7;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.6);
+    }
+    .eq-body.is-bypassed .eq-fader-thumb { border-color: #64748b; }
+    .eq-band-info { margin-top: 8px; text-align: center; line-height: 1.25; }
+    .eq-band-name { font-size: 0.77rem; font-weight: 700; color: var(--text); display: block; }
+    .eq-band-hz { font-size: 0.69rem; color: var(--muted); display: block; }
+    .eq-scale-hint {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 6px;
+      padding: 0 4px;
+    }
+    .eq-note {
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 10px;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="app-topbar">
+    <div class="top-nav" id="webNavLinks">
+      <a class="top-link" href="index.html" data-t="nav_downloads">🏠 Downloads</a>
+      <a class="top-link amber" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
+    </div>
+    <div class="lang-bar" role="group" aria-label="Language">
+      <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
+      <button type="button" class="lang-pill" data-lang="en">🇬🇧 EN</button>
+      <button type="button" class="lang-pill" data-lang="de">🇩🇪 DE</button>
+      <button type="button" class="lang-pill" data-lang="fr">🇫🇷 FR</button>
+      <button type="button" class="lang-pill" data-lang="es">🇪🇸 ES</button>
+      <button type="button" class="lang-pill" data-lang="nl">🇳🇱 NL</button>
+      <button type="button" id="appTrBtn" class="app-tr-btn" data-t="btn_tr">🌍</button>
+      <div id="appTrPop" class="app-tr-pop">
+        <strong data-t="tr_title">🌍 Vertalen naar elke taal</strong>
+        <div data-t="tr_desc"></div>
+        <a id="appTrWebLink" class="action-link blue" target="_blank" rel="noopener" href="#" data-t="tr_web_btn"></a>
+        <div id="appTrLocalNote" style="color:#94a3b8;font-size:0.76rem;" data-t="tr_local_note"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="installBanner" class="install-banner">
+    <strong data-t="install_title">✅ Klaar voor 100% offline installatie!</strong><br />
+    <span data-t="install_desc">Tik in je browser-menu (⋮ of Delen) op App installeren / Zet op beginscherm. Daarna werkt deze speler altijd offline met eigen icoon.</span>
+  </div>
+
+  <div class="guide-strip" id="guideStrip">
+    <span data-t="guide_strip_text">✨ <strong>Waarom klinkt digitaal geluid vaak kil en gevoelloos?</strong></span>
+    <a id="guideStripLink" href="uitleg.html#digitaal-geluid" data-t="guide_strip_link">Lees de uitgebreide uitleg →</a>
+  </div>
+
+  <div class="offline-guide-panel" id="offlineGuidePanel">
+    <h3 data-t="og_title">✨ Waarom standaard digitaal geluid vaak "kil en gevoelloos" klinkt</h3>
+    <p data-t="og_intro"></p>
+    <ul>
+      <li data-t-html="og_li1"></li>
+      <li data-t-html="og_li2"></li>
+      <li data-t-html="og_li3"></li>
+      <li data-t-html="og_li4"></li>
+    </ul>
+    <p style="margin:6px 0 0 0;" data-t="og_v10"></p>
+  </div>
+
+  <div class="card">
+    <h1 data-t="app_title">🎵 432 Hz Smart DAC Speler v10</h1>
+    <div class="subtitle" data-t-html="app_subtitle"></div>
+
+    <div class="section-title" data-t="mode_section"></div>
+    <div class="radio-list">
+      <label class="radio-item">
+        <input type="radio" name="dacmode" value="auto" checked onchange="setUserMode('auto')" />
+        <div>
+          <strong data-t="mode_auto_title"></strong><br />
+          <span style="color:var(--muted)" data-t="mode_auto_desc"></span>
+        </div>
+      </label>
+      <label class="radio-item">
+        <input type="radio" name="dacmode" value="direct" onchange="setUserMode('direct')" />
+        <div>
+          <strong data-t="mode_direct_title"></strong><br />
+          <span style="color:var(--muted)" data-t="mode_direct_desc"></span>
+        </div>
+      </label>
+      <label class="radio-item">
+        <input type="radio" name="dacmode" value="convert" onchange="setUserMode('convert')" />
+        <div>
+          <strong data-t="mode_convert_title"></strong><br />
+          <span style="color:var(--muted)" data-t="mode_convert_desc"></span>
+        </div>
+      </label>
+    </div>
+
+    <div class="status-box" style="margin-top:14px; margin-bottom:0;">
+      <div id="modeBadge" class="badge badge-direct">✅ DIRECT 1:1 • 🛡️ v10</div>
+      <div id="statusTitle" class="status-line" data-t="status_ready"></div>
+      <div id="statusReason" class="reason-line" data-t="status_reason_ready"></div>
+      <canvas id="specCanvas" width="480" height="66"></canvas>
+    </div>
+  </div>
+
+  <div class="card" id="audioCard">
+    <div class="section-title" data-t="play_section"></div>
+    <div class="btn-group" style="margin-top:0;">
+      <label class="file-label primary">
+        <span data-t="pick_files"></span>
+        <input type="file" id="audioFileInput" accept="audio/*,.mp3,.MP3,.flac,.FLAC,.wav,.WAV,.m4a,.M4A,.ogg,.OGG,.aac,.AAC,.opus,.OPUS,.webm,.mp4,.aif,.aiff,.wma" multiple />
+      </label>
+      <label class="file-label blue">
+        <span data-t="add_files"></span>
+        <input type="file" id="addFileInput" accept="audio/*,.mp3,.MP3,.flac,.FLAC,.wav,.WAV,.m4a,.M4A,.ogg,.OGG,.aac,.AAC,.opus,.OPUS,.webm,.mp4,.aif,.aiff,.wma" multiple />
+      </label>
+    </div>
+    <div class="subtitle" style="margin-top:8px; margin-bottom:4px;" data-t-html="pick_tip"></div>
+
+    <div class="now-playing">
+      <div class="now-playing-label" data-t="now_playing_label"></div>
+      <div id="nowPlayingTitle" class="now-playing-title" data-t="no_track_selected"></div>
+    </div>
+
+    <audio id="audioPlayer" playsinline preload="auto" style="display:none;"></audio>
+
+    <div class="seek-box">
+      <div class="seek-times">
+        <span><span data-t="time_current"></span> <strong id="currentTimeLabel">00:00</strong></span>
+        <span><span data-t="time_duration"></span> <strong id="durationLabel">00:00</strong></span>
+      </div>
+      <input type="range" id="seekBar" class="seek-slider" min="0" max="100" step="0.1" value="0" disabled />
+    </div>
+
+    <div class="btn-group">
+      <button class="seek-btn" onclick="seekBy(-30)">⏪ -30s</button>
+      <button class="seek-btn" onclick="seekBy(-10)">⏪ -10s</button>
+      <button class="seek-btn" onclick="seekBy(10)">+10s ⏩</button>
+      <button class="seek-btn" onclick="seekBy(30)">+30s ⏩</button>
+    </div>
+
+    <div class="btn-group">
+      <button class="small-btn" onclick="prevTrack()" data-t="btn_prev"></button>
+      <button onclick="togglePlayPause()" id="playPauseBtn" data-t="btn_play"></button>
+      <button class="small-btn" onclick="nextTrack()" data-t="btn_next"></button>
+    </div>
+
+    <div class="seek-box" style="margin-top: 10px;">
+      <div class="seek-times">
+        <span data-t="vol_label">🔊 Speler-volume</span>
+        <span><strong id="volumeLabel">90%</strong></span>
+      </div>
+      <input type="range" id="volumeBar" class="seek-slider" min="0" max="100" step="1" value="90" />
+    </div>
+
+    <div class="btn-group">
+      <button onclick="remeasureCurrent()" data-t="btn_remeasure"></button>
+    </div>
+
+    <div class="pl-toolbar">
+      <span id="plCountLabel" class="pl-count"></span>
+      <div class="pl-toolbar-btns">
+        <button type="button" class="mini-btn primary" onclick="toggleSavePlaylistBar()" data-t="btn_pl_save"></button>
+        <button type="button" class="mini-btn" onclick="clearPlaylist()" data-t="btn_pl_clear"></button>
+      </div>
+    </div>
+
+    <div id="plSaveRow" class="pl-save-row">
+      <input type="text" id="plNameInput" class="pl-name-input" maxlength="80" />
+      <button type="button" class="mini-btn primary" onclick="saveCurrentPlaylist()" data-t="btn_pl_confirm_save"></button>
+      <button type="button" class="mini-btn" onclick="toggleSavePlaylistBar(false)" data-t="btn_pl_cancel"></button>
+    </div>
+    <div id="plFeedback" class="pl-feedback"></div>
+
+    <ul id="playlistEl" class="playlist"></ul>
+
+    <div class="saved-pl-box">
+      <div class="saved-pl-title">
+        <span data-t="saved_pl_title"></span>
+        <span style="font-weight:400;font-size:0.73rem;" data-t="saved_pl_sub"></span>
+      </div>
+      <div id="savedPlaylistsWrap" class="saved-pl-list"></div>
+    </div>
+  </div>
+
+  <div class="card" id="eqCard">
+    <div class="eq-header">
+      <div class="section-title" style="margin-bottom:0;" data-t="eq_title"></div>
+      <label class="eq-toggle-wrap" for="eqToggle">
+        <span id="eqToggleText" class="eq-toggle-text">Uit</span>
+        <span class="eq-switch">
+          <input type="checkbox" id="eqToggle" />
+          <span class="eq-switch-track"></span>
+        </span>
+      </label>
+    </div>
+
+    <div id="eqStatusLine" class="eq-status-pill"></div>
+
+    <div id="eqBody" class="eq-body is-bypassed">
+      <div class="eq-presets" id="eqPresetGrid">
+        <button type="button" class="eq-preset-btn active" data-preset="flat" onclick="applyEqPreset('flat')" data-t="pre_flat"></button>
+        <button type="button" class="eq-preset-btn" data-preset="warm" onclick="applyEqPreset('warm')" data-t="pre_warm"></button>
+        <button type="button" class="eq-preset-btn" data-preset="bass" onclick="applyEqPreset('bass')" data-t="pre_bass"></button>
+        <button type="button" class="eq-preset-btn" data-preset="voice" onclick="applyEqPreset('voice')" data-t="pre_voice"></button>
+        <button type="button" class="eq-preset-btn" data-preset="bright" onclick="applyEqPreset('bright')" data-t="pre_bright"></button>
+        <button type="button" class="eq-preset-btn" data-preset="sleep" onclick="applyEqPreset('sleep')" data-t="pre_sleep"></button>
+      </div>
+
+      <div class="eq-bands">
+        <div class="eq-band-col">
+          <span class="eq-band-val" id="eqVal0">0 dB</span>
+          <div class="eq-fader-area" id="eqFader0" data-band="0" role="slider" tabindex="0" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0">
+            <div class="eq-fader-rail" id="eqRail0">
+              <div class="eq-fader-tick" style="top:25%;"></div>
+              <div class="eq-fader-tick" style="top:75%;"></div>
+              <div class="eq-fader-fill" id="eqFill0"></div>
+              <div class="eq-fader-thumb" id="eqThumb0"></div>
+            </div>
+          </div>
+          <div class="eq-band-info"><span class="eq-band-name" data-t="b0"></span><span class="eq-band-hz">60 Hz</span></div>
+        </div>
+
+        <div class="eq-band-col">
+          <span class="eq-band-val" id="eqVal1">0 dB</span>
+          <div class="eq-fader-area" id="eqFader1" data-band="1" role="slider" tabindex="0" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0">
+            <div class="eq-fader-rail" id="eqRail1">
+              <div class="eq-fader-tick" style="top:25%;"></div>
+              <div class="eq-fader-tick" style="top:75%;"></div>
+              <div class="eq-fader-fill" id="eqFill1"></div>
+              <div class="eq-fader-thumb" id="eqThumb1"></div>
+            </div>
+          </div>
+          <div class="eq-band-info"><span class="eq-band-name" data-t="b1"></span><span class="eq-band-hz">230 Hz</span></div>
+        </div>
+
+        <div class="eq-band-col">
+          <span class="eq-band-val" id="eqVal2">0 dB</span>
+          <div class="eq-fader-area" id="eqFader2" data-band="2" role="slider" tabindex="0" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0">
+            <div class="eq-fader-rail" id="eqRail2">
+              <div class="eq-fader-tick" style="top:25%;"></div>
+              <div class="eq-fader-tick" style="top:75%;"></div>
+              <div class="eq-fader-fill" id="eqFill2"></div>
+              <div class="eq-fader-thumb" id="eqThumb2"></div>
+            </div>
+          </div>
+          <div class="eq-band-info"><span class="eq-band-name" data-t="b2"></span><span class="eq-band-hz">910 Hz</span></div>
+        </div>
+
+        <div class="eq-band-col">
+          <span class="eq-band-val" id="eqVal3">0 dB</span>
+          <div class="eq-fader-area" id="eqFader3" data-band="3" role="slider" tabindex="0" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0">
+            <div class="eq-fader-rail" id="eqRail3">
+              <div class="eq-fader-tick" style="top:25%;"></div>
+              <div class="eq-fader-tick" style="top:75%;"></div>
+              <div class="eq-fader-fill" id="eqFill3"></div>
+              <div class="eq-fader-thumb" id="eqThumb3"></div>
+            </div>
+          </div>
+          <div class="eq-band-info"><span class="eq-band-name" data-t="b3"></span><span class="eq-band-hz">3,6 kHz</span></div>
+        </div>
+
+        <div class="eq-band-col">
+          <span class="eq-band-val" id="eqVal4">0 dB</span>
+          <div class="eq-fader-area" id="eqFader4" data-band="4" role="slider" tabindex="0" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0">
+            <div class="eq-fader-rail" id="eqRail4">
+              <div class="eq-fader-tick" style="top:25%;"></div>
+              <div class="eq-fader-tick" style="top:75%;"></div>
+              <div class="eq-fader-fill" id="eqFill4"></div>
+              <div class="eq-fader-thumb" id="eqThumb4"></div>
+            </div>
+          </div>
+          <div class="eq-band-info"><span class="eq-band-name" data-t="b4"></span><span class="eq-band-hz">14 kHz</span></div>
+        </div>
+      </div>
+
+      <div class="eq-scale-hint">
+        <span data-t="eq_top"></span>
+        <span data-t="eq_mid"></span>
+        <span data-t="eq_bot"></span>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" onclick="resetEqFlat()" data-t="btn_eq_reset"></button>
+      </div>
+    </div>
+
+    <div class="eq-note" data-t-html="eq_note"></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title" data-t="test_title"></div>
+    <div class="subtitle" style="margin-bottom:10px;" data-t="test_desc"></div>
+    <div class="btn-group">
+      <button class="primary" onclick="playTestTone(432)" data-t-html="btn_test_432"></button>
+      <button class="blue" onclick="playTestTone(440)" data-t-html="btn_test_440"></button>
+      <button class="small-btn" onclick="stopTestTone()" data-t="btn_stop"></button>
+    </div>
+  </div>
+
+  <div class="footer-note" data-t="footer"></div>
+  <div class="footer-note" style="margin-top:5px;color:#cbd5e1;" data-t-html="footer_collab"></div>
+</div>
+
+<script>
+const IS_STANDALONE_OFFLINE_FILE = true; // STANDALONE_FLAG
+const LANG_STORAGE_KEY = 'smart_dac_432_lang';
+const SUPPORTED_LANGS = ['nl', 'en', 'de', 'fr', 'es'];
+
+const I18N = {
+  nl: {
+    page_title: '432 Hz Smart DAC Speler v10',
+    nav_downloads: '🏠 Downloads',
+    nav_guide: '📖 Uitleg',
+    btn_tr: '🌍 Vertaal',
+    tr_title: '🌍 Vertalen naar elke taal wereldwijd',
+    tr_desc: 'Kies bovenin direct NL, EN, DE, FR of ES (100% offline). Andere taal nodig?',
+    tr_web_btn: '🌐 Open in mijn eigen taal (Google Translate)',
+    tr_local_note: '💡 Tip: op een webadres vertaalt deze knop in 1 klik naar elke taal. In elke browser werkt ook rechtsklik → "Vertalen".',
+    install_title: '✅ Klaar voor 100% offline installatie!',
+    install_desc: 'Tik in je browser-menu (⋮ of Delen) op App installeren / Zet op beginscherm. Daarna werkt deze speler altijd offline met eigen icoon.',
+    guide_strip_text: '✨ Waarom klinkt standaard digitaal geluid vaak kil en gevoelloos? ',
+    guide_strip_link: 'Lees de uitgebreide uitleg →',
+    guide_strip_toggle: 'Lees korte uitleg hier ▾',
+    og_title: '✨ Waarom standaard digitaal geluid vaak "kil en gevoelloos" klinkt',
+    og_intro: 'Veel muzikanten en gevoelige luisteraars merken dat doorsnee digitaal geluid hard of vlak aanvoelt. Vier concrete oorzaken:',
+    og_li1: '<strong>Weggeknipte boventonen:</strong> MP3 en streaming verwijderen subtiele klankkleuren en natuurlijke nagalm.',
+    og_li2: '<strong>Digitaal clippen:</strong> Te hard opgenomen muziek snijdt golftoppen af, wat knetterende, vermoeiende bijtonen geeft.',
+    og_li3: '<strong>Ruwe software-omzetting:</strong> Meerdere mixers in telefoons/browsers vervagen de natuurlijke warmte.',
+    og_li4: '<strong>440 Hz vs. 432 Hz:</strong> 432 Hz (-31,77 cents) valt bij veel luisteraars rustiger, warmer en organischer.',
+    og_v10: 'Deze v10 speler laat 432 Hz-opnames 100% 1-op-1 onaangeroerd, stemt 440 Hz vloeiend af op 432 Hz en voorkomt met -2,5 dB headroom digitaal knetteren.',
+    app_title: '🎵 432 Hz Smart DAC Speler v10.1',
+    app_subtitle: '100% offline, zuivere audiospeler voor elke telefoon, tablet of computer.<br>Directe hardware-route (EQ Uit) + Anti-Knetter v10 beveiliging + 5-bands Equalizer.',
+    status_ready: 'DAC Gereed — Kies één of meer muziekbestanden',
+    status_reason_ready: 'Zuivere weergave met stille achtergrond-meting en anti-knetter beveiliging.',
+    canvas_ready: '432 Hz Smart DAC v10 gereed (0% achtergrond-ruis)',
+    mode_section: 'Afstemmings-Modus',
+    mode_auto_title: '🤖 Automatisch (Aanbevolen)',
+    mode_auto_desc: 'Meet stil op de achtergrond: 440 Hz wordt 432 Hz; 432 Hz, helende tonen en spraak blijven zuiver 1:1.',
+    mode_direct_title: '💎 Altijd Direct 1:1 (432 Hz = 432 Hz)',
+    mode_direct_desc: '100% ongewijzigde doorgifte zonder enige toonhoogte-aanpassing.',
+    mode_convert_title: '🔄 Altijd 440 Hz → 432 Hz Omzetten',
+    mode_convert_desc: 'Verlaagt standaard 440 Hz muziek exact met factor 432/440 (-31,77 cents) naar 432 Hz.',
+    play_section: '📂 Speel Muziek vanaf je Apparaat',
+    pick_files: '🎵 Kies bestanden...',
+    add_files: '➕ Toevoegen aan lijst',
+    pick_tip: '💡 <strong>Tip:</strong> Gebruik <strong>➕ Toevoegen aan lijst</strong> om nummers uit verschillende mappen in één lijst te zetten (of <strong>sleep</strong> bestanden hierheen). Op Android: tik bij foto’s op <strong>≡ → Audio</strong>.',
+    btn_pl_save: '💾 Lijst opslaan',
+    btn_pl_clear: '🗑️ Lijst wissen',
+    btn_pl_confirm_save: '✅ Bewaar',
+    btn_pl_cancel: 'Annuleer',
+    pl_name_placeholder: 'Naam van je lijst, bijv. Avond ontspanning',
+    pl_count: '📋 Afspeellijst ({n})',
+    saved_pl_title: '💾 Mijn opgeslagen lijsten',
+    saved_pl_sub: '(lokaal in browser)',
+    saved_pl_empty: 'Nog geen opgeslagen lijsten — klik hierboven op "💾 Lijst opslaan".',
+    pl_added: '➕ {n} nummer(s) toegevoegd aan je lijst.',
+    pl_replaced: '🎵 {n} nummer(s) in de lijst gezet.',
+    pl_cleared: '🗑️ Lijst gewist — voeg nummers toe met ➕ Toevoegen of sleep ze hierheen.',
+    pl_saved: '✅ Lijst "{name}" lokaal opgeslagen ({n} nummers).',
+    pl_loaded: '📂 Lijst "{name}" geladen ({n} nummers).',
+    pl_deleted: '🗑️ Opgeslagen lijst "{name}" verwijderd.',
+    pl_need_name: 'Typ eerst een naam voor je afspeellijst.',
+    pl_empty_err: 'De lijst is leeg — voeg eerst nummers toe.',
+    pl_storage_err: 'Kon lijst niet lokaal opslaan (mogelijk te groot voor browseropslag of privévenster).',
+    pl_confirm_del: 'Wil je de opgeslagen lijst "{name}" verwijderen?',
+    now_playing_label: 'Nu geselecteerd',
+    no_track_selected: 'Nog geen muziek gekozen',
+    time_current: 'Huidige tijd:',
+    time_duration: 'Duur:',
+    btn_prev: '⏮ Vorige',
+    btn_play: '▶ Afspelen',
+    btn_pause: '⏸ Pauze',
+    btn_next: 'Volgende ⏭',
+    vol_label: '🔊 Speler-volume (extra naast je apparaat-volume)',
+    btn_remeasure: '🔍 Meet huidige nummer opnieuw',
+    eq_title: '🎚️ 5-Bands Equalizer',
+    eq_on: 'Aan',
+    eq_off: 'Uit',
+    eq_status_on: '<strong>Aan — Stand: {preset}</strong> (5-bands EQ + automatische v10 anti-knetter headroom actief).',
+    eq_status_off: '<strong>Uit (Directe Hardware-Route • 🛡️ v10):</strong> geluid gaat rechtstreeks zonder extra klankkleuring.',
+    pre_flat: 'Vlak (0 dB)',
+    pre_warm: 'Warm (432)',
+    pre_bass: 'Bas-boost',
+    pre_voice: 'Stemmen',
+    pre_bright: 'Helder',
+    pre_sleep: 'Slaap',
+    pre_custom: 'Aangepast',
+    b0: 'Bas', b1: 'L-mid', b2: 'Mid', b3: 'H-mid', b4: 'Hoog',
+    eq_top: '⬆ Boven = +12 dB', eq_mid: 'Midden = 0 dB', eq_bot: '⬇ Onder = -12 dB',
+    btn_eq_reset: '↺ Reset naar Vlak (0 dB)',
+    eq_note: '💡 <strong>Tip:</strong> Met de EQ <strong>Uit</strong> blijft het geluid 100% op de directe hardware-route. Dubbelklik op een schuif om hem terug op 0 dB te zetten; v10 berekent automatisch veilige headroom tegen knetteren.',
+    test_title: '🔊 Ingebouwde 432 Hz & 440 Hz Test-Generator',
+    test_desc: 'Test hier live dat een 432 Hz-toon 1-op-1 op 432 Hz blijft, en een 440 Hz-toon automatisch wordt afgestemd op 432 Hz:',
+    btn_test_432: '432 Hz Bron<br><small>(Blijft 1:1 432 Hz)</small>',
+    btn_test_440: '440 Hz Bron<br><small>(Wordt 432 Hz)</small>',
+    btn_stop: '⏹ Stop',
+    footer: '432 Hz Smart DAC v10.2 • 100% Offline',
+    footer_collab: '✨ Met zorg ontstaan in samenwerking met <strong>Antigravity AI</strong>, gekoppeld aan andere slimme AI-applicaties.',
+    badge_measure: '🔍 STILLE METING VOOR START...',
+    badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 5-BANDS EQ • 🛡️ v10.1',
+    badge_direct: '✅ DIRECT 1:1 ZUIVER • 🛡️ v10.1',
+    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ 5-BANDS EQ • 🛡️ v10.1',
+    badge_convert: '🔄 440 → 432 Hz (-31,77c) • 🛡️ v10.1',
+    st_direct: 'Actieve Stand: Direct 1:1 Zuiver (432 Hz = 432 Hz)',
+    st_convert: 'Actieve Stand: Afgestemd op A4 = 432 Hz (vanuit 440 Hz)',
+    st_measuring: 'Stille achtergrond-meting bezig...',
+    rs_measuring: 'Het geluid speelt ondertussen rustig en storingsvrij door.',
+    rs_manual_direct: 'Handmatig op Direct 1:1 — zuivere ongewijzigde weergave.',
+    rs_manual_convert: 'Handmatig op 440 Hz → 432 Hz (-31,77 cents).',
+    rs_auto_wait: 'Automatisch: meet het bestand stil zodra je een nummer kiest.',
+    rs_large: 'Groot audiobestand → Direct 1:1 zonder geheugenbelasting (kies evt. handmatig 440→432).',
+    rs_silent: 'Stil stuk gedetecteerd → staat op Direct 1:1 (tik op Meet opnieuw zodra de muziek speelt).',
+    rs_err: 'Kon bestand niet op achtergrond lezen → veilig op Direct 1:1 (kies evt. handmatig).',
+    rs_nontonal: 'Geen duidelijke muzikale toonhoogte (bijv. spraak/natuurgeluid) → veilig op Direct 1:1',
+    rs_nonstd: 'Geen standaard 440/432-stemming (piek {f} Hz) → veilig op Direct 1:1',
+    rs_pure432: 'Zuivere 432 Hz-stemming herkend ({f} Hz) → Blijft Direct 1:1 [Vergrendeld]',
+    rs_pure440: '440 Hz-stemming herkend ({f} Hz) → Afgestemd op 432 Hz [Vergrendeld]',
+    rs_mus432: 'Muziek op A4 = 432 Hz herkend (piek {f} Hz) → Direct 1:1',
+    rs_mus440: 'Muziek op A4 = 440 Hz herkend (piek {f} Hz) → 440 → 432 Hz',
+    rs_unclear: 'Stemming niet eenduidig (piek {f} Hz) → veilig op Direct 1:1',
+    rs_test_conv: 'Test-toon {f} Hz → omgezet naar {out} Hz',
+    rs_test_dir: 'Test-toon {f} Hz → blijft zuiver 1:1 ({out} Hz)'
+  },
+  en: {
+    page_title: '432 Hz Smart DAC Player v10',
+    nav_downloads: '🏠 Downloads',
+    nav_guide: '📖 Guide',
+    btn_tr: '🌍 Translate',
+    tr_title: '🌍 Translate to any language worldwide',
+    tr_desc: 'Pick NL, EN, DE, FR, or ES above (100% offline). Need another language?',
+    tr_web_btn: '🌐 Open in my language (Google Translate)',
+    tr_local_note: '💡 Tip: once online, this button translates into any language in 1 click. Browser right-click → "Translate" also works anywhere.',
+    install_title: '✅ Ready for 100% offline installation!',
+    install_desc: 'Tap your browser menu (⋮ or Share) → Install App / Add to Home Screen. It will run completely offline with its own icon.',
+    guide_strip_text: '✨ Why does standard digital audio often sound cold and lifeless? ',
+    guide_strip_link: 'Read the in-depth guide →',
+    guide_strip_toggle: 'Read short guide here ▾',
+    og_title: '✨ Why standard digital audio often sounds "cold and lifeless"',
+    og_intro: 'Many musicians and attentive listeners feel that everyday digital playback sounds harsh or flat. Four concrete reasons:',
+    og_li1: '<strong>Stripped overtones:</strong> MP3 and streaming discard delicate upper harmonics and natural room decay.',
+    og_li2: '<strong>Digital clipping:</strong> Overly loud recordings chop off wave peaks, adding harsh, fatiguing distortion.',
+    og_li3: '<strong>Rough software mixers:</strong> Multiple software stages blur subtle phase warmth.',
+    og_li4: '<strong>440 Hz vs. 432 Hz:</strong> A4 = 432 Hz (-31.77 cents) feels calmer, warmer, and more organic to many ears.',
+    og_v10: 'This v10 player leaves 432 Hz recordings 100% 1:1 untouched, smoothly tunes 440 Hz to 432 Hz, and prevents digital crackling with -2.5 dB safe headroom.',
+    app_title: '🎵 432 Hz Smart DAC Player v10.1',
+    app_subtitle: '100% offline, pure audio player for any smartphone, tablet, or computer.<br>Direct hardware path (EQ Off) + Anti-Crackle v10 protection + 5-band Equalizer.',
+    status_ready: 'DAC Ready — Choose one or more audio files',
+    status_reason_ready: 'Pure playback with silent background detection and anti-crackle headroom.',
+    canvas_ready: '432 Hz Smart DAC v10 ready (0% background noise)',
+    mode_section: 'Tuning Mode',
+    mode_auto_title: '🤖 Automatic (Recommended)',
+    mode_auto_desc: 'Silently analyzes in the background: 440 Hz is tuned to 432 Hz; 432 Hz, healing tones, and speech stay pure 1:1.',
+    mode_direct_title: '💎 Always Direct 1:1 (432 Hz = 432 Hz)',
+    mode_direct_desc: '100% unmodified passthrough with zero pitch adjustment.',
+    mode_convert_title: '🔄 Always Convert 440 Hz → 432 Hz',
+    mode_convert_desc: 'Lowers standard 440 Hz music by the exact ratio 432/440 (-31.77 cents) to 432 Hz.',
+    play_section: '📂 Play Music from Your Device',
+    pick_files: '🎵 Choose files...',
+    add_files: '➕ Add to list',
+    pick_tip: '💡 <strong>Tip:</strong> Use <strong>➕ Add to list</strong> to combine tracks from different folders (or <strong>drag &amp; drop</strong> audio files here). On Android: tap <strong>≡ → Audio</strong>.',
+    btn_pl_save: '💾 Save list',
+    btn_pl_clear: '🗑️ Clear list',
+    btn_pl_confirm_save: '✅ Save',
+    btn_pl_cancel: 'Cancel',
+    pl_name_placeholder: 'Playlist name, e.g. Evening Calm',
+    pl_count: '📋 Playlist ({n})',
+    saved_pl_title: '💾 My saved playlists',
+    saved_pl_sub: '(saved locally)',
+    saved_pl_empty: 'No saved playlists yet — click "💾 Save list" above.',
+    pl_added: '➕ Added {n} track(s) to your playlist.',
+    pl_replaced: '🎵 Loaded {n} track(s) into the playlist.',
+    pl_cleared: '🗑️ Playlist cleared — add tracks with ➕ Add to list or drag them here.',
+    pl_saved: '✅ Playlist "{name}" saved locally ({n} tracks).',
+    pl_loaded: '📂 Playlist "{name}" loaded ({n} tracks).',
+    pl_deleted: '🗑️ Saved playlist "{name}" removed.',
+    pl_need_name: 'Please enter a name for your playlist first.',
+    pl_empty_err: 'The playlist is empty — add tracks first.',
+    pl_storage_err: 'Could not save playlist locally (files may exceed browser storage or private mode is active).',
+    pl_confirm_del: 'Delete saved playlist "{name}"?',
+    now_playing_label: 'Now selected',
+    no_track_selected: 'No audio selected yet',
+    time_current: 'Current time:',
+    time_duration: 'Duration:',
+    btn_prev: '⏮ Prev',
+    btn_play: '▶ Play',
+    btn_pause: '⏸ Pause',
+    btn_next: 'Next ⏭',
+    vol_label: '🔊 Player volume (alongside your device volume)',
+    btn_remeasure: '🔍 Re-measure current track',
+    eq_title: '🎚️ 5-Band Equalizer',
+    eq_on: 'On',
+    eq_off: 'Off',
+    eq_status_on: '<strong>On — Preset: {preset}</strong> (5-band EQ + automatic v10 anti-crackle headroom active).',
+    eq_status_off: '<strong>Off (Direct Hardware Path • 🛡️ v10):</strong> audio passes directly without extra coloration.',
+    pre_flat: 'Flat (0 dB)',
+    pre_warm: 'Warm (432)',
+    pre_bass: 'Bass Boost',
+    pre_voice: 'Voice',
+    pre_bright: 'Bright',
+    pre_sleep: 'Sleep',
+    pre_custom: 'Custom',
+    b0: 'Bass', b1: 'L-mid', b2: 'Mid', b3: 'H-mid', b4: 'High',
+    eq_top: '⬆ Top = +12 dB', eq_mid: 'Center = 0 dB', eq_bot: '⬇ Bottom = -12 dB',
+    btn_eq_reset: '↺ Reset to Flat (0 dB)',
+    eq_note: '💡 <strong>Tip:</strong> With EQ <strong>Off</strong>, audio stays on the pure direct hardware path. Double-click any fader to reset it to 0 dB; v10 automatically computes safe headroom to prevent crackling.',
+    test_title: '🔊 Built-in 432 Hz & 440 Hz Test Generator',
+    test_desc: 'Verify live by ear that a 432 Hz tone stays 1:1 at 432 Hz, while a 440 Hz tone automatically tunes down to 432 Hz:',
+    btn_test_432: '432 Hz Source<br><small>(Stays 1:1 432 Hz)</small>',
+    btn_test_440: '440 Hz Source<br><small>(Tuned to 432 Hz)</small>',
+    btn_stop: '⏹ Stop',
+    footer: '432 Hz Smart DAC v10.2 • 100% Offline',
+    footer_collab: '✨ Crafted in collaboration with <strong>Antigravity AI</strong>, connected with other smart AI applications.',
+    badge_measure: '🔍 SILENT ANALYSIS BEFORE PLAY...',
+    badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 5-BAND EQ • 🛡️ v10.1',
+    badge_direct: '✅ DIRECT 1:1 PURE • 🛡️ v10.1',
+    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ 5-BAND EQ • 🛡️ v10.1',
+    badge_convert: '🔄 440 → 432 Hz (-31.77c) • 🛡️ v10.1',
+    st_direct: 'Active Mode: Direct 1:1 Pure (432 Hz = 432 Hz)',
+    st_convert: 'Active Mode: Tuned to A4 = 432 Hz (from 440 Hz)',
+    st_measuring: 'Silent background analysis running...',
+    rs_measuring: 'Audio continues playing cleanly without interruption.',
+    rs_manual_direct: 'Manually locked to Direct 1:1 — pure unmodified playback.',
+    rs_manual_convert: 'Manually locked to 440 Hz → 432 Hz (-31.77 cents).',
+    rs_auto_wait: 'Automatic: silently analyzes the file as soon as you pick a track.',
+    rs_large: 'Large audio file → Direct 1:1 without memory load (or choose 440→432 manually).',
+    rs_silent: 'Silent section detected → staying on Direct 1:1 (tap Re-measure once music plays).',
+    rs_err: 'Could not read file in background → safely on Direct 1:1 (or choose manually).',
+    rs_nontonal: 'No clear musical pitch (e.g. speech/nature) → safely on Direct 1:1',
+    rs_nonstd: 'Non-standard 440/432 tuning (peak {f} Hz) → safely on Direct 1:1',
+    rs_pure432: 'Pure 432 Hz tuning detected ({f} Hz) → Staying Direct 1:1 [Locked]',
+    rs_pure440: '440 Hz tuning detected ({f} Hz) → Tuned to 432 Hz [Locked]',
+    rs_mus432: 'Music at A4 = 432 Hz detected (peak {f} Hz) → Direct 1:1',
+    rs_mus440: 'Music at A4 = 440 Hz detected (peak {f} Hz) → 440 → 432 Hz',
+    rs_unclear: 'Tuning ambiguous (peak {f} Hz) → safely on Direct 1:1',
+    rs_test_conv: 'Test tone {f} Hz → tuned to {out} Hz',
+    rs_test_dir: 'Test tone {f} Hz → stays pure 1:1 ({out} Hz)'
+  },
+  de: {
+    page_title: '432 Hz Smart DAC Player v10',
+    nav_downloads: '🏠 Downloads',
+    nav_guide: '📖 Erklärung',
+    btn_tr: '🌍 Übersetzen',
+    tr_title: '🌍 In jede Sprache übersetzen',
+    tr_desc: 'Wähle oben NL, EN, DE, FR oder ES (100% offline). Andere Sprache?',
+    tr_web_btn: '🌐 In meiner Sprache öffnen (Google Translate)',
+    tr_local_note: '💡 Tipp: Online übersetzt dieser Knopf mit 1 Klick in jede Sprache. Auch Rechtsklick → „Übersetzen“ funktioniert immer.',
+    install_title: '✅ Bereit für 100% Offline-Installation!',
+    install_desc: 'Tippe im Browser-Menü (⋮ oder Teilen) auf App installieren / Zum Home-Bildschirm. Danach läuft er komplett offline.',
+    guide_strip_text: '✨ Warum klingt normaler digitaler Klang oft kühl und leblos? ',
+    guide_strip_link: 'Ausführliche Erklärung lesen →',
+    guide_strip_toggle: 'Kurze Erklärung hier lesen ▾',
+    og_title: '✨ Warum gewöhnlicher digitaler Klang oft „kühl und leblos“ klingt',
+    og_intro: 'Viele Musiker und feinhörige Menschen spüren, dass digitale Standardmusik hart oder flach wirkt. Vier konkrete Gründe:',
+    og_li1: '<strong>Entfernte Obertöne:</strong> MP3 und Streaming schneiden feine Klangfarben und Raumklang weg.',
+    og_li2: '<strong>Digitales Clipping:</strong> Zu laute Aufnahmen kappen Wellenspitzen und erzeugen ermüdendes Knistern.',
+    og_li3: '<strong>Grobe Software-Mixer:</strong> Mehrere Zwischenstufen nehmen dem Klang seine natürliche Wärme.',
+    og_li4: '<strong>440 Hz vs. 432 Hz:</strong> A4 = 432 Hz (-31,77 Cent) klingt für viele Ohren ruhiger, voller und organischer.',
+    og_v10: 'Dieser v10 Player lässt 432 Hz Aufnahmen 100% 1:1 unverändert, stimmt 440 Hz sauber auf 432 Hz ab und verhindert Knistern mit -2,5 dB Headroom.',
+    app_title: '🎵 432 Hz Smart DAC Player v10.1',
+    app_subtitle: '100% offline, reiner Audioplayer für jedes Smartphone, Tablet oder Computer.<br>Direkter Hardware-Pfad (EQ Aus) + Anti-Knister v10 Schutz + 5-Band Equalizer.',
+    status_ready: 'DAC Bereit — Wähle eine oder mehrere Audiodateien',
+    status_reason_ready: 'Reine Wiedergabe mit stiller Hintergrund-Messung und Anti-Knister Schutz.',
+    canvas_ready: '432 Hz Smart DAC v10 bereit (0% Hintergrundrauschen)',
+    mode_section: 'Stimmungs-Modus',
+    mode_auto_title: '🤖 Automatisch (Empfohlen)',
+    mode_auto_desc: 'Misst still im Hintergrund: 440 Hz wird 432 Hz; 432 Hz, Heilfrequenzen und Sprache bleiben rein 1:1.',
+    mode_direct_title: '💎 Immer Direkt 1:1 (432 Hz = 432 Hz)',
+    mode_direct_desc: '100% unveränderte Durchgabe ohne Tonhöhenänderung.',
+    mode_convert_title: '🔄 Immer 440 Hz → 432 Hz Umwandeln',
+    mode_convert_desc: 'Senkt 440 Hz Musik exakt im Verhältnis 432/440 (-31,77 Cent) auf 432 Hz.',
+    play_section: '📂 Musik vom Gerät abspielen',
+    pick_files: '🎵 Dateien wählen...',
+    add_files: '➕ Zur Liste hinzufügen',
+    pick_tip: '💡 <strong>Tipp:</strong> Nutze <strong>➕ Zur Liste hinzufügen</strong>, um Titel aus verschiedenen Ordnern zu kombinieren (oder <strong>ziehe</strong> Dateien hierher). Android: <strong>≡ → Audio</strong>.',
+    btn_pl_save: '💾 Liste speichern',
+    btn_pl_clear: '🗑️ Liste leeren',
+    btn_pl_confirm_save: '✅ Speichern',
+    btn_pl_cancel: 'Abbrechen',
+    pl_name_placeholder: 'Name der Playlist, z.B. Abendruhe',
+    pl_count: '📋 Playlist ({n})',
+    saved_pl_title: '💾 Gespeicherte Playlists',
+    saved_pl_sub: '(lokal gespeichert)',
+    saved_pl_empty: 'Noch keine Playlists gespeichert — klicke oben auf „💾 Liste speichern“.',
+    pl_added: '➕ {n} Titel zur Liste hinzugefügt.',
+    pl_replaced: '🎵 {n} Titel in die Liste geladen.',
+    pl_cleared: '🗑️ Liste geleert — füge Titel mit ➕ hinzu oder ziehe sie hierher.',
+    pl_saved: '✅ Playlist „{name}“ lokal gespeichert ({n} Titel).',
+    pl_loaded: '📂 Playlist „{name}“ geladen ({n} Titel).',
+    pl_deleted: '🗑️ Gespeicherte Playlist „{name}“ gelöscht.',
+    pl_need_name: 'Bitte zuerst einen Namen für die Playlist eingeben.',
+    pl_empty_err: 'Die Liste ist leer — füge zuerst Titel hinzu.',
+    pl_storage_err: 'Konnte lokal nicht speichern (evtl. zu groß für Browser-Speicher oder privater Modus).',
+    pl_confirm_del: 'Gespeicherte Playlist „{name}“ wirklich löschen?',
+    now_playing_label: 'Aktuell gewählt',
+    no_track_selected: 'Noch keine Musik gewählt',
+    time_current: 'Aktuelle Zeit:',
+    time_duration: 'Dauer:',
+    btn_prev: '⏮ Zurück',
+    btn_play: '▶ Abspielen',
+    btn_pause: '⏸ Pause',
+    btn_next: 'Weiter ⏭',
+    vol_label: '🔊 Player-Lautstärke (zusätzlich zur Gerätelautstärke)',
+    btn_remeasure: '🔍 Aktuellen Titel neu messen',
+    eq_title: '🎚️ 5-Band Equalizer',
+    eq_on: 'An',
+    eq_off: 'Aus',
+    eq_status_on: '<strong>An — Preset: {preset}</strong> (5-Band EQ + automatischer v10 Anti-Knister Headroom aktiv).',
+    eq_status_off: '<strong>Aus (Direkter Hardware-Pfad • 🛡️ v10):</strong> reiner Klang ohne zusätzliche Färbung.',
+    pre_flat: 'Linear (0 dB)', pre_warm: 'Warm (432)', pre_bass: 'Bass-Boost', pre_voice: 'Stimmen', pre_bright: 'Hell', pre_sleep: 'Schlaf', pre_custom: 'Eigene',
+    b0: 'Bass', b1: 'L-Mid', b2: 'Mid', b3: 'H-Mid', b4: 'Höhen',
+    eq_top: '⬆ Oben = +12 dB', eq_mid: 'Mitte = 0 dB', eq_bot: '⬇ Unten = -12 dB',
+    btn_eq_reset: '↺ Auf Linear (0 dB) zurücksetzen',
+    eq_note: '💡 <strong>Tipp:</strong> Mit EQ <strong>Aus</strong> bleibt das Signal auf dem direkten Hardware-Pfad. Doppelklick auf einen Regler setzt ihn auf 0 dB.',
+    test_title: '🔊 Eingebauter 432 Hz & 440 Hz Testgenerator',
+    test_desc: 'Teste live mit eigenen Ohren, dass ein 432 Hz Ton 1:1 bleibt und ein 440 Hz Ton automatisch auf 432 Hz abgestimmt wird:',
+    btn_test_432: '432 Hz Quelle<br><small>(Bleibt 1:1 432 Hz)</small>',
+    btn_test_440: '440 Hz Quelle<br><small>(Wird 432 Hz)</small>',
+    btn_stop: '⏹ Stopp',
+    footer: '432 Hz Smart DAC v10.2 • 100% Offline',
+    footer_collab: '✨ Entstanden in Zusammenarbeit mit <strong>Antigravity AI</strong>, verbunden mit weiteren intelligenten KI-Anwendungen.',
+    badge_measure: '🔍 STILLE HINTERGRUND-MESSUNG...',
+    badge_direct_eq: '✅ DIREKT 1:1 + 🎚️ 5-BAND EQ • 🛡️ v10',
+    badge_direct: '✅ DIREKT 1:1 REIN • 🛡️ ANTI-KNISTER v10',
+    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ 5-BAND EQ • 🛡️ v10',
+    badge_convert: '🔄 440 → 432 Hz (-31,77c) • 🛡️ ANTI-KNISTER v10',
+    st_direct: 'Aktiver Modus: Direkt 1:1 Rein (432 Hz = 432 Hz)',
+    st_convert: 'Aktiver Modus: Abgestimmt auf A4 = 432 Hz (von 440 Hz)',
+    st_measuring: 'Stille Hintergrund-Messung läuft...',
+    rs_measuring: 'Wiedergabe läuft unterbrechungsfrei weiter.',
+    rs_manual_direct: 'Manuell auf Direkt 1:1 — unveränderte Wiedergabe.',
+    rs_manual_convert: 'Manuell auf 440 Hz → 432 Hz (-31,77 Cent).',
+    rs_auto_wait: 'Automatisch: misst die Datei still, sobald ein Titel gewählt wird.',
+    rs_large: 'Große Datei → Direkt 1:1 ohne Speicherlast (ggf. manuell 440→432 wählen).',
+    rs_silent: 'Stille erkannt → Direkt 1:1 (tippe auf Neu messen, sobald Musik spielt).',
+    rs_err: 'Hintergrund-Analyse nicht möglich → sicher auf Direkt 1:1.',
+    rs_nontonal: 'Keine klare Tonhöhe (z.B. Sprache/Natur) → sicher auf Direkt 1:1',
+    rs_nonstd: 'Keine Standard 440/432-Stimmung (Peak {f} Hz) → sicher auf Direkt 1:1',
+    rs_pure432: 'Reine 432 Hz Stimmung erkannt ({f} Hz) → Bleibt Direkt 1:1 [Verriegelt]',
+    rs_pure440: '440 Hz Stimmung erkannt ({f} Hz) → Auf 432 Hz abgestimmt [Verriegelt]',
+    rs_mus432: 'Musik in A4 = 432 Hz erkannt (Peak {f} Hz) → Direkt 1:1',
+    rs_mus440: 'Musik in A4 = 440 Hz erkannt (Peak {f} Hz) → 440 → 432 Hz',
+    rs_unclear: 'Stimmung nicht eindeutig (Peak {f} Hz) → sicher auf Direkt 1:1',
+    rs_test_conv: 'Testton {f} Hz → abgestimmt auf {out} Hz',
+    rs_test_dir: 'Testton {f} Hz → bleibt rein 1:1 ({out} Hz)'
+  },
+  fr: {
+    page_title: 'Lecteur 432 Hz Smart DAC v10',
+    nav_downloads: '🏠 Téléchargements',
+    nav_guide: '📖 Guide',
+    btn_tr: '🌍 Traduire',
+    tr_title: '🌍 Traduire dans toute langue',
+    tr_desc: 'Choisissez NL, EN, DE, FR ou ES ci-dessus (100% hors-ligne). Autre langue ?',
+    tr_web_btn: '🌐 Ouvrir dans ma langue (Google Translate)',
+    tr_local_note: '💡 Astuce : en ligne, ce bouton traduit en 1 clic. Clic droit → « Traduire » fonctionne aussi dans tout navigateur.',
+    install_title: '✅ Prêt pour l’installation 100% hors-ligne !',
+    install_desc: 'Appuyez sur le menu du navigateur (⋮ ou Partager) → Installer l’application / Sur l’écran d’accueil.',
+    guide_strip_text: '✨ Pourquoi l’audio numérique standard paraît souvent froid et sans vie ? ',
+    guide_strip_link: 'Lire le guide complet →',
+    guide_strip_toggle: 'Lire l’explication ici ▾',
+    og_title: '✨ Pourquoi l’audio numérique standard paraît souvent « froid et sans âme »',
+    og_intro: 'De nombreux musiciens et auditeurs sensibles trouvent le son numérique courant dur ou plat. Quatre causes concrètes :',
+    og_li1: '<strong>Harmoniques supprimées :</strong> Le MP3 et le streaming retirent les nuances les plus fines.',
+    og_li2: '<strong>Écrêtage numérique :</strong> Les enregistrements trop forts coupent les crêtes et créent des crépitements.',
+    og_li3: '<strong>Mixeurs logiciels grossiers :</strong> Les traitements superflus ternissent la chaleur naturelle.',
+    og_li4: '<strong>440 Hz vs 432 Hz :</strong> Le La 432 Hz (-31,77 cents) est souvent perçu comme plus rond et apaisant.',
+    og_v10: 'Ce lecteur v10 laisse le 432 Hz 100% intact (1:1), accorde le 440 Hz en 432 Hz et évite tout crépitement grâce à une marge de -2,5 dB.',
+    app_title: '🎵 Lecteur 432 Hz Smart DAC v10',
+    app_subtitle: 'Lecteur audio pur 100% hors-ligne pour smartphone, tablette ou ordinateur.<br>Chemin matériel direct (EQ Coupé) + protection Anti-Crépitement v10 + EQ 5 bandes.',
+    status_ready: 'DAC Prêt — Choisissez un ou plusieurs fichiers audio',
+    status_reason_ready: 'Lecture pure avec analyse silencieuse en arrière-plan et marge anti-crépitement.',
+    canvas_ready: '432 Hz Smart DAC v10 prêt (0% bruit de fond)',
+    mode_section: 'Mode d’Accordage',
+    mode_auto_title: '🤖 Automatique (Recommandé)',
+    mode_auto_desc: 'Analyse en silence : le 440 Hz devient 432 Hz ; le 432 Hz, les fréquences harmoniques et la voix restent 1:1.',
+    mode_direct_title: '💎 Toujours Direct 1:1 (432 Hz = 432 Hz)',
+    mode_direct_desc: 'Transmission 100% intacte sans modification de hauteur.',
+    mode_convert_title: '🔄 Toujours Convertir 440 Hz → 432 Hz',
+    mode_convert_desc: 'Abaisse la musique 440 Hz exactement selon le rapport 432/440 (-31,77 cents).',
+    play_section: '📂 Lire de la Musique depuis votre Appareil',
+    pick_files: '🎵 Choisir fichiers...',
+    add_files: '➕ Ajouter à la liste',
+    pick_tip: '💡 <strong>Astuce :</strong> Utilisez <strong>➕ Ajouter à la liste</strong> pour réunir des pistes de plusieurs dossiers (ou <strong>glissez-déposez</strong> ici). Android : <strong>≡ → Audio</strong>.',
+    btn_pl_save: '💾 Enregistrer',
+    btn_pl_clear: '🗑️ Vider la liste',
+    btn_pl_confirm_save: '✅ Sauver',
+    btn_pl_cancel: 'Annuler',
+    pl_name_placeholder: 'Nom de la liste, ex. Détente du soir',
+    pl_count: '📋 Liste ({n})',
+    saved_pl_title: '💾 Mes listes enregistrées',
+    saved_pl_sub: '(enregistré localement)',
+    saved_pl_empty: 'Aucune liste enregistrée — cliquez sur « 💾 Enregistrer » ci-dessus.',
+    pl_added: '➕ {n} piste(s) ajoutée(s) à la liste.',
+    pl_replaced: '🎵 {n} piste(s) chargée(s) dans la liste.',
+    pl_cleared: '🗑️ Liste vidée — ajoutez des pistes avec ➕ ou glissez-les ici.',
+    pl_saved: '✅ Liste « {name} » enregistrée ({n} pistes).',
+    pl_loaded: '📂 Liste « {name} » chargée ({n} pistes).',
+    pl_deleted: '🗑️ Liste « {name} » supprimée.',
+    pl_need_name: 'Veuillez d’abord saisir un nom pour votre liste.',
+    pl_empty_err: 'La liste est vide — ajoutez d’abord des pistes.',
+    pl_storage_err: 'Enregistrement local impossible (quota navigateur dépassé ou mode privé).',
+    pl_confirm_del: 'Supprimer la liste enregistrée « {name} » ?',
+    now_playing_label: 'Sélection actuelle',
+    no_track_selected: 'Aucun fichier sélectionné',
+    time_current: 'Temps :',
+    time_duration: 'Durée :',
+    btn_prev: '⏮ Préc.',
+    btn_play: '▶ Lecture',
+    btn_pause: '⏸ Pause',
+    btn_next: 'Suiv. ⏭',
+    vol_label: '🔊 Volume du lecteur (en plus du volume de l’appareil)',
+    btn_remeasure: '🔍 Réanalyser la piste actuelle',
+    eq_title: '🎚️ Égaliseur 5 Bandes',
+    eq_on: 'Actif',
+    eq_off: 'Coupé',
+    eq_status_on: '<strong>Actif — Préréglage : {preset}</strong> (EQ 5 bandes + marge anti-crépitement v10).',
+    eq_status_off: '<strong>Coupé (Chemin Matériel Direct • 🛡️ v10) :</strong> son direct sans coloration.',
+    pre_flat: 'Plat (0 dB)', pre_warm: 'Chaud (432)', pre_bass: 'Basses+', pre_voice: 'Voix', pre_bright: 'Clair', pre_sleep: 'Repos', pre_custom: 'Perso',
+    b0: 'Basses', b1: 'B-méd', b2: 'Méd', b3: 'H-méd', b4: 'Aigus',
+    eq_top: '⬆ Haut = +12 dB', eq_mid: 'Centre = 0 dB', eq_bot: '⬇ Bas = -12 dB',
+    btn_eq_reset: '↺ Réinitialiser à Plat (0 dB)',
+    eq_note: '💡 <strong>Astuce :</strong> EQ <strong>Coupé</strong> conserve le chemin matériel direct. Double-cliquez sur un curseur pour le remettre à 0 dB.',
+    test_title: '🔊 Générateur de Test 432 Hz & 440 Hz',
+    test_desc: 'Vérifiez en direct qu’un son à 432 Hz reste 1:1, tandis qu’un son à 440 Hz descend automatiquement à 432 Hz :',
+    btn_test_432: 'Source 432 Hz<br><small>(Reste 1:1 432 Hz)</small>',
+    btn_test_440: 'Source 440 Hz<br><small>(Accordé à 432 Hz)</small>',
+    btn_stop: '⏹ Stop',
+    footer: '432 Hz Smart DAC v10.2 • 100% Hors-ligne',
+    footer_collab: '✨ Créé en collaboration avec <strong>Antigravity AI</strong>, associé à d’autres applications d’IA intelligentes.',
+    badge_measure: '🔍 ANALYSE SILENCIEUSE...',
+    badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ EQ 5 BANDES • 🛡️ v10',
+    badge_direct: '✅ DIRECT 1:1 PUR • 🛡️ ANTI-CRÉPITEMENT v10',
+    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ EQ 5 BANDES • 🛡️ v10',
+    badge_convert: '🔄 440 → 432 Hz (-31,77c) • 🛡️ ANTI-CRÉPITEMENT v10',
+    st_direct: 'Mode actif : Direct 1:1 Pur (432 Hz = 432 Hz)',
+    st_convert: 'Mode actif : Accordé sur La = 432 Hz (depuis 440 Hz)',
+    st_measuring: 'Analyse silencieuse en cours...',
+    rs_measuring: 'La lecture continue sans aucune interruption.',
+    rs_manual_direct: 'Verrouillé sur Direct 1:1 — lecture pure sans altération.',
+    rs_manual_convert: 'Verrouillé sur 440 Hz → 432 Hz (-31,77 cents).',
+    rs_auto_wait: 'Automatique : analyse le fichier en silence dès sa sélection.',
+    rs_large: 'Fichier volumineux → Direct 1:1 (ou choisissez 440→432 manuellement).',
+    rs_silent: 'Passage silencieux → reste sur Direct 1:1 (réanalysez pendant la musique).',
+    rs_err: 'Analyse impossible → reste en sécurité sur Direct 1:1.',
+    rs_nontonal: 'Pas de hauteur musicale claire (voix/nature) → Direct 1:1',
+    rs_nonstd: 'Accordage non standard (pic {f} Hz) → Direct 1:1',
+    rs_pure432: 'Accordage pur 432 Hz détecté ({f} Hz) → Reste Direct 1:1 [Verrouillé]',
+    rs_pure440: 'Accordage 440 Hz détecté ({f} Hz) → Accordé en 432 Hz [Verrouillé]',
+    rs_mus432: 'Musique en La = 432 Hz détectée (pic {f} Hz) → Direct 1:1',
+    rs_mus440: 'Musique en La = 440 Hz détectée (pic {f} Hz) → 440 → 432 Hz',
+    rs_unclear: 'Accordage ambigu (pic {f} Hz) → Direct 1:1 par sécurité',
+    rs_test_conv: 'Son de test {f} Hz → accordé à {out} Hz',
+    rs_test_dir: 'Son de test {f} Hz → reste pur 1:1 ({out} Hz)'
+  },
+  es: {
+    page_title: 'Reproductor 432 Hz Smart DAC v10',
+    nav_downloads: '🏠 Descargas',
+    nav_guide: '📖 Guía',
+    btn_tr: '🌍 Traducir',
+    tr_title: '🌍 Traducir a cualquier idioma',
+    tr_desc: 'Elige NL, EN, DE, FR o ES arriba (100% sin conexión). ¿Otro idioma?',
+    tr_web_btn: '🌐 Abrir en mi idioma (Google Translate)',
+    tr_local_note: '💡 Consejo: en línea este botón traduce en 1 clic. También clic derecho → «Traducir» en cualquier navegador.',
+    install_title: '✅ ¡Listo para instalar 100% sin conexión!',
+    install_desc: 'Toca el menú del navegador (⋮ o Compartir) → Instalar app / Añadir a pantalla de inicio.',
+    guide_strip_text: '✨ ¿Por qué el audio digital estándar suele sonar frío y sin vida? ',
+    guide_strip_link: 'Leer la guía completa →',
+    guide_strip_toggle: 'Leer explicación aquí ▾',
+    og_title: '✨ Por qué el audio digital estándar suele sonar «frío y sin sentimiento»',
+    og_intro: 'Muchos músicos y oyentes sensibles sienten que el sonido digital cotidiano resulta áspero o plano. Cuatro causas concretas:',
+    og_li1: '<strong>Armónicos eliminados:</strong> MP3 y streaming recortan los matices sutiles y la reverberación natural.',
+    og_li2: '<strong>Recorte digital (clipping):</strong> Las grabaciones muy fuertes cortan las crestas y generan chasquidos.',
+    og_li3: '<strong>Mezcladores de software bruscos:</strong> Múltiples capas digitales apagan la calidez original.',
+    og_li4: '<strong>440 Hz vs 432 Hz:</strong> La = 432 Hz (-31,77 cents) resulta más cálido, sereno y orgánico para muchos oídos.',
+    og_v10: 'Este reproductor v10 deja el 432 Hz 100% intacto (1:1), afina el 440 Hz a 432 Hz y evita chasquidos con -2,5 dB de margen seguro.',
+    app_title: '🎵 Reproductor 432 Hz Smart DAC v10',
+    app_subtitle: 'Reproductor puro 100% sin conexión para cualquier móvil, tablet u ordenador.<br>Ruta directa de hardware (EQ Apagado) + protección Anti-Chasquidos v10 + EQ 5 bandas.',
+    status_ready: 'DAC Listo — Elige uno o más archivos de audio',
+    status_reason_ready: 'Reproducción pura con análisis silencioso y protección anti-chasquidos.',
+    canvas_ready: '432 Hz Smart DAC v10 listo (0% ruido de fondo)',
+    mode_section: 'Modo de Afinación',
+    mode_auto_title: '🤖 Automático (Recomendado)',
+    mode_auto_desc: 'Analiza en silencio: 440 Hz pasa a 432 Hz; 432 Hz, tonos sanadores y voz permanecen 1:1.',
+    mode_direct_title: '💎 Siempre Directo 1:1 (432 Hz = 432 Hz)',
+    mode_direct_desc: 'Reproducción 100% sin cambios en la afinación.',
+    mode_convert_title: '🔄 Siempre Convertir 440 Hz → 432 Hz',
+    mode_convert_desc: 'Baja la música en 440 Hz exactamente según el factor 432/440 (-31,77 cents).',
+    play_section: '📂 Reproducir Música desde tu Dispositivo',
+    pick_files: '🎵 Elegir archivos...',
+    add_files: '➕ Añadir a la lista',
+    pick_tip: '💡 <strong>Consejo:</strong> Usa <strong>➕ Añadir a la lista</strong> para combinar pistas de distintas carpetas (o <strong>arrastra</strong> archivos aquí). Android: <strong>≡ → Audio</strong>.',
+    btn_pl_save: '💾 Guardar lista',
+    btn_pl_clear: '🗑️ Vaciar lista',
+    btn_pl_confirm_save: '✅ Guardar',
+    btn_pl_cancel: 'Cancelar',
+    pl_name_placeholder: 'Nombre de la lista, ej. Relax noche',
+    pl_count: '📋 Lista ({n})',
+    saved_pl_title: '💾 Mis listas guardadas',
+    saved_pl_sub: '(guardado localmente)',
+    saved_pl_empty: 'Aún no hay listas guardadas — pulsa «💾 Guardar lista» arriba.',
+    pl_added: '➕ {n} pista(s) añadida(s) a tu lista.',
+    pl_replaced: '🎵 {n} pista(s) cargada(s) en la lista.',
+    pl_cleared: '🗑️ Lista vaciada — añade pistas con ➕ o arrástralas aquí.',
+    pl_saved: '✅ Lista «{name}» guardada localmente ({n} pistas).',
+    pl_loaded: '📂 Lista «{name}» cargada ({n} pistas).',
+    pl_deleted: '🗑️ Lista guardada «{name}» eliminada.',
+    pl_need_name: 'Escribe primero un nombre para tu lista.',
+    pl_empty_err: 'La lista está vacía — añade pistas primero.',
+    pl_storage_err: 'No se pudo guardar localmente (límite de almacenamiento o modo privado).',
+    pl_confirm_del: '¿Eliminar la lista guardada «{name}»?',
+    now_playing_label: 'Seleccionado ahora',
+    no_track_selected: 'Aún no hay música seleccionada',
+    time_current: 'Tiempo:',
+    time_duration: 'Duración:',
+    btn_prev: '⏮ Ant.',
+    btn_play: '▶ Reproducir',
+    btn_pause: '⏸ Pausa',
+    btn_next: 'Sig. ⏭',
+    vol_label: '🔊 Volumen del reproductor (junto al volumen del dispositivo)',
+    btn_remeasure: '🔍 Volver a analizar pista actual',
+    eq_title: '🎚️ Ecualizador de 5 Bandas',
+    eq_on: 'Sí',
+    eq_off: 'No',
+    eq_status_on: '<strong>Activo — Ajuste: {preset}</strong> (EQ 5 bandas + margen anti-chasquidos v10).',
+    eq_status_off: '<strong>Apagado (Ruta Directa • 🛡️ v10):</strong> sonido directo sin coloración adicional.',
+    pre_flat: 'Plano (0 dB)', pre_warm: 'Cálido (432)', pre_bass: 'Graves+', pre_voice: 'Voces', pre_bright: 'Claro', pre_sleep: 'Relax', pre_custom: 'Manual',
+    b0: 'Graves', b1: 'G-med', b2: 'Med', b3: 'A-med', b4: 'Agudos',
+    eq_top: '⬆ Arriba = +12 dB', eq_mid: 'Centro = 0 dB', eq_bot: '⬇ Abajo = -12 dB',
+    btn_eq_reset: '↺ Restablecer a Plano (0 dB)',
+    eq_note: '💡 <strong>Consejo:</strong> Con EQ <strong>Apagado</strong> el sonido va por la ruta directa de hardware. Haz doble clic en un deslizador para ponerlo en 0 dB.',
+    test_title: '🔊 Generador de Prueba 432 Hz y 440 Hz',
+    test_desc: 'Comprueba en vivo que un tono de 432 Hz sigue 1:1 en 432 Hz, y un tono de 440 Hz baja automáticamente a 432 Hz:',
+    btn_test_432: 'Fuente 432 Hz<br><small>(Sigue 1:1 432 Hz)</small>',
+    btn_test_440: 'Fuente 440 Hz<br><small>(Pasa a 432 Hz)</small>',
+    btn_stop: '⏹ Parar',
+    footer: '432 Hz Smart DAC v10.2 • 100% Sin Conexión',
+    footer_collab: '✨ Creado en colaboración con <strong>Antigravity AI</strong>, conectado con otras aplicaciones inteligentes de IA.',
+    badge_measure: '🔍 ANÁLISIS SILENCIOSO...',
+    badge_direct_eq: '✅ DIRECTO 1:1 + 🎚️ EQ 5 BANDAS • 🛡️ v10',
+    badge_direct: '✅ DIRECTO 1:1 PURO • 🛡️ ANTI-CHASQUIDOS v10',
+    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ EQ 5 BANDAS • 🛡️ v10',
+    badge_convert: '🔄 440 → 432 Hz (-31,77c) • 🛡️ ANTI-CHASQUIDOS v10',
+    st_direct: 'Modo activo: Directo 1:1 Puro (432 Hz = 432 Hz)',
+    st_convert: 'Modo activo: Afinado a La = 432 Hz (desde 440 Hz)',
+    st_measuring: 'Análisis silencioso en curso...',
+    rs_measuring: 'El audio sigue sonando sin cortes.',
+    rs_manual_direct: 'Bloqueado en Directo 1:1 — reproducción pura sin alteración.',
+    rs_manual_convert: 'Bloqueado en 440 Hz → 432 Hz (-31,77 cents).',
+    rs_auto_wait: 'Automático: analiza el archivo en silencio al elegir una pista.',
+    rs_large: 'Archivo grande → Directo 1:1 sin carga de memoria (o elige 440→432).',
+    rs_silent: 'Silencio detectado → Directo 1:1 (vuelve a analizar cuando suene música).',
+    rs_err: 'No se pudo analizar en segundo plano → seguro en Directo 1:1.',
+    rs_nontonal: 'Sin tono musical claro (voz/naturaleza) → Directo 1:1',
+    rs_nonstd: 'Afinación no estándar (pico {f} Hz) → Directo 1:1',
+    rs_pure432: 'Afinación pura 432 Hz detectada ({f} Hz) → Sigue Directo 1:1 [Bloqueado]',
+    rs_pure440: 'Afinación 440 Hz detectada ({f} Hz) → Afinado a 432 Hz [Bloqueado]',
+    rs_mus432: 'Música en La = 432 Hz detectada (pico {f} Hz) → Directo 1:1',
+    rs_mus440: 'Música en La = 440 Hz detectada (pico {f} Hz) → 440 → 432 Hz',
+    rs_unclear: 'Afinación ambigua (pico {f} Hz) → seguro en Directo 1:1',
+    rs_test_conv: 'Tono de prueba {f} Hz → afinado a {out} Hz',
+    rs_test_dir: 'Tono de prueba {f} Hz → sigue puro 1:1 ({out} Hz)'
+  }
+};
+
+function detectLang() {
+  try {
+    const q = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase().slice(0, 2);
+    if (SUPPORTED_LANGS.includes(q)) {
+      try { localStorage.setItem(LANG_STORAGE_KEY, q); } catch (e) {}
+      return q;
+    }
+  } catch (e) {}
+  try {
+    const s = localStorage.getItem(LANG_STORAGE_KEY);
+    if (s && SUPPORTED_LANGS.includes(s)) return s;
+  } catch (e) {}
+  const nav = (navigator.language || 'en').toLowerCase().slice(0, 2);
+  return SUPPORTED_LANGS.includes(nav) ? nav : 'en';
+}
+
+let currentLang = detectLang();
+function T(key, vars) {
+  const dict = I18N[currentLang] || I18N.en;
+  let str = dict[key] !== undefined ? dict[key] : (I18N.en[key] || key);
+  if (vars) {
+    Object.keys(vars).forEach((k) => {
+      str = str.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]);
+    });
+  }
+  return str;
+}
+
+const RATIO_432 = 432.0 / 440.0;
+const FFT_SIZE = 16384;
+const WEBAUDIO_HEADROOM_GAIN = 0.75;   // -2.5 dB inside WebAudio (EQ On)
+const HARDWARE_HEADROOM_GAIN = 0.80;   // -1.94 dB on <audio> (EQ Off)
+const VOL_STORAGE_KEY = 'smart_dac_432_vol_v10';
+const EQ_STORAGE_KEY = 'smart_dac_432_eq_v1';
+
+let userMode = 'auto';
+let activeRoute = 'direct';
+let measureJobId = 0;
+let appVolumePct = 90;
+
+let testAudioCtx = null;
+let testOsc = null;
+let testGain = null;
+
+const EQ_BAND_CONFIG = [
+  { freq: 60,    type: 'lowshelf',  q: 0.7 },
+  { freq: 230,   type: 'peaking',   q: 1.0 },
+  { freq: 910,   type: 'peaking',   q: 1.0 },
+  { freq: 3600,  type: 'peaking',   q: 1.0 },
+  { freq: 14000, type: 'highshelf', q: 0.7 }
+];
+const EQ_PRESETS = {
+  flat:   { key: 'pre_flat',   gains: [0, 0, 0, 0, 0] },
+  warm:   { key: 'pre_warm',   gains: [3.5, 2.0, 0, -1.0, -1.5] },
+  bass:   { key: 'pre_bass',   gains: [6.0, 3.0, 0, 0, 1.0] },
+  voice:  { key: 'pre_voice',  gains: [-3.0, 1.0, 4.0, 3.5, -1.0] },
+  bright: { key: 'pre_bright', gains: [0, -1.0, 1.5, 3.5, 4.5] },
+  sleep:  { key: 'pre_sleep',  gains: [2.0, 1.5, -1.0, -3.0, -4.0] }
+};
+
+let eqEnabled = false;
+let eqPreset = 'flat';
+let eqGains = [0, 0, 0, 0, 0];
+let eqAudioCtx = null;
+let eqSource = null;
+let eqHeadroom = null;
+let eqPreamp = null;
+let eqFilters = [];
+let eqLimiter = null;
+let eqShaper = null;
+let eqMaster = null;
+let eqConnectedToCurrentPlayer = false;
+
+let playlist = [];
+let currentTrackIndex = -1;
+
+let player = document.getElementById('audioPlayer');
+const fileInput = document.getElementById('audioFileInput');
+const addFileInput = document.getElementById('addFileInput');
+const audioCard = document.getElementById('audioCard');
+const playlistEl = document.getElementById('playlistEl');
+const plCountLabel = document.getElementById('plCountLabel');
+const plSaveRow = document.getElementById('plSaveRow');
+const plNameInput = document.getElementById('plNameInput');
+const plFeedback = document.getElementById('plFeedback');
+const savedPlaylistsWrap = document.getElementById('savedPlaylistsWrap');
+const nowPlayingTitle = document.getElementById('nowPlayingTitle');
+const playPauseBtn = document.getElementById('playPauseBtn');
+const seekBar = document.getElementById('seekBar');
+const currentTimeLabel = document.getElementById('currentTimeLabel');
+const durationLabel = document.getElementById('durationLabel');
+const volumeBar = document.getElementById('volumeBar');
+const volumeLabel = document.getElementById('volumeLabel');
+const eqToggleEl = document.getElementById('eqToggle');
+const eqToggleTextEl = document.getElementById('eqToggleText');
+const eqStatusLineEl = document.getElementById('eqStatusLine');
+const eqBodyEl = document.getElementById('eqBody');
+const canvas = document.getElementById('specCanvas');
+const ctx2d = canvas.getContext('2d');
+let isSeeking = false;
+
+if (IS_STANDALONE_OFFLINE_FILE) {
+  const nav = document.getElementById('webNavLinks');
+  if (nav) nav.style.display = 'none';
+  const stripLink = document.getElementById('guideStripLink');
+  if (stripLink) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'inline-guide-btn';
+    btn.setAttribute('data-t', 'guide_strip_toggle');
+    btn.addEventListener('click', () => {
+      document.getElementById('offlineGuidePanel').classList.toggle('open');
+    });
+    stripLink.parentNode.replaceChild(btn, stripLink);
+  }
+}
+
+function applyAppLanguage(lang) {
+  if (!SUPPORTED_LANGS.includes(lang)) lang = 'en';
+  currentLang = lang;
+  try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
+  document.documentElement.lang = lang;
+  document.title = T('page_title');
+
+  document.querySelectorAll('[data-t]').forEach((el) => {
+    const k = el.getAttribute('data-t');
+    if (el === nowPlayingTitle && currentTrackIndex >= 0) return;
+    if (el === playPauseBtn && player && !player.paused) {
+      el.textContent = T('btn_pause');
+      return;
+    }
+    el.textContent = T(k);
+  });
+  document.querySelectorAll('[data-t-html]').forEach((el) => {
+    el.innerHTML = T(el.getAttribute('data-t-html'));
+  });
+  document.querySelectorAll('.lang-pill').forEach((btn) => {
+    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+  });
+  if (plNameInput) plNameInput.placeholder = T('pl_name_placeholder');
+  if (typeof renderPlaylist === 'function') renderPlaylist();
+  if (typeof renderSavedPlaylistsCache === 'function') renderSavedPlaylistsCache();
+  updateEqUI();
+  updateUI(null, null, false);
+}
+
+document.querySelectorAll('.lang-pill').forEach((btn) => {
+  btn.addEventListener('click', () => applyAppLanguage(btn.getAttribute('data-lang')));
+});
+
+(function initAppTranslatePopover() {
+  const btn = document.getElementById('appTrBtn');
+  const pop = document.getElementById('appTrPop');
+  const link = document.getElementById('appTrWebLink');
+  const note = document.getElementById('appTrLocalNote');
+  if (!btn || !pop) return;
+  const isHttp = (location.protocol === 'http:' || location.protocol === 'https:') &&
+                 location.hostname !== '127.0.0.1' && location.hostname !== 'localhost';
+  if (link) {
+    if (isHttp && !IS_STANDALONE_OFFLINE_FILE) {
+      link.href = 'https://translate.google.com/translate?sl=auto&tl=auto&u=' + encodeURIComponent(window.location.href);
+      link.style.display = 'block';
+      if (note) note.style.display = 'none';
+    } else {
+      link.style.display = 'none';
+      if (note) note.style.display = 'block';
+    }
+  }
+  btn.addEventListener('click', (e) => { e.stopPropagation(); pop.classList.toggle('open'); });
+  document.addEventListener('click', (e) => { if (!pop.contains(e.target) && e.target !== btn) pop.classList.remove('open'); });
+})();
+
+// =========================================================================
+// TIJD, VOLUME, ANTI-KNETTER CURVE & HARDWARE-AFSPEELSNELHEID
+// =========================================================================
+
+function formatTime(sec) {
+  if (!isFinite(sec) || sec < 0) return '00:00';
+  const total = Math.floor(sec);
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  const mm = String(m).padStart(2, '0');
+  const ss = String(s).padStart(2, '0');
+  return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+}
+
+function updateSeekBarVisual(current, duration) {
+  const validDur = isFinite(duration) && duration > 0 ? duration : 0;
+  const clamped = validDur > 0 ? Math.max(0, Math.min(validDur, current || 0)) : 0;
+  currentTimeLabel.textContent = formatTime(clamped);
+  durationLabel.textContent = formatTime(validDur);
+  const pct = validDur > 0 ? (clamped / validDur) * 100 : 0;
+  seekBar.style.background = `linear-gradient(to right, #10b981 ${pct}%, #334155 ${pct}%)`;
+  if (!isSeeking && validDur > 0) {
+    seekBar.max = validDur;
+    seekBar.value = clamped;
+  }
+}
+
+function updateVolumeVisual(pct) {
+  const c = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+  if (volumeLabel) volumeLabel.textContent = `${c}%`;
+  if (volumeBar) {
+    volumeBar.value = c;
+    volumeBar.style.background = `linear-gradient(to right, #3b82f6 ${c}%, #334155 ${c}%)`;
+  }
+}
+
+function applyEffectiveVolume() {
+  const lin = appVolumePct / 100.0;
+  if (eqConnectedToCurrentPlayer && eqMaster && eqAudioCtx) {
+    try { player.volume = 1.0; } catch (e) {}
+    eqMaster.gain.setTargetAtTime(lin, eqAudioCtx.currentTime, 0.02);
+  } else {
+    try { player.volume = Math.max(0, Math.min(1, HARDWARE_HEADROOM_GAIN * lin)); } catch (e) {}
+  }
+}
+
+function setAppVolume(pct, save = true) {
+  appVolumePct = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+  updateVolumeVisual(appVolumePct);
+  applyEffectiveVolume();
+  if (save) {
+    try { localStorage.setItem(VOL_STORAGE_KEY, String(appVolumePct)); } catch (e) {}
+  }
+}
+
+try {
+  const sv = localStorage.getItem(VOL_STORAGE_KEY);
+  if (sv !== null && sv !== '') {
+    const v = Number(sv);
+    if (isFinite(v)) appVolumePct = Math.max(0, Math.min(100, Math.round(v)));
+  }
+} catch (e) {}
+updateVolumeVisual(appVolumePct);
+if (volumeBar) volumeBar.addEventListener('input', () => setAppVolume(volumeBar.value, true));
+
+function buildSoftClipCurve(threshold = 0.89125, ceiling = 0.985, samples = 8192) {
+  const curve = new Float32Array(samples);
+  const span = ceiling - threshold;
+  for (let i = 0; i < samples; i++) {
+    const x = (i * 2) / (samples - 1) - 1;
+    const ax = Math.abs(x);
+    if (ax <= threshold) {
+      curve[i] = x;
+    } else {
+      curve[i] = Math.sign(x) * (threshold + span * Math.tanh((ax - threshold) / span));
+    }
+  }
+  return curve;
+}
+
+function computeCombinedEqMaxBoostDb(gains, sampleRate) {
+  const sr = sampleRate || 48000;
+  const coeffs = EQ_BAND_CONFIG.map((cfg, idx) => {
+    const gDb = Math.max(-12, Math.min(12, Number(gains[idx]) || 0));
+    if (Math.abs(gDb) < 0.01) return null;
+    const A = Math.pow(10, gDb / 40);
+    const w0 = (2 * Math.PI * Math.min(cfg.freq, sr * 0.45)) / sr;
+    const cosw0 = Math.cos(w0), sinw0 = Math.sin(w0);
+    let b0, b1, b2, a0, a1, a2;
+    if (cfg.type === 'lowshelf') {
+      const alpha = sinw0 / Math.SQRT2, t = 2 * Math.sqrt(A) * alpha;
+      b0 = A * ((A + 1) - (A - 1) * cosw0 + t);
+      b1 = 2 * A * ((A - 1) - (A + 1) * cosw0);
+      b2 = A * ((A + 1) - (A - 1) * cosw0 - t);
+      a0 = (A + 1) + (A - 1) * cosw0 + t;
+      a1 = -2 * ((A - 1) + (A + 1) * cosw0);
+      a2 = (A + 1) + (A - 1) * cosw0 - t;
+    } else if (cfg.type === 'highshelf') {
+      const alpha = sinw0 / Math.SQRT2, t = 2 * Math.sqrt(A) * alpha;
+      b0 = A * ((A + 1) + (A - 1) * cosw0 + t);
+      b1 = -2 * A * ((A - 1) + (A + 1) * cosw0);
+      b2 = A * ((A + 1) + (A - 1) * cosw0 - t);
+      a0 = (A + 1) - (A - 1) * cosw0 + t;
+      a1 = 2 * ((A - 1) - (A + 1) * cosw0);
+      a2 = (A + 1) - (A - 1) * cosw0 - t;
+    } else {
+      const alpha = sinw0 / (2 * (cfg.q || 1.0));
+      b0 = 1 + alpha * A; b1 = -2 * cosw0; b2 = 1 - alpha * A;
+      a0 = 1 + alpha / A; a1 = -2 * cosw0; a2 = 1 - alpha / A;
+    }
+    return { b0: b0 / a0, b1: b1 / a0, b2: b2 / a0, a1: a1 / a0, a2: a2 / a0 };
+  });
+
+  let maxDb = 0;
+  const fMin = 20, fMax = Math.min(20000, sr * 0.48), ratio = fMax / fMin;
+  for (let k = 0; k < 128; k++) {
+    const f = fMin * Math.pow(ratio, k / 127);
+    const w = (2 * Math.PI * f) / sr;
+    const c1 = Math.cos(w), s1 = Math.sin(w), c2 = Math.cos(2 * w), s2 = Math.sin(2 * w);
+    let mag2 = 1.0;
+    for (const c of coeffs) {
+      if (!c) continue;
+      const nr = c.b0 + c.b1 * c1 + c.b2 * c2;
+      const ni = -(c.b1 * s1 + c.b2 * s2);
+      const dr = 1 + c.a1 * c1 + c.a2 * c2;
+      const di = -(c.a1 * s1 + c.a2 * s2);
+      const den = dr * dr + di * di;
+      if (den > 1e-18) mag2 *= (nr * nr + ni * ni) / den;
+    }
+    const db = 10 * Math.log10(Math.max(1e-12, mag2));
+    if (db > maxDb) maxDb = db;
+  }
+  return maxDb;
+}
+
+function updateMediaPositionState() {
+  if (!('mediaSession' in navigator) || typeof navigator.mediaSession.setPositionState !== 'function') return;
+  if (!isFinite(player.duration) || player.duration <= 0) return;
+  try {
+    navigator.mediaSession.setPositionState({
+      duration: player.duration,
+      playbackRate: player.playbackRate || 1.0,
+      position: Math.min(player.duration, Math.max(0, player.currentTime || 0))
+    });
+  } catch (e) {}
+}
+
+let usingPatchedWavSrc = false;
+
+/**
+ * Zero-copy 432 Hz WAV header-patcher:
+ * Verlaagt de sample-rate in alleen de WAV-header (bijv. 48000 -> 47127 Hz, nauwkeurig op 0,01 cent!)
+ * zonder de audiodata te kopieren (0 MB extra geheugen, <1 ms).
+ * Daardoor speelt ook 440 -> 432 Hz op Firefox Android gewoon op playbackRate = 1.0 (0% gestotter!).
+ */
+async function createPatched432WavUrl(file) {
+  if (!file) return null;
+  const nameLower = (file.name || '').toLowerCase();
+  const isWav = nameLower.endsWith('.wav') || file.type === 'audio/wav' || file.type === 'audio/x-wav';
+  if (!isWav || file.size < 44) return null;
+  try {
+    const headerLen = Math.min(file.size, 65536);
+    const headerBuf = await file.slice(0, headerLen).arrayBuffer();
+    const view = new DataView(headerBuf);
+    const riff = String.fromCharCode(view.getUint8(0), view.getUint8(1), view.getUint8(2), view.getUint8(3));
+    const wave = String.fromCharCode(view.getUint8(8), view.getUint8(9), view.getUint8(10), view.getUint8(11));
+    if (riff !== 'RIFF' || wave !== 'WAVE') return null;
+
+    let offset = 12, fmtDataOffset = -1, sampleRate = 0, blockAlign = 0, dataOffset = -1;
+    while (offset + 8 <= headerBuf.byteLength) {
+      const id = String.fromCharCode(view.getUint8(offset), view.getUint8(offset + 1), view.getUint8(offset + 2), view.getUint8(offset + 3));
+      const size = view.getUint32(offset + 4, true);
+      if (id === 'fmt ' && offset + 24 <= headerBuf.byteLength) {
+        fmtDataOffset = offset + 8;
+        sampleRate = view.getUint32(fmtDataOffset + 4, true);
+        blockAlign = view.getUint16(fmtDataOffset + 12, true);
+      } else if (id === 'data') {
+        dataOffset = offset + 8;
+        break;
+      }
+      offset += 8 + size + (size % 2);
+    }
+    if (fmtDataOffset < 0 || dataOffset < 0 || !sampleRate || !blockAlign) return null;
+
+    const newSr = Math.max(8000, Math.round(sampleRate * RATIO_432));
+    const newByteRate = newSr * blockAlign;
+    const patchedBytes = new Uint8Array(headerBuf.slice(0, dataOffset));
+    const pv = new DataView(patchedBytes.buffer);
+    pv.setUint32(fmtDataOffset + 4, newSr, true);
+    pv.setUint32(fmtDataOffset + 8, newByteRate, true);
+
+    const blob = new Blob([patchedBytes, file.slice(dataOffset)], { type: 'audio/wav' });
+    return URL.createObjectURL(blob);
+  } catch (e) {
+    return null;
+  }
+}
+
+function applyPlayerRate(route) {
+  const isConvert = route === 'convert';
+  // Als we voor een WAV-bestand de 432 Hz header-patch gebruiken, blijft playbackRate op 1.0 (0% Gecko-gestotter!)
+  const useNativeOneX = !isConvert || usingPatchedWavSrc;
+  const targetRate = useNativeOneX ? 1.0 : RATIO_432;
+  const wantPreserve = useNativeOneX;
+  if (player.preservesPitch !== wantPreserve) player.preservesPitch = wantPreserve;
+  if ('mozPreservesPitch' in player && player.mozPreservesPitch !== wantPreserve) player.mozPreservesPitch = wantPreserve;
+  if ('webkitPreservesPitch' in player && player.webkitPreservesPitch !== wantPreserve) player.webkitPreservesPitch = wantPreserve;
+  if (Math.abs(player.playbackRate - targetRate) > 1e-6) player.playbackRate = targetRate;
+  applyEffectiveVolume();
+}
+
+async function ensureTrackSourceForRoute(track, route, preservePlayback) {
+  if (!track) return;
+  let wantUrl = track.url;
+  let patched = false;
+
+  if (route === 'convert' && track.file) {
+    if (track.url432Wav === undefined) {
+      track.url432Wav = await createPatched432WavUrl(track.file);
+    }
+    if (track.url432Wav) {
+      wantUrl = track.url432Wav;
+      patched = true;
+    }
+  }
+
+  const oldPatched = usingPatchedWavSrc;
+  usingPatchedWavSrc = patched;
+
+  if (player.getAttribute('src') !== wantUrl && player.src !== wantUrl) {
+    const wasPlaying = preservePlayback && !player.paused && !player.ended;
+    const savedTime = preservePlayback && isFinite(player.currentTime) ? player.currentTime : 0;
+    let mappedTime = savedTime;
+    if (savedTime > 0 && oldPatched !== patched) {
+      mappedTime = patched ? savedTime / RATIO_432 : savedTime * RATIO_432;
+    }
+    player.src = wantUrl;
+    applyPlayerRate(route);
+    if (mappedTime > 0.05) {
+      const restore = () => {
+        player.removeEventListener('loadedmetadata', restore);
+        if (isFinite(player.duration) && player.duration > 0) {
+          player.currentTime = Math.min(Math.max(0, player.duration - 0.1), mappedTime);
+        }
+        applyPlayerRate(route);
+        if (wasPlaying) player.play().catch(() => {});
+      };
+      player.addEventListener('loadedmetadata', restore);
+    } else if (wasPlaying) {
+      player.play().catch(() => {});
+    }
+  } else {
+    applyPlayerRate(route);
+  }
+}
+
+function seekBy(deltaSeconds) {
+  if (!player.src || !isFinite(player.duration) || player.duration <= 0) return;
+  const target = Math.max(0, Math.min(player.duration, (player.currentTime || 0) + deltaSeconds));
+  player.currentTime = target;
+  applyPlayerRate(activeRoute);
+  updateSeekBarVisual(target, player.duration);
+  updateMediaPositionState();
+}
+
+// PWA Service Worker (alleen actief op webserver, niet in het losse offline bestand)
+if (!IS_STANDALONE_OFFLINE_FILE && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  navigator.serviceWorker.register('./sw.js').then(() => {
+    if (!isStandalone) {
+      document.getElementById('installBanner').style.display = 'block';
+    }
+  }).catch(() => {});
+}
+
+try {
+  const savedMode = localStorage.getItem('smart_dac_432_mode');
+  if (savedMode === 'auto' || savedMode === 'direct' || savedMode === 'convert') {
+    userMode = savedMode;
+    const radio = document.querySelector(`input[name="dacmode"][value="${savedMode}"]`);
+    if (radio) radio.checked = true;
+  }
+} catch (e) {}
+
+function clearCanvas(text) {
+  ctx2d.fillStyle = '#070b13';
+  ctx2d.fillRect(0, 0, canvas.width, canvas.height);
+  if (text) {
+    ctx2d.fillStyle = '#64748b';
+    ctx2d.font = '12px sans-serif';
+    ctx2d.textAlign = 'center';
+    ctx2d.fillText(text, canvas.width / 2, canvas.height / 2 + 4);
+  }
+}
+
+function drawSpectrum(avgPower, sampleRate, route) {
+  ctx2d.fillStyle = '#070b13';
+  ctx2d.fillRect(0, 0, canvas.width, canvas.height);
+  if (!avgPower || !sampleRate) return;
+  const binHz = sampleRate / FFT_SIZE;
+  const minBin = Math.max(1, Math.ceil(55.0 / binHz));
+  const maxBin = Math.min(avgPower.length - 2, Math.floor(2000.0 / binHz));
+  let maxPow = 1e-18;
+  for (let b = minBin; b <= maxBin; b++) if (avgPower[b] > maxPow) maxPow = avgPower[b];
+  const maxDb = 10 * Math.log10(maxPow);
+  ctx2d.strokeStyle = route === 'direct' ? '#10b981' : '#3b82f6';
+  ctx2d.lineWidth = 2;
+  ctx2d.beginPath();
+  for (let x = 0; x < canvas.width; x++) {
+    const b = minBin + Math.floor((x / canvas.width) * (maxBin - minBin));
+    const db = 10 * Math.log10(Math.max(1e-18, avgPower[b])) - maxDb;
+    const clamped = Math.max(-70, Math.min(0, db));
+    const y = canvas.height - ((clamped + 70) / 70) * (canvas.height - 10) - 4;
+    if (x === 0) ctx2d.moveTo(x, y);
+    else ctx2d.lineTo(x, y);
+  }
+  ctx2d.stroke();
+}
+
+function updateUI(title, reason, measuring) {
+  const badge = document.getElementById('modeBadge');
+  if (measuring) {
+    badge.className = 'badge badge-measure';
+    badge.textContent = T('badge_measure');
+  } else if (activeRoute === 'direct') {
+    badge.className = 'badge badge-direct';
+    badge.textContent = eqEnabled ? T('badge_direct_eq') : T('badge_direct');
+  } else {
+    badge.className = 'badge badge-convert';
+    badge.textContent = eqEnabled ? T('badge_convert_eq') : T('badge_convert');
+  }
+  if (title) document.getElementById('statusTitle').textContent = title;
+  if (reason) document.getElementById('statusReason').textContent = reason;
+}
+
+async function applyRoute(route, reasonText, preservePlayback = true) {
+  activeRoute = route;
+  if (currentTrackIndex >= 0 && playlist[currentTrackIndex]) {
+    await ensureTrackSourceForRoute(playlist[currentTrackIndex], route, preservePlayback);
+  } else {
+    usingPatchedWavSrc = false;
+    applyPlayerRate(route);
+  }
+  if (testOsc && testOsc._baseFreq && testAudioCtx) {
+    const targetFreq = route === 'convert' ? testOsc._baseFreq * RATIO_432 : testOsc._baseFreq;
+    testOsc.frequency.setValueAtTime(targetFreq, testAudioCtx.currentTime);
+  }
+  updateUI(route === 'direct' ? T('st_direct') : T('st_convert'), reasonText, false);
+  updateMediaPositionState();
+}
+
+function cancelMeasurement() { measureJobId++; }
+
+function setUserMode(mode) {
+  userMode = mode;
+  try { localStorage.setItem('smart_dac_432_mode', mode); } catch (e) {}
+  cancelMeasurement();
+  if (mode === 'direct') {
+    applyRoute('direct', T('rs_manual_direct'));
+  } else if (mode === 'convert') {
+    applyRoute('convert', T('rs_manual_convert'));
+  } else {
+    if (testOsc && testOsc._baseFreq) {
+      const is432 = Math.abs(testOsc._baseFreq - 432) < Math.abs(testOsc._baseFreq - 440);
+      const out = is432 ? testOsc._baseFreq : testOsc._baseFreq * RATIO_432;
+      applyRoute(is432 ? 'direct' : 'convert', T(is432 ? 'rs_test_dir' : 'rs_test_conv', { f: testOsc._baseFreq, out: out.toFixed(1) }));
+    } else if (currentTrackIndex >= 0 && playlist[currentTrackIndex]) {
+      measureTrackInBackground(playlist[currentTrackIndex], false);
+    } else {
+      applyRoute('direct', T('rs_auto_wait'));
+    }
+  }
+}
+
+// =========================================================================
+// STILLE ACHTERGROND-METING (PURE JS RADIX-2 FFT, 0% INVLOED OP HET GELUID)
+// =========================================================================
+
+const HANN_WIN = new Float32Array(FFT_SIZE);
+for (let i = 0; i < FFT_SIZE; i++) {
+  HANN_WIN[i] = 0.5 * (1.0 - Math.cos((2.0 * Math.PI * i) / (FFT_SIZE - 1)));
+}
+
+function fftRadix2(re, im) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) {
+      let tmp = re[i]; re[i] = re[j]; re[j] = tmp;
+      tmp = im[i]; im[i] = im[j]; im[j] = tmp;
+    }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const half = len >> 1;
+    const ang = (-2.0 * Math.PI) / len;
+    const wlenRe = Math.cos(ang), wlenIm = Math.sin(ang);
+    for (let i = 0; i < n; i += len) {
+      let wRe = 1.0, wIm = 0.0;
+      for (let j = 0; j < half; j++) {
+        const idx1 = i + j, idx2 = idx1 + half;
+        const uRe = re[idx1], uIm = im[idx1];
+        const vRe = re[idx2] * wRe - im[idx2] * wIm;
+        const vIm = re[idx2] * wIm + im[idx2] * wRe;
+        re[idx1] = uRe + vRe; im[idx1] = uIm + vIm;
+        re[idx2] = uRe - vRe; im[idx2] = uIm - vIm;
+        const nextRe = wRe * wlenRe - wIm * wlenIm;
+        wIm = wRe * wlenIm + wIm * wlenRe;
+        wRe = nextRe;
+      }
+    }
+  }
+}
+
+async function readWavSamplesFromFile(file, targetTimeSec) {
+  const headerBuf = await file.slice(0, Math.min(file.size, 65536)).arrayBuffer();
+  const view = new DataView(headerBuf);
+  if (headerBuf.byteLength < 44) return null;
+  const riff = String.fromCharCode(view.getUint8(0), view.getUint8(1), view.getUint8(2), view.getUint8(3));
+  const wave = String.fromCharCode(view.getUint8(8), view.getUint8(9), view.getUint8(10), view.getUint8(11));
+  if (riff !== 'RIFF' || wave !== 'WAVE') return null;
+
+  let offset = 12, audioFormat = 0, numChannels = 0, sampleRate = 0, bitsPerSample = 0, dataOffset = -1, dataSize = 0;
+  while (offset + 8 <= headerBuf.byteLength) {
+    const id = String.fromCharCode(view.getUint8(offset), view.getUint8(offset + 1), view.getUint8(offset + 2), view.getUint8(offset + 3));
+    const size = view.getUint32(offset + 4, true);
+    if (id === 'fmt ' && offset + 24 <= headerBuf.byteLength) {
+      audioFormat = view.getUint16(offset + 8, true);
+      numChannels = view.getUint16(offset + 10, true);
+      sampleRate = view.getUint32(offset + 12, true);
+      bitsPerSample = view.getUint16(offset + 22, true);
+    } else if (id === 'data') {
+      dataOffset = offset + 8;
+      dataSize = Math.min(size, Math.max(0, file.size - dataOffset));
+      break;
+    }
+    offset += 8 + size + (size % 2);
+  }
+  if (dataOffset < 0 || !sampleRate || !numChannels) return null;
+  if (!((audioFormat === 1 && (bitsPerSample === 16 || bitsPerSample === 24 || bitsPerSample === 32 || bitsPerSample === 8)) ||
+        (audioFormat === 3 && bitsPerSample === 32))) return null;
+
+  const bytesPerSample = bitsPerSample / 8;
+  const blockAlign = numChannels * bytesPerSample;
+  const totalFrames = Math.floor(dataSize / blockAlign);
+  if (totalFrames < FFT_SIZE) return null;
+
+  const durationSec = totalFrames / sampleRate;
+  // Supersnelle, vederlichte WAV-meting: lees alleen 8 kleine gerichte hapjes van exact 16.384 samples (~512 KB totaal i.p.v. 10 MB!)
+  const numSlices = 8;
+  const sliceFrames = FFT_SIZE;
+  const startFrames = [];
+  if (typeof targetTimeSec === 'number' && targetTimeSec > 0 && targetTimeSec < durationSec - 0.5) {
+    const base = Math.max(0, Math.min(totalFrames - sliceFrames, Math.floor(targetTimeSec * sampleRate)));
+    for (let k = 0; k < 4; k++) {
+      const f = Math.min(totalFrames - sliceFrames, base + k * Math.floor(sampleRate * 1.2));
+      if (!startFrames.length || f > startFrames[startFrames.length - 1]) startFrames.push(f);
+    }
+  } else {
+    const minF = Math.min(totalFrames - sliceFrames, Math.floor(Math.min(1.5, durationSec * 0.05) * sampleRate));
+    const maxF = Math.max(minF, Math.min(totalFrames - sliceFrames, Math.floor(Math.min(durationSec * 0.65, 90) * sampleRate)));
+    for (let k = 0; k < numSlices; k++) {
+      const f = minF + Math.floor(((maxF - minF) * k) / Math.max(1, numSlices - 1));
+      if (!startFrames.length || f >= startFrames[startFrames.length - 1] + sliceFrames) startFrames.push(f);
+    }
+  }
+
+  const chunks = [];
+  let totalOut = 0;
+  for (const sf of startFrames) {
+    const fc = Math.min(totalFrames - sf, sliceFrames);
+    if (fc < FFT_SIZE) continue;
+    const pcmBuf = await file.slice(dataOffset + sf * blockAlign, dataOffset + (sf + fc) * blockAlign).arrayBuffer();
+    const pcmView = new DataView(pcmBuf);
+    const mono = new Float32Array(fc);
+    for (let i = 0; i < fc; i++) {
+      let sum = 0;
+      const base = i * blockAlign;
+      for (let ch = 0; ch < numChannels; ch++) {
+        const pos = base + ch * bytesPerSample;
+        let val = 0;
+        if (audioFormat === 3 && bitsPerSample === 32) val = pcmView.getFloat32(pos, true);
+        else if (bitsPerSample === 16) val = pcmView.getInt16(pos, true) / 32768.0;
+        else if (bitsPerSample === 24) {
+          let s = (pcmView.getUint8(pos + 2) << 16) | (pcmView.getUint8(pos + 1) << 8) | pcmView.getUint8(pos);
+          if (s & 0x800000) s |= 0xFF000000;
+          val = s / 8388608.0;
+        } else if (bitsPerSample === 32) val = pcmView.getInt32(pos, true) / 2147483648.0;
+        else if (bitsPerSample === 8) val = (pcmView.getUint8(pos) - 128) / 128.0;
+        sum += val;
+      }
+      mono[i] = sum / numChannels;
+    }
+    chunks.push(mono);
+    totalOut += mono.length;
+    await new Promise((r) => setTimeout(r, 0));
+  }
+  if (!chunks.length) return null;
+  if (chunks.length === 1) return { samples: chunks[0], sampleRate };
+  const merged = new Float32Array(totalOut);
+  let writeOff = 0;
+  for (const ch of chunks) { merged.set(ch, writeOff); writeOff += ch.length; }
+  return { samples: merged, sampleRate };
+}
+
+async function decodeAudioSilently(arrayBuffer) {
+  const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (OfflineCtx) {
+    const offline = new OfflineCtx(1, 1, 44100);
+    return await offline.decodeAudioData(arrayBuffer);
+  }
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const tmpCtx = new AudioCtx();
+  try { return await tmpCtx.decodeAudioData(arrayBuffer); }
+  finally { try { await tmpCtx.close(); } catch (e) {} }
+}
+
+function findMp3FrameSync(uint8) {
+  for (let i = 0; i < uint8.length - 4; i++) {
+    if (uint8[i] === 0xFF && (uint8[i + 1] & 0xE0) === 0xE0) {
+      const version = (uint8[i + 1] >> 3) & 0x03;
+      const layer = (uint8[i + 1] >> 1) & 0x03;
+      const bitrateIdx = (uint8[i + 2] >> 4) & 0x0F;
+      const srIdx = (uint8[i + 2] >> 2) & 0x03;
+      if (version !== 1 && layer !== 0 && bitrateIdx !== 0 && bitrateIdx !== 15 && srIdx !== 3) return i;
+    }
+  }
+  return 0;
+}
+
+function audioBufferToMonoSlice(audioBuffer, offsetSec, maxSec) {
+  const sr = audioBuffer.sampleRate;
+  const total = audioBuffer.length;
+  const maxFrames = Math.min(total, Math.floor(maxSec * sr));
+  let start = 0;
+  if (typeof offsetSec === 'number' && offsetSec > 0) start = Math.max(0, Math.min(total - maxFrames, Math.floor(offsetSec * sr)));
+  const out = new Float32Array(maxFrames);
+  const channels = audioBuffer.numberOfChannels;
+  for (let ch = 0; ch < channels; ch++) {
+    const data = audioBuffer.getChannelData(ch);
+    for (let i = 0; i < maxFrames; i++) out[i] += data[start + i] / channels;
+  }
+  return { samples: out, sampleRate: sr };
+}
+
+async function extractSamplesForAnalysis(file, preferCurrentTime) {
+  if (!file) return null;
+  const nameLower = (file.name || '').toLowerCase();
+  const isWav = nameLower.endsWith('.wav') || file.type === 'audio/wav' || file.type === 'audio/x-wav';
+  const isMp3 = nameLower.endsWith('.mp3') || file.type === 'audio/mpeg';
+  const curTime = preferCurrentTime && isFinite(player.currentTime) ? player.currentTime : 0;
+
+  if (isWav) {
+    try { const w = await readWavSamplesFromFile(file, preferCurrentTime ? curTime : null); if (w) return w; } catch (e) {}
+  }
+  // Lichtgewicht maar meervoudige MP3-meting (~650 KB start + ~450 KB dieper in het nummer)
+  if (isMp3 && file.size > 1.2 * 1024 * 1024) {
+    const sliceBytes = 500 * 1024;
+    if (preferCurrentTime && isFinite(player.duration) && player.duration > 5 && curTime > 10) {
+      try {
+        const estOffset = Math.max(0, Math.min(file.size - sliceBytes, Math.floor((curTime / player.duration) * file.size)));
+        const raw = await file.slice(estOffset, estOffset + sliceBytes).arrayBuffer();
+        const syncPos = findMp3FrameSync(new Uint8Array(raw));
+        const decoded = await decodeAudioSilently(syncPos > 0 ? raw.slice(syncPos) : raw);
+        return audioBufferToMonoSlice(decoded, 0, 20);
+      } catch (e) {}
+    }
+    try {
+      const startLen = Math.min(file.size, 650 * 1024);
+      const rawStart = await file.slice(0, startLen).arrayBuffer();
+      const dec1 = await decodeAudioSilently(rawStart);
+      const part1 = audioBufferToMonoSlice(dec1, 0, 35);
+
+      if (file.size > 3.5 * 1024 * 1024) {
+        try {
+          const midOffset = Math.max(startLen, Math.min(file.size - sliceBytes, Math.floor(file.size * 0.22)));
+          const rawMid = await file.slice(midOffset, midOffset + sliceBytes).arrayBuffer();
+          const syncPos = findMp3FrameSync(new Uint8Array(rawMid));
+          const dec2 = await decodeAudioSilently(syncPos > 0 ? rawMid.slice(syncPos) : rawMid);
+          const part2 = audioBufferToMonoSlice(dec2, 0, 20);
+          if (part2.sampleRate === part1.sampleRate && part2.samples.length >= FFT_SIZE) {
+            const combined = new Float32Array(part1.samples.length + part2.samples.length);
+            combined.set(part1.samples, 0);
+            combined.set(part2.samples, part1.samples.length);
+            return { samples: combined, sampleRate: part1.sampleRate };
+          }
+        } catch (e) {}
+      }
+      return part1;
+    } catch (e) {}
+  }
+  if (file.size > 25 * 1024 * 1024) return { tooLarge: true };
+  const decoded = await decodeAudioSilently(await file.arrayBuffer());
+  return audioBufferToMonoSlice(decoded, preferCurrentTime && curTime > 0 ? curTime : 0, 45);
+}
+
+function scoreSpectrumPower(powerArr, binHz, minBin, maxBin) {
+  let maxPow = 0, sumPow = 0;
+  for (let b = minBin; b <= maxBin; b++) { const p = powerArr[b]; if (p > maxPow) maxPow = p; sumPow += p; }
+  const meanPow = sumPow / Math.max(1, maxBin - minBin + 1);
+  if (maxPow <= 1e-12 || maxPow / Math.max(1e-18, meanPow) < 10.0) return null;
+  const maxDb = 10 * Math.log10(maxPow);
+  const peaks = [];
+  for (let b = minBin + 2; b < maxBin - 2; b++) {
+    const p = powerArr[b];
+    if (p <= 0) continue;
+    const db = 10 * Math.log10(p);
+    if (db < maxDb - 20) continue;
+    if (p > powerArr[b - 1] && p >= powerArr[b + 1] && p > powerArr[b - 2] && p > powerArr[b + 2]) {
+      const alpha = 10 * Math.log10(Math.max(1e-18, powerArr[b - 1]));
+      const gamma = 10 * Math.log10(Math.max(1e-18, powerArr[b + 1]));
+      const denom = alpha - 2 * db + gamma;
+      let delta = Math.abs(denom) > 1e-6 ? Math.max(-0.5, Math.min(0.5, (0.5 * (alpha - gamma)) / denom)) : 0;
+      peaks.push({ freq: (b + delta) * binHz, power: p });
+    }
+  }
+  if (!peaks.length) return null;
+  peaks.sort((a, b) => b.power - a.power);
+  const topPeaks = peaks.slice(0, 12);
+  let sumW = 0, dev440 = 0, dev432 = 0;
+  for (const pk of topPeaks) {
+    const w = pk.power; sumW += w;
+    const m440 = 69 + 12 * Math.log2(pk.freq / 440.0);
+    const m432 = 69 + 12 * Math.log2(pk.freq / 432.0);
+    dev440 += Math.abs(m440 - Math.round(m440)) * 100 * w;
+    dev432 += Math.abs(m432 - Math.round(m432)) * 100 * w;
+  }
+  dev440 /= sumW; dev432 /= sumW;
+  return { domFreq: topPeaks[0].freq, domRatio: topPeaks[0].power / sumW, dev440, dev432, tonality: maxPow / Math.max(1e-18, meanPow) };
+}
+
+async function analyzePcmSamples(samples, sampleRate, jobId) {
+  if (!samples || samples.length < FFT_SIZE) return { silent: true, avgPower: null };
+  // Verdeel over tot 24 posities en kies tot 10 krachtige frames (met korte ademruimte na elke FFT -> 0% gestotter!)
+  const hop = Math.max(FFT_SIZE >> 1, Math.floor((samples.length - FFT_SIZE) / 24));
+  const candidates = [];
+  for (let pos = 0; pos + FFT_SIZE <= samples.length; pos += hop) {
+    let sumSq = 0;
+    for (let i = 0; i < FFT_SIZE; i += 4) { const v = samples[pos + i]; sumSq += v * v; }
+    const rms = Math.sqrt(sumSq / (FFT_SIZE / 4));
+    if (rms > 0.008) candidates.push({ pos, rms });
+  }
+  if (candidates.length === 0) return { silent: true, avgPower: null };
+
+  let chosen;
+  if (candidates.length <= 10) {
+    chosen = candidates;
+  } else {
+    const sortedRms = candidates.map((c) => c.rms).sort((a, b) => a - b);
+    const minKeep = Math.max(0.009, sortedRms[Math.floor(sortedRms.length * 0.5)] * 0.35);
+    const strong = candidates.filter((c) => c.rms >= minKeep);
+    const pool = strong.length >= 4 ? strong : candidates;
+    chosen = [];
+    for (let k = 0; k < 10; k++) {
+      const idx = Math.min(pool.length - 1, Math.floor((k * (pool.length - 1)) / 9));
+      if (!chosen.length || chosen[chosen.length - 1] !== pool[idx]) chosen.push(pool[idx]);
+    }
+  }
+
+  const halfN = FFT_SIZE >> 1;
+  const binHz = sampleRate / FFT_SIZE;
+  const minBin = Math.max(3, Math.ceil(65.0 / binHz));
+  const maxBin = Math.min(halfN - 4, Math.floor(2000.0 / binHz));
+
+  const avgPower = new Float64Array(halfN);
+  const framePower = new Float64Array(halfN);
+  const re = new Float32Array(FFT_SIZE), im = new Float32Array(FFT_SIZE);
+  let votes432 = 0, votes440 = 0;
+
+  for (const frame of chosen) {
+    if (typeof jobId === 'number' && jobId !== measureJobId) return null;
+    for (let i = 0; i < FFT_SIZE; i++) { re[i] = samples[frame.pos + i] * HANN_WIN[i]; im[i] = 0; }
+    fftRadix2(re, im);
+    for (let b = 0; b < halfN; b++) {
+      const p = re[b] * re[b] + im[b] * im[b];
+      framePower[b] = p;
+      avgPower[b] += p / chosen.length;
+    }
+    const fScore = scoreSpectrumPower(framePower, binHz, minBin, maxBin);
+    if (fScore && Math.min(fScore.dev432, fScore.dev440) <= 20.0) {
+      if (fScore.dev432 + 2.5 < fScore.dev440) votes432++;
+      else if (fScore.dev440 + 2.5 < fScore.dev432) votes440++;
+    }
+    // Geef de telefoon-processor kort ademruimte tussen elke FFT
+    await new Promise((r) => setTimeout(r, 0));
+  }
+
+  const scored = scoreSpectrumPower(avgPower, binHz, minBin, maxBin);
+  if (!scored) {
+    let maxPow = 0;
+    for (let b = minBin; b <= maxBin; b++) if (avgPower[b] > maxPow) maxPow = avgPower[b];
+    if (maxPow <= 1e-12) return { silent: true, avgPower };
+    return { silent: false, tuning: '432', avgPower, reason: T('rs_nontonal') };
+  }
+
+  const { domFreq, domRatio, dev440, dev432 } = scored;
+  const fStr = domFreq.toFixed(1);
+  if (domRatio > 0.65) {
+    if (Math.abs(domFreq - 432.0) < 2.5 || dev432 < 8.5) return { silent: false, tuning: '432', avgPower, reason: T('rs_pure432', { f: fStr }) };
+    if (Math.abs(domFreq - 440.0) < 2.5 || dev440 < 8.5) return { silent: false, tuning: '440', avgPower, reason: T('rs_pure440', { f: fStr }) };
+  }
+  if (Math.min(dev432, dev440) > 22.0) return { silent: false, tuning: '432', avgPower, reason: T('rs_nonstd', { f: fStr }) };
+
+  const totalVotes = votes432 + votes440;
+  if (dev432 + 2.0 < dev440) {
+    return { silent: false, tuning: '432', avgPower, reason: T('rs_mus432', { f: fStr }) };
+  }
+  if (dev440 + 2.5 < dev432) {
+    // Extra controle via meerderheidsstemming over alle meetpunten: voorkom onterecht schakelen als latere delen 432 Hz zijn
+    if (totalVotes >= 4 && votes432 > votes440) {
+      return { silent: false, tuning: '432', avgPower, reason: T('rs_mus432', { f: fStr }) };
+    }
+    return { silent: false, tuning: '440', avgPower, reason: T('rs_mus440', { f: fStr }) };
+  }
+  if (totalVotes >= 4 && votes432 >= votes440 + 2) {
+    return { silent: false, tuning: '432', avgPower, reason: T('rs_mus432', { f: fStr }) };
+  }
+  if (totalVotes >= 4 && votes440 >= votes432 + 2) {
+    return { silent: false, tuning: '440', avgPower, reason: T('rs_mus440', { f: fStr }) };
+  }
+  return { silent: false, tuning: '432', avgPower, reason: T('rs_unclear', { f: fStr }) };
+}
+
+async function measureTrackInBackground(track, preferCurrentTime, preservePlayback = true) {
+  if (!track || userMode !== 'auto') return false;
+  if (!preferCurrentTime && track.measuredResult) {
+    const cached = track.measuredResult;
+    const route = cached.tuning === '440' ? 'convert' : 'direct';
+    await applyRoute(route, cached.reason, preservePlayback);
+    if (cached.avgPower && cached.sampleRate) drawSpectrum(cached.avgPower, cached.sampleRate, route);
+    return true;
+  }
+  const jobId = ++measureJobId;
+  updateUI(T('st_measuring'), T('rs_measuring'), true);
+  try {
+    const extracted = await extractSamplesForAnalysis(track.file, preferCurrentTime);
+    if (jobId !== measureJobId || userMode !== 'auto') return false;
+    if (!extracted || extracted.tooLarge) {
+      await applyRoute('direct', T('rs_large'), preservePlayback);
+      clearCanvas('Direct 1:1');
+      return true;
+    }
+    const res = await analyzePcmSamples(extracted.samples, extracted.sampleRate, jobId);
+    if (!res || jobId !== measureJobId || userMode !== 'auto') return false;
+    if (res.silent) {
+      await applyRoute('direct', T('rs_silent'), preservePlayback);
+      clearCanvas('Direct 1:1');
+      return true;
+    }
+    res.sampleRate = extracted.sampleRate;
+    track.measuredResult = res;
+    const route = res.tuning === '440' ? 'convert' : 'direct';
+    await applyRoute(route, res.reason, preservePlayback);
+    drawSpectrum(res.avgPower, extracted.sampleRate, route);
+    return true;
+  } catch (err) {
+    if (jobId !== measureJobId || userMode !== 'auto') return false;
+    await applyRoute('direct', T('rs_err'), preservePlayback);
+    clearCanvas('Direct 1:1');
+    return true;
+  }
+}
+
+function remeasureCurrent() {
+  if (userMode !== 'auto') {
+    const autoRadio = document.querySelector('input[name="dacmode"][value="auto"]');
+    if (autoRadio) autoRadio.checked = true;
+    userMode = 'auto';
+    try { localStorage.setItem('smart_dac_432_mode', 'auto'); } catch (e) {}
+  }
+  if (currentTrackIndex >= 0 && playlist[currentTrackIndex]) {
+    playlist[currentTrackIndex].measuredResult = null;
+    measureTrackInBackground(playlist[currentTrackIndex], true);
+  }
+}
+
+// =========================================================================
+// AFSPEELLIJST & MEDIA-BEDIENING
+// =========================================================================
+
+let savedPlaylistsCache = [];
+
+function showPlFeedback(msg, isError = false) {
+  if (!plFeedback) return;
+  plFeedback.textContent = msg || '';
+  plFeedback.classList.toggle('err', Boolean(isError));
+  if (plFeedback._timer) clearTimeout(plFeedback._timer);
+  if (msg) {
+    plFeedback._timer = setTimeout(() => {
+      if (plFeedback.textContent === msg) plFeedback.textContent = '';
+    }, 5500);
+  }
+}
+
+function renderPlaylist() {
+  playlistEl.innerHTML = '';
+  if (plCountLabel) plCountLabel.textContent = T('pl_count', { n: playlist.length });
+  if (playlist.length === 0) { playlistEl.classList.remove('has-items'); return; }
+  playlistEl.classList.add('has-items');
+  playlist.forEach((track, idx) => {
+    const li = document.createElement('li');
+    if (idx === currentTrackIndex) li.classList.add('active');
+    const numSpan = document.createElement('span');
+    numSpan.className = 'track-num';
+    numSpan.textContent = `${idx + 1}.`;
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'track-name';
+    nameSpan.textContent = track.name;
+
+    const actions = document.createElement('span');
+    actions.className = 'track-actions';
+
+    const upBtn = document.createElement('button');
+    upBtn.type = 'button';
+    upBtn.className = 'track-act-btn';
+    upBtn.textContent = '▲';
+    upBtn.disabled = idx === 0;
+    upBtn.addEventListener('click', (ev) => { ev.stopPropagation(); moveTrack(idx, -1); });
+
+    const downBtn = document.createElement('button');
+    downBtn.type = 'button';
+    downBtn.className = 'track-act-btn';
+    downBtn.textContent = '▼';
+    downBtn.disabled = idx === playlist.length - 1;
+    downBtn.addEventListener('click', (ev) => { ev.stopPropagation(); moveTrack(idx, 1); });
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'track-act-btn del';
+    delBtn.textContent = '×';
+    delBtn.addEventListener('click', (ev) => { ev.stopPropagation(); removeTrack(idx); });
+
+    actions.appendChild(upBtn);
+    actions.appendChild(downBtn);
+    actions.appendChild(delBtn);
+
+    li.appendChild(numSpan);
+    li.appendChild(nameSpan);
+    li.appendChild(actions);
+    li.addEventListener('click', () => loadTrack(idx, true));
+    playlistEl.appendChild(li);
+  });
+}
+
+function moveTrack(idx, delta) {
+  const target = idx + delta;
+  if (target < 0 || target >= playlist.length) return;
+  const tmp = playlist[idx];
+  playlist[idx] = playlist[target];
+  playlist[target] = tmp;
+  if (currentTrackIndex === idx) currentTrackIndex = target;
+  else if (currentTrackIndex === target) currentTrackIndex = idx;
+  if (currentTrackIndex >= 0 && playlist[currentTrackIndex]) {
+    nowPlayingTitle.textContent = `${currentTrackIndex + 1}/${playlist.length} — ${playlist[currentTrackIndex].name}`;
+  }
+  renderPlaylist();
+}
+
+function revokeTrackUrls(item) {
+  if (!item) return;
+  try { if (item.url) URL.revokeObjectURL(item.url); } catch (err) {}
+  try { if (item.url432Wav) URL.revokeObjectURL(item.url432Wav); } catch (err) {}
+}
+
+function removeTrack(idx) {
+  if (idx < 0 || idx >= playlist.length) return;
+  const removed = playlist.splice(idx, 1)[0];
+  revokeTrackUrls(removed);
+  if (playlist.length === 0) {
+    cancelMeasurement();
+    player.pause();
+    try { player.removeAttribute('src'); player.load(); } catch (e) {}
+    currentTrackIndex = -1;
+    nowPlayingTitle.textContent = T('no_track_selected');
+    seekBar.disabled = true;
+    seekBar.value = 0;
+    updateSeekBarVisual(0, 0);
+    renderPlaylist();
+    return;
+  }
+  if (idx < currentTrackIndex) {
+    currentTrackIndex -= 1;
+    nowPlayingTitle.textContent = `${currentTrackIndex + 1}/${playlist.length} — ${playlist[currentTrackIndex].name}`;
+    renderPlaylist();
+  } else if (idx === currentTrackIndex) {
+    const nextIdx = Math.min(idx, playlist.length - 1);
+    const wasPlaying = !player.paused && !player.ended;
+    loadTrack(nextIdx, wasPlaying);
+  } else {
+    if (currentTrackIndex >= 0 && playlist[currentTrackIndex]) {
+      nowPlayingTitle.textContent = `${currentTrackIndex + 1}/${playlist.length} — ${playlist[currentTrackIndex].name}`;
+    }
+    renderPlaylist();
+  }
+}
+
+function clearPlaylist() {
+  cancelMeasurement();
+  player.pause();
+  playlist.forEach(revokeTrackUrls);
+  playlist = [];
+  currentTrackIndex = -1;
+  try { player.removeAttribute('src'); player.load(); } catch (e) {}
+  nowPlayingTitle.textContent = T('no_track_selected');
+  seekBar.disabled = true;
+  seekBar.value = 0;
+  updateSeekBarVisual(0, 0);
+  renderPlaylist();
+  showPlFeedback(T('pl_cleared'));
+}
+
+// =========================================================================
+// LOKALE OPGESLAGEN AFSPEELLIJSTEN (IndexedDB — 100% OFFLINE & PRIVE)
+// =========================================================================
+
+const PL_DB_NAME = 'smart_dac_432_playlists_v1';
+const PL_STORE = 'playlists';
+
+function openPlaylistDb() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) { reject(new Error('no-idb')); return; }
+    try {
+      const req = indexedDB.open(PL_DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(PL_STORE)) {
+          db.createObjectStore(PL_STORE, { keyPath: 'name' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error('idb-open-err'));
+    } catch (err) {
+      reject(err);
+    }
+  });
+}
+
+async function idbGetAllPlaylists() {
+  const db = await openPlaylistDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(PL_STORE, 'readonly');
+    const req = tx.objectStore(PL_STORE).getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbPutPlaylist(record) {
+  const db = await openPlaylistDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(PL_STORE, 'readwrite');
+    tx.objectStore(PL_STORE).put(record);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error || new Error('idb-put-err'));
+    tx.onabort = () => reject(tx.error || new Error('idb-abort'));
+  });
+}
+
+async function idbDeletePlaylist(name) {
+  const db = await openPlaylistDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(PL_STORE, 'readwrite');
+    tx.objectStore(PL_STORE).delete(name);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+function toggleSavePlaylistBar(forceState) {
+  if (!plSaveRow) return;
+  const open = typeof forceState === 'boolean' ? forceState : !plSaveRow.classList.contains('open');
+  plSaveRow.classList.toggle('open', open);
+  if (open && plNameInput) {
+    plNameInput.focus();
+    plNameInput.select();
+  }
+}
+
+function renderSavedPlaylistsCache() {
+  if (!savedPlaylistsWrap) return;
+  savedPlaylistsWrap.innerHTML = '';
+  if (!savedPlaylistsCache || savedPlaylistsCache.length === 0) {
+    const empty = document.createElement('span');
+    empty.className = 'saved-pl-empty';
+    empty.textContent = T('saved_pl_empty');
+    savedPlaylistsWrap.appendChild(empty);
+    return;
+  }
+  savedPlaylistsCache.forEach((pl) => {
+    const chip = document.createElement('span');
+    chip.className = 'saved-pl-chip';
+    const lbl = document.createElement('span');
+    lbl.textContent = `💾 ${pl.name} (${(pl.tracks || []).length})`;
+    const del = document.createElement('span');
+    del.className = 'chip-del';
+    del.textContent = '×';
+    del.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      deleteSavedPlaylist(pl.name);
+    });
+    chip.addEventListener('click', () => loadSavedPlaylist(pl.name));
+    chip.appendChild(lbl);
+    chip.appendChild(del);
+    savedPlaylistsWrap.appendChild(chip);
+  });
+}
+
+async function refreshSavedPlaylists() {
+  try {
+    const all = await idbGetAllPlaylists();
+    all.sort((a, b) => a.name.localeCompare(b.name, currentLang, { numeric: true }));
+    savedPlaylistsCache = all;
+  } catch (err) {
+    savedPlaylistsCache = [];
+  }
+  renderSavedPlaylistsCache();
+}
+
+async function saveCurrentPlaylist() {
+  if (!playlist.length) {
+    showPlFeedback(T('pl_empty_err'), true);
+    return;
+  }
+  const name = (plNameInput ? plNameInput.value : '').trim();
+  if (!name) {
+    showPlFeedback(T('pl_need_name'), true);
+    if (plNameInput) plNameInput.focus();
+    return;
+  }
+  try {
+    const storedTracks = playlist.map((t) => {
+      if (t.isDemo) {
+        return { isDemo: true, demoId: t.demoId, demoFile: t.demoFile, name: t.name };
+      }
+      return { isDemo: false, name: t.name, fileName: (t.file && t.file.name) || t.name, file: t.file };
+    });
+    await idbPutPlaylist({ name, savedAt: Date.now(), tracks: storedTracks });
+    toggleSavePlaylistBar(false);
+    if (plNameInput) plNameInput.value = '';
+    await refreshSavedPlaylists();
+    showPlFeedback(T('pl_saved', { name, n: storedTracks.length }));
+  } catch (err) {
+    showPlFeedback(T('pl_storage_err'), true);
+  }
+}
+
+async function loadSavedPlaylist(name) {
+  const found = savedPlaylistsCache.find((p) => p.name === name);
+  if (!found || !found.tracks || !found.tracks.length) return;
+  playlist.forEach(revokeTrackUrls);
+  playlist = found.tracks.map((item) => {
+    if (item.isDemo) {
+      return {
+        name: item.name,
+        demoId: item.demoId,
+        demoFile: item.demoFile,
+        isDemo: true,
+        url: null,
+        url432Wav: undefined,
+        file: null,
+        measuredResult: null
+      };
+    }
+    const blob = item.file;
+    if (blob && !blob.name && item.fileName) {
+      try { blob.name = item.fileName; } catch (e) {}
+    }
+    return {
+      name: item.name,
+      url: blob ? URL.createObjectURL(blob) : null,
+      url432Wav: undefined,
+      file: blob,
+      measuredResult: null
+    };
+  }).filter((t) => t.isDemo || t.file);
+  if (playlist.length > 0) {
+    await loadTrack(0, true);
+    showPlFeedback(T('pl_loaded', { name, n: playlist.length }));
+  }
+}
+
+async function deleteSavedPlaylist(name) {
+  if (!window.confirm(T('pl_confirm_del', { name }))) return;
+  try {
+    await idbDeletePlaylist(name);
+    await refreshSavedPlaylists();
+    showPlFeedback(T('pl_deleted', { name }));
+  } catch (err) {}
+}
+
+function updateMediaSession(trackName) {
+  if (!('mediaSession' in navigator)) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: trackName,
+      artist: '432 Hz Smart DAC v10',
+      album: activeRoute === 'convert' ? '440 Hz → 432 Hz' : 'Direct 1:1'
+    });
+    navigator.mediaSession.setActionHandler('play', () => player.play());
+    navigator.mediaSession.setActionHandler('pause', () => player.pause());
+    navigator.mediaSession.setActionHandler('previoustrack', () => prevTrack());
+    navigator.mediaSession.setActionHandler('nexttrack', () => nextTrack());
+    navigator.mediaSession.setActionHandler('seekbackward', (d) => seekBy(-(d && d.seekOffset ? d.seekOffset : 10)));
+    navigator.mediaSession.setActionHandler('seekforward', (d) => seekBy(d && d.seekOffset ? d.seekOffset : 10));
+    navigator.mediaSession.setActionHandler('seekto', (d) => {
+      if (d && typeof d.seekTime === 'number' && isFinite(player.duration) && player.duration > 0) {
+        player.currentTime = Math.max(0, Math.min(player.duration, d.seekTime));
+        applyPlayerRate(activeRoute);
+        updateSeekBarVisual(player.currentTime, player.duration);
+        updateMediaPositionState();
+      }
+    });
+  } catch (e) {}
+}
+
+// =========================================================================
+// 5 STANDAARD INGEBOUWDE TESTTRACKS (TOTDAT EIGEN MUZIEK WORDT GEKOZEN)
+// =========================================================================
+
+const DEFAULT_DEMO_TRACKS = [
+  { demoId: 'bowl440', demoFile: 'Test-track_01_Klankschaal_440Hz_Boventonen.wav', name: 'Test-track/01 — Klankschaal 440 Hz (Test 440→432)' },
+  { demoId: 'bowl432', demoFile: 'Test-track_02_Klankschaal_432Hz_Zuiver_1op1.wav', name: 'Test-track/02 — Klankschaal 432 Hz (Test Direct 1:1)' },
+  { demoId: 'harp440', demoFile: 'Test-track_03_Harp_En_Piano_Akkoorden_440Hz.wav', name: 'Test-track/03 — Harp & Piano Akkoorden 440 Hz' },
+  { demoId: 'eq432',   demoFile: 'Test-track_04_5Bands_EQ_Gevoeligheid_432Hz.wav',   name: 'Test-track/04 — 5-Bands EQ Gevoeligheid 432 Hz' },
+  { demoId: 'peak440', demoFile: 'Test-track_05_Hoge_Piek_Test_440Hz.wav',          name: 'Test-track/05 — Hoge Piek-Test 440 Hz' }
+];
+
+function synthesizeDemoWavBlob(demoId) {
+  const sr = 48000;
+  const dur = 12.0;
+  const n = Math.floor(sr * dur);
+  const L = new Float32Array(n);
+  const R = new Float32Array(n);
+
+  if (demoId === 'bowl440' || demoId === 'bowl432') {
+    const a4 = demoId === 'bowl432' ? 432.0 : 440.0;
+    const strikes = [0.25, 5.8];
+    const harms = [[0.5, 0.28, 5.2], [1.0, 0.55, 4.5], [2.0, 0.24, 3.4], [3.0, 0.12, 2.5], [4.0, 0.06, 1.8]];
+    for (const st of strikes) {
+      const startI = Math.floor(st * sr);
+      for (let i = startI; i < n; i++) {
+        const dt = (i - startI) / sr;
+        const att = 1.0 - Math.exp(-dt / 0.03);
+        let vl = 0, vr = 0;
+        for (const [m, amp, tau] of harms) {
+          const env = att * Math.exp(-dt / tau);
+          const f = a4 * m;
+          vl += amp * env * Math.sin(2 * Math.PI * f * dt);
+          vr += amp * env * Math.sin(2 * Math.PI * (f + (m === 1 ? 0.35 : 0.18)) * dt + 0.2);
+        }
+        L[i] += vl; R[i] += vr;
+      }
+    }
+  } else if (demoId === 'harp440') {
+    const chords = [[0.2, [57, 64, 68, 71, 76]], [4.2, [54, 61, 64, 68, 73]], [8.0, [57, 64, 68, 71, 81]]];
+    for (const [t0, notes] of chords) {
+      notes.forEach((midi, idx) => {
+        const startI = Math.floor((t0 + idx * 0.18) * sr);
+        const f0 = 440.0 * Math.pow(2, (midi - 69) / 12);
+        const pan = -0.35 + 0.7 * (idx / Math.max(1, notes.length - 1));
+        const gL = Math.cos((pan + 1) * Math.PI / 4), gR = Math.sin((pan + 1) * Math.PI / 4);
+        for (let i = startI; i < n; i++) {
+          const dt = (i - startI) / sr;
+          if (dt > 5.0) break;
+          const att = 1.0 - Math.exp(-dt / 0.012);
+          const v = att * (0.6 * Math.exp(-dt / 3.2) * Math.sin(2 * Math.PI * f0 * dt)
+                         + 0.25 * Math.exp(-dt / 2.1) * Math.sin(4 * Math.PI * f0 * dt)
+                         + 0.10 * Math.exp(-dt / 1.4) * Math.sin(6 * Math.PI * f0 * dt));
+          L[i] += v * gL; R[i] += v * gR;
+        }
+      });
+    }
+  } else if (demoId === 'eq432') {
+    const comps = [[54, 0.38, 0], [108, 0.22, 0.1], [216, 0.30, -0.15], [432, 0.28, 0], [864, 0.18, -0.2], [3456, 0.07, 0.2], [13824, 0.025, 0]];
+    for (let i = 0; i < n; i++) {
+      const t = i / sr;
+      const sw = 0.65 + 0.35 * Math.sin(2 * Math.PI * 0.2 * t - Math.PI / 2);
+      let vl = 0, vr = 0;
+      for (const [f, amp, pan] of comps) {
+        const s = amp * sw * Math.sin(2 * Math.PI * f * t);
+        const gL = Math.cos((pan + 1) * Math.PI / 4), gR = Math.sin((pan + 1) * Math.PI / 4);
+        vl += s * gL; vr += s * gR;
+      }
+      L[i] = vl; R[i] = vr;
+    }
+  } else {
+    for (let i = 0; i < n; i++) {
+      const t = i / sr;
+      const env = 0.45 * Math.exp(-0.5 * Math.pow((t - 2.5) / 1.0, 2))
+                + 0.99 * Math.exp(-0.5 * Math.pow((t - 6.2) / 1.3, 2))
+                + 0.99 * Math.exp(-0.5 * Math.pow((t - 9.4) / 1.0, 2));
+      const w = 0.62 * Math.sin(2 * Math.PI * 440 * t) + 0.30 * Math.sin(2 * Math.PI * 880 * t) + 0.08 * Math.sin(2 * Math.PI * 1320 * t);
+      L[i] = w * env; R[i] = w * env;
+    }
+  }
+
+  // Normaliseer + zachte fade-in/out
+  let maxA = 1e-6;
+  for (let i = 0; i < n; i++) {
+    const a = Math.max(Math.abs(L[i]), Math.abs(R[i]));
+    if (a > maxA) maxA = a;
+  }
+  const targetPeak = demoId === 'peak440' ? 0.985 : 0.72;
+  const scale = targetPeak / maxA;
+  const fadeIn = Math.floor(0.05 * sr), fadeOut = Math.floor(0.8 * sr);
+
+  const buf = new ArrayBuffer(44 + n * 4);
+  const dv = new DataView(buf);
+  const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(off + i, s.charCodeAt(i)); };
+  writeStr(0, 'RIFF'); dv.setUint32(4, 36 + n * 4, true); writeStr(8, 'WAVE');
+  writeStr(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true);
+  dv.setUint16(22, 2, true); dv.setUint32(24, sr, true); dv.setUint32(28, sr * 4, true);
+  dv.setUint16(32, 4, true); dv.setUint16(34, 16, true);
+  writeStr(36, 'data'); dv.setUint32(40, n * 4, true);
+
+  let off = 44;
+  for (let i = 0; i < n; i++) {
+    let env = 1.0;
+    if (i < fadeIn) env = i / fadeIn;
+    else if (i > n - fadeOut) env = (n - i) / fadeOut;
+    const vl = Math.max(-1, Math.min(1, L[i] * scale * env));
+    const vr = Math.max(-1, Math.min(1, R[i] * scale * env));
+    dv.setInt16(off, Math.round(vl * 32767), true);
+    dv.setInt16(off + 2, Math.round(vr * 32767), true);
+    off += 4;
+  }
+  return new Blob([buf], { type: 'audio/wav' });
+}
+
+async function ensureDemoTrackReady(track) {
+  if (!track || !track.isDemo || track.file) return;
+  let blob = null;
+  if (!IS_STANDALONE_OFFLINE_FILE && (location.protocol === 'http:' || location.protocol === 'https:')) {
+    try {
+      const resp = await fetch('testtracks/' + track.demoFile);
+      if (resp && resp.ok) blob = await resp.blob();
+    } catch (e) {}
+  }
+  if (!blob) {
+    blob = synthesizeDemoWavBlob(track.demoId);
+  }
+  blob.name = track.demoFile;
+  track.file = blob;
+  track.url = URL.createObjectURL(blob);
+}
+
+function initDefaultTestPlaylist() {
+  playlist = DEFAULT_DEMO_TRACKS.map((d) => ({
+    name: d.name,
+    demoId: d.demoId,
+    demoFile: d.demoFile,
+    isDemo: true,
+    url: null,
+    url432Wav: undefined,
+    file: null,
+    measuredResult: null
+  }));
+  currentTrackIndex = 0;
+  nowPlayingTitle.textContent = `1/${playlist.length} — ${playlist[0].name}`;
+  renderPlaylist();
+}
+
+async function loadTrack(index, autoPlay) {
+  if (index < 0 || index >= playlist.length) return;
+  stopTestTone();
+  cancelMeasurement();
+  player.pause();
+
+  currentTrackIndex = index;
+  const track = playlist[index];
+  nowPlayingTitle.textContent = `${index + 1}/${playlist.length} — ${track.name}`;
+  renderPlaylist();
+  isSeeking = false;
+  seekBar.disabled = true;
+  seekBar.value = 0;
+  updateSeekBarVisual(0, 0);
+
+  if (track.isDemo && !track.file) {
+    await ensureDemoTrackReady(track);
+    if (currentTrackIndex !== index) return;
+  }
+
+  if (userMode === 'convert') {
+    await applyRoute('convert', T('rs_manual_convert'), false);
+    clearCanvas('440 Hz → 432 Hz');
+  } else if (userMode === 'direct') {
+    await applyRoute('direct', T('rs_manual_direct'), false);
+    clearCanvas('Direct 1:1');
+  } else {
+    // Meet eerst stil in ~0,15s VOORDAT het afspelen start: 0% gestotter tijdens muziek en direct op de juiste stemming!
+    const ok = await measureTrackInBackground(track, false, false);
+    if (!ok || currentTrackIndex !== index) return;
+  }
+
+  updateMediaSession(track.name);
+  if (autoPlay && currentTrackIndex === index) {
+    ensureEqReady();
+    player.play().catch(() => {});
+  }
+}
+
+async function togglePlayPause() {
+  if (playlist.length === 0) return;
+  if (currentTrackIndex < 0) {
+    await loadTrack(0, true);
+    return;
+  }
+  const track = playlist[currentTrackIndex];
+  if (track && (!player.getAttribute('src') || (track.isDemo && !track.file))) {
+    await loadTrack(currentTrackIndex, true);
+    return;
+  }
+  if (player.paused) {
+    stopTestTone();
+    ensureEqReady();
+    player.play().catch(() => {});
+  } else {
+    player.pause();
+  }
+}
+
+function nextTrack() { if (playlist.length) loadTrack((currentTrackIndex + 1) % playlist.length, true); }
+function prevTrack() {
+  if (!playlist.length) return;
+  if (player.currentTime > 3) { player.currentTime = 0; return; }
+  loadTrack((currentTrackIndex - 1 + playlist.length) % playlist.length, true);
+}
+
+function addBrowserFilesToPlaylist(rawFiles, append) {
+  const files = Array.from(rawFiles || []);
+  if (!files.length) return;
+  files.sort((a, b) => a.name.localeCompare(b.name, currentLang, { numeric: true }));
+  const mapped = files.map((f) => ({
+    name: f.name.replace(/\.[^/.]+$/, ''),
+    url: URL.createObjectURL(f),
+    url432Wav: undefined,
+    file: f,
+    measuredResult: null
+  }));
+  if (append && playlist.length > 0) {
+    playlist = playlist.concat(mapped);
+    if (currentTrackIndex >= 0 && playlist[currentTrackIndex]) {
+      nowPlayingTitle.textContent = `${currentTrackIndex + 1}/${playlist.length} — ${playlist[currentTrackIndex].name}`;
+    }
+    renderPlaylist();
+    showPlFeedback(T('pl_added', { n: mapped.length }));
+  } else {
+    playlist.forEach(revokeTrackUrls);
+    playlist = mapped;
+    loadTrack(0, true);
+    showPlFeedback(T('pl_replaced', { n: mapped.length }));
+  }
+}
+
+fileInput.addEventListener('change', (e) => {
+  addBrowserFilesToPlaylist(e.target.files, false);
+  fileInput.value = '';
+});
+if (addFileInput) {
+  addFileInput.addEventListener('change', (e) => {
+    addBrowserFilesToPlaylist(e.target.files, true);
+    addFileInput.value = '';
+  });
+}
+if (plNameInput) {
+  plNameInput.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter') { ev.preventDefault(); saveCurrentPlaylist(); }
+    else if (ev.key === 'Escape') { ev.preventDefault(); toggleSavePlaylistBar(false); }
+  });
+}
+
+let dragDepth = 0;
+window.addEventListener('dragenter', (ev) => {
+  ev.preventDefault();
+  dragDepth++;
+  if (audioCard) audioCard.classList.add('drop-active');
+});
+window.addEventListener('dragover', (ev) => {
+  ev.preventDefault();
+  if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'copy';
+});
+window.addEventListener('dragleave', (ev) => {
+  ev.preventDefault();
+  dragDepth = Math.max(0, dragDepth - 1);
+  if (dragDepth === 0 && audioCard) audioCard.classList.remove('drop-active');
+});
+window.addEventListener('drop', (ev) => {
+  ev.preventDefault();
+  dragDepth = 0;
+  if (audioCard) audioCard.classList.remove('drop-active');
+  const dt = ev.dataTransfer;
+  if (!dt) return;
+  const dropped = Array.from(dt.files || []).filter((f) => {
+    const ext = (f.name.split('.').pop() || '').toLowerCase();
+    return (f.type && f.type.startsWith('audio/')) ||
+      ['mp3','flac','wav','m4a','ogg','aac','opus','webm','mp4','aif','aiff','wma'].includes(ext);
+  });
+  if (dropped.length > 0) {
+    addBrowserFilesToPlaylist(dropped, playlist.length > 0);
+  }
+});
+
+function syncDurationAndSeek() {
+  applyPlayerRate(activeRoute);
+  if (isFinite(player.duration) && player.duration > 0) {
+    seekBar.disabled = false;
+    seekBar.max = player.duration;
+    updateSeekBarVisual(player.currentTime, player.duration);
+    updateMediaPositionState();
+  }
+}
+
+function bindPlayerEvents(el) {
+  el.addEventListener('play', () => {
+    if (el !== player) return;
+    playPauseBtn.textContent = T('btn_pause');
+    applyPlayerRate(activeRoute);
+    ensureEqReady();
+  });
+  el.addEventListener('pause', () => {
+    if (el !== player) return;
+    playPauseBtn.textContent = T('btn_play');
+  });
+  el.addEventListener('ended', () => {
+    if (el !== player) return;
+    if (currentTrackIndex + 1 < playlist.length) loadTrack(currentTrackIndex + 1, true);
+  });
+  el.addEventListener('loadedmetadata', () => { if (el === player) syncDurationAndSeek(); });
+  el.addEventListener('durationchange', () => { if (el === player) syncDurationAndSeek(); });
+  el.addEventListener('timeupdate', () => { if (el === player && !isSeeking) updateSeekBarVisual(player.currentTime, player.duration); });
+  el.addEventListener('seeked', () => {
+    if (el !== player) return;
+    applyPlayerRate(activeRoute);
+    updateSeekBarVisual(player.currentTime, player.duration);
+    updateMediaPositionState();
+  });
+}
+bindPlayerEvents(player);
+
+// =========================================================================
+// 5-BANDS EQUALIZER MET v10 ANTI-KNETTER HEADROOM + HARDWARE BYPASS
+// =========================================================================
+
+function formatDb(val) {
+  const num = Number(val) || 0;
+  if (Math.abs(num) < 0.05) return '0 dB';
+  const sign = num > 0 ? '+' : '';
+  const text = Number.isInteger(num) ? String(num) : num.toFixed(1);
+  return `${sign}${text} dB`;
+}
+
+function saveEqSettings() {
+  try { localStorage.setItem(EQ_STORAGE_KEY, JSON.stringify({ enabled: eqEnabled, preset: eqPreset, gains: eqGains })); } catch (e) {}
+}
+
+function updateEqUI() {
+  if (eqToggleEl) eqToggleEl.checked = eqEnabled;
+  if (eqToggleTextEl) {
+    eqToggleTextEl.textContent = eqEnabled ? T('eq_on') : T('eq_off');
+    eqToggleTextEl.classList.toggle('is-on', eqEnabled);
+  }
+  if (eqBodyEl) eqBodyEl.classList.toggle('is-bypassed', !eqEnabled);
+  if (eqStatusLineEl) {
+    eqStatusLineEl.classList.toggle('is-on', eqEnabled);
+    if (eqEnabled) {
+      const presetLabel = EQ_PRESETS[eqPreset] ? T(EQ_PRESETS[eqPreset].key) : T('pre_custom');
+      eqStatusLineEl.innerHTML = T('eq_status_on', { preset: presetLabel });
+    } else {
+      eqStatusLineEl.innerHTML = T('eq_status_off');
+    }
+  }
+  document.querySelectorAll('.eq-preset-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.preset === eqPreset));
+  for (let i = 0; i < EQ_BAND_CONFIG.length; i++) {
+    const val = Number(eqGains[i]) || 0;
+    const label = document.getElementById(`eqVal${i}`);
+    const fader = document.getElementById(`eqFader${i}`);
+    const thumb = document.getElementById(`eqThumb${i}`);
+    const fill = document.getElementById(`eqFill${i}`);
+    const pctFromTop = ((12 - val) / 24) * 100;
+    if (fader) fader.setAttribute('aria-valuenow', String(val));
+    if (thumb) thumb.style.top = `${pctFromTop}%`;
+    if (fill) {
+      fill.classList.toggle('pos', val > 0.05);
+      fill.classList.toggle('neg', val < -0.05);
+      if (val > 0.05) { fill.style.top = `${pctFromTop}%`; fill.style.height = `${Math.max(0, 50 - pctFromTop)}%`; }
+      else if (val < -0.05) { fill.style.top = '50%'; fill.style.height = `${Math.max(0, pctFromTop - 50)}%`; }
+      else { fill.style.top = '50%'; fill.style.height = '0%'; }
+    }
+    if (label) {
+      label.textContent = formatDb(val);
+      label.classList.toggle('pos', val > 0.05);
+      label.classList.toggle('neg', val < -0.05);
+    }
+  }
+  updateUI(null, null, false);
+}
+
+function applyEqFilterValues() {
+  if (!eqAudioCtx || eqFilters.length !== EQ_BAND_CONFIG.length) return;
+  const now = eqAudioCtx.currentTime;
+  const clamped = [];
+  for (let i = 0; i < eqFilters.length; i++) {
+    const g = Math.max(-12, Math.min(12, Number(eqGains[i]) || 0));
+    clamped.push(g);
+    eqFilters[i].gain.setTargetAtTime(g, now, 0.025);
+  }
+  if (eqPreamp) {
+    const maxCombinedDb = computeCombinedEqMaxBoostDb(clamped, eqAudioCtx.sampleRate);
+    const preampDb = -Math.min(14.0, Math.max(0, maxCombinedDb));
+    eqPreamp.gain.setTargetAtTime(Math.pow(10, preampDb / 20), now, 0.025);
+  }
+}
+
+function ensureEqReady() {
+  if (!eqEnabled) return;
+  try {
+    if (!eqConnectedToCurrentPlayer) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      eqAudioCtx = new AudioContextClass({ latencyHint: 'playback' });
+      eqSource = eqAudioCtx.createMediaElementSource(player);
+
+      eqHeadroom = eqAudioCtx.createGain();
+      eqHeadroom.gain.value = WEBAUDIO_HEADROOM_GAIN;
+
+      eqPreamp = eqAudioCtx.createGain();
+      eqPreamp.gain.value = 1.0;
+
+      eqFilters = EQ_BAND_CONFIG.map((cfg) => {
+        const filter = eqAudioCtx.createBiquadFilter();
+        filter.type = cfg.type;
+        filter.frequency.value = cfg.freq;
+        filter.Q.value = cfg.q;
+        filter.gain.value = 0;
+        return filter;
+      });
+
+      eqLimiter = eqAudioCtx.createDynamicsCompressor();
+      eqLimiter.threshold.value = -2.0;
+      eqLimiter.knee.value = 8;
+      eqLimiter.ratio.value = 8;
+      eqLimiter.attack.value = 0.002;
+      eqLimiter.release.value = 0.16;
+
+      eqShaper = eqAudioCtx.createWaveShaper();
+      eqShaper.curve = buildSoftClipCurve(0.89125, 0.985, 2048);
+      eqShaper.oversample = '2x';
+
+      eqMaster = eqAudioCtx.createGain();
+      eqMaster.gain.value = appVolumePct / 100.0;
+
+      eqSource.connect(eqHeadroom);
+      eqHeadroom.connect(eqPreamp);
+      let node = eqPreamp;
+      for (const f of eqFilters) { node.connect(f); node = f; }
+      node.connect(eqLimiter);
+      eqLimiter.connect(eqShaper);
+      eqShaper.connect(eqMaster);
+      eqMaster.connect(eqAudioCtx.destination);
+      eqConnectedToCurrentPlayer = true;
+      try { player.volume = 1.0; } catch (e) {}
+    }
+    applyEqFilterValues();
+    applyEffectiveVolume();
+    if (eqAudioCtx && eqAudioCtx.state === 'suspended') eqAudioCtx.resume().catch(() => {});
+  } catch (e) {}
+}
+
+function disconnectEqForHardwareBypass() {
+  if (!eqConnectedToCurrentPlayer && !eqAudioCtx) return;
+  const oldPlayer = player;
+  const hadSrc = Boolean(oldPlayer.getAttribute('src'));
+  const savedSrc = oldPlayer.src;
+  const savedTime = isFinite(oldPlayer.currentTime) ? oldPlayer.currentTime : 0;
+  const wasPlaying = !oldPlayer.paused && !oldPlayer.ended;
+  oldPlayer.pause();
+
+  [eqSource, eqHeadroom, eqPreamp, eqLimiter, eqShaper, eqMaster].forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
+  eqFilters.forEach((f) => { try { f.disconnect(); } catch (e) {} });
+  if (eqAudioCtx) { const c = eqAudioCtx; eqAudioCtx = null; try { c.close(); } catch (e) {} }
+  eqSource = eqHeadroom = eqPreamp = eqLimiter = eqShaper = eqMaster = null;
+  eqFilters = [];
+  eqConnectedToCurrentPlayer = false;
+
+  const freshPlayer = document.createElement('audio');
+  freshPlayer.id = 'audioPlayer';
+  freshPlayer.setAttribute('playsinline', '');
+  freshPlayer.preload = 'auto';
+  freshPlayer.style.display = 'none';
+  if (oldPlayer.parentNode) oldPlayer.parentNode.replaceChild(freshPlayer, oldPlayer);
+  try { oldPlayer.removeAttribute('src'); oldPlayer.load(); } catch (e) {}
+
+  player = freshPlayer;
+  bindPlayerEvents(player);
+  applyEffectiveVolume();
+
+  if (hadSrc && savedSrc) {
+    player.src = savedSrc;
+    applyPlayerRate(activeRoute);
+    const restorePos = () => {
+      player.removeEventListener('loadedmetadata', restorePos);
+      if (savedTime > 0 && isFinite(player.duration) && player.duration > 0) {
+        player.currentTime = Math.min(Math.max(0, player.duration - 0.1), savedTime);
+      }
+      applyPlayerRate(activeRoute);
+      updateSeekBarVisual(player.currentTime, player.duration);
+      updateMediaPositionState();
+      if (wasPlaying && player.paused) player.play().catch(() => {});
+    };
+    player.addEventListener('loadedmetadata', restorePos);
+    if (wasPlaying) player.play().catch(() => {});
+  }
+}
+
+function setEqEnabled(enabled) {
+  const nextState = Boolean(enabled);
+  if (nextState === eqEnabled) { if (eqEnabled) ensureEqReady(); updateEqUI(); return; }
+  eqEnabled = nextState;
+  if (eqEnabled) ensureEqReady();
+  else disconnectEqForHardwareBypass();
+  saveEqSettings();
+  updateEqUI();
+}
+
+function applyEqPreset(presetKey) {
+  const preset = EQ_PRESETS[presetKey];
+  if (!preset) return;
+  eqPreset = presetKey;
+  eqGains = preset.gains.slice();
+  if (presetKey !== 'flat' && !eqEnabled) eqEnabled = true;
+  if (eqEnabled) { ensureEqReady(); applyEqFilterValues(); }
+  saveEqSettings();
+  updateEqUI();
+}
+
+function onEqSliderInput(bandIndex, rawValue) {
+  eqGains[bandIndex] = Math.max(-12, Math.min(12, Number(rawValue) || 0));
+  eqPreset = 'custom';
+  if (!eqEnabled) eqEnabled = true;
+  ensureEqReady();
+  applyEqFilterValues();
+  saveEqSettings();
+  updateEqUI();
+}
+
+function resetEqFlat() {
+  eqPreset = 'flat';
+  eqGains = [0, 0, 0, 0, 0];
+  if (eqEnabled) applyEqFilterValues();
+  saveEqSettings();
+  updateEqUI();
+}
+
+if (eqToggleEl) eqToggleEl.addEventListener('change', () => setEqEnabled(eqToggleEl.checked));
+
+function updateBandFromClientY(bandIndex, railEl, clientY) {
+  const rect = railEl.getBoundingClientRect();
+  if (!rect.height || rect.height <= 0) return;
+  const ratio = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+  let db = Math.round((12 - ratio * 24) * 2) / 2;
+  if (Math.abs(db) < 0.25) db = 0;
+  onEqSliderInput(bandIndex, db);
+}
+
+for (let i = 0; i < EQ_BAND_CONFIG.length; i++) {
+  const fader = document.getElementById(`eqFader${i}`);
+  const rail = document.getElementById(`eqRail${i}`);
+  if (!fader || !rail) continue;
+  let activePointerId = null;
+  fader.addEventListener('pointerdown', (ev) => {
+    ev.preventDefault();
+    activePointerId = ev.pointerId;
+    fader.classList.add('dragging');
+    try { fader.setPointerCapture(ev.pointerId); } catch (e) {}
+    updateBandFromClientY(i, rail, ev.clientY);
+  });
+  fader.addEventListener('pointermove', (ev) => {
+    if (activePointerId !== ev.pointerId) return;
+    ev.preventDefault();
+    updateBandFromClientY(i, rail, ev.clientY);
+  });
+  const endDrag = (ev) => {
+    if (activePointerId !== ev.pointerId) return;
+    activePointerId = null;
+    fader.classList.remove('dragging');
+    try { fader.releasePointerCapture(ev.pointerId); } catch (e) {}
+  };
+  fader.addEventListener('pointerup', endDrag);
+  fader.addEventListener('pointercancel', endDrag);
+  fader.addEventListener('dblclick', (ev) => { ev.preventDefault(); onEqSliderInput(i, 0); });
+  fader.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowUp' || ev.key === 'ArrowRight') { ev.preventDefault(); onEqSliderInput(i, (Number(eqGains[i]) || 0) + 0.5); }
+    else if (ev.key === 'ArrowDown' || ev.key === 'ArrowLeft') { ev.preventDefault(); onEqSliderInput(i, (Number(eqGains[i]) || 0) - 0.5); }
+    else if (ev.key === 'Home') { ev.preventDefault(); onEqSliderInput(i, 0); }
+  });
+}
+
+try {
+  const rawEq = localStorage.getItem(EQ_STORAGE_KEY);
+  if (rawEq) {
+    const parsed = JSON.parse(rawEq);
+    if (parsed && Array.isArray(parsed.gains) && parsed.gains.length === EQ_BAND_CONFIG.length) {
+      eqGains = parsed.gains.map((v) => Math.max(-12, Math.min(12, Number(v) || 0)));
+    }
+    if (parsed && typeof parsed.preset === 'string') {
+      eqPreset = (parsed.preset === 'custom' || EQ_PRESETS[parsed.preset]) ? parsed.preset : 'flat';
+    }
+    if (parsed && typeof parsed.enabled === 'boolean') eqEnabled = parsed.enabled;
+  }
+} catch (e) {}
+
+seekBar.addEventListener('pointerdown', () => { isSeeking = true; });
+seekBar.addEventListener('touchstart', () => { isSeeking = true; }, { passive: true });
+seekBar.addEventListener('input', () => { isSeeking = true; updateSeekBarVisual(Number(seekBar.value), player.duration); });
+function commitSeekBar() {
+  if (!isSeeking) return;
+  isSeeking = false;
+  if (isFinite(player.duration) && player.duration > 0) {
+    const val = Math.max(0, Math.min(player.duration, Number(seekBar.value)));
+    player.currentTime = val;
+    applyPlayerRate(activeRoute);
+    updateSeekBarVisual(val, player.duration);
+    updateMediaPositionState();
+  }
+}
+seekBar.addEventListener('change', commitSeekBar);
+seekBar.addEventListener('pointerup', commitSeekBar);
+seekBar.addEventListener('touchend', commitSeekBar);
+
+// =========================================================================
+// INGEBOUWDE 432 Hz & 440 Hz TEST-GENERATOR
+// =========================================================================
+
+function playTestTone(freq) {
+  stopTestTone();
+  cancelMeasurement();
+  player.pause();
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  testAudioCtx = new AudioContextClass({ latencyHint: 'playback' });
+  if (testAudioCtx.state === 'suspended') testAudioCtx.resume().catch(() => {});
+
+  testOsc = testAudioCtx.createOscillator();
+  testGain = testAudioCtx.createGain();
+  testOsc.type = 'sine';
+  testOsc._baseFreq = freq;
+
+  let route = 'direct';
+  if (userMode === 'convert') route = 'convert';
+  else if (userMode === 'auto') route = Math.abs(freq - 440) < Math.abs(freq - 432) ? 'convert' : 'direct';
+
+  const outFreq = route === 'convert' ? freq * RATIO_432 : freq;
+  testOsc.frequency.setValueAtTime(outFreq, testAudioCtx.currentTime);
+  testGain.gain.setValueAtTime(0.0001, testAudioCtx.currentTime);
+  testGain.gain.exponentialRampToValueAtTime(0.22 * Math.max(0.1, appVolumePct / 100), testAudioCtx.currentTime + 0.08);
+  testOsc.connect(testGain);
+  testGain.connect(testAudioCtx.destination);
+  testOsc.start();
+
+  const msg = T(route === 'convert' ? 'rs_test_conv' : 'rs_test_dir', { f: freq, out: outFreq.toFixed(1) });
+  applyRoute(route, msg);
+  clearCanvas(msg);
+  testOsc._stopTimer = setTimeout(stopTestTone, 5000);
+}
+
+function stopTestTone() {
+  if (testOsc) {
+    try {
+      if (testOsc._stopTimer) clearTimeout(testOsc._stopTimer);
+      const ctxRef = testAudioCtx, oscRef = testOsc, gainRef = testGain;
+      if (gainRef && ctxRef) gainRef.gain.setTargetAtTime(0.0001, ctxRef.currentTime, 0.02);
+      setTimeout(() => {
+        try { oscRef.stop(); oscRef.disconnect(); } catch (e) {}
+        try { if (gainRef) gainRef.disconnect(); } catch (e) {}
+        try { if (ctxRef) ctxRef.close(); } catch (e) {}
+      }, 70);
+    } catch (e) {}
+    testOsc = testGain = testAudioCtx = null;
+  }
+}
+
+// Initialisatie
+applyAppLanguage(currentLang);
+clearCanvas(T('canvas_ready'));
+applyEffectiveVolume();
+initDefaultTestPlaylist();
+refreshSavedPlaylists();
+</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+  <title>432 Hz Smart DAC v10 — Uitleg</title>
+</head>
+<body data-title-key="page_title_guide">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="icon-192.png" alt="432 Hz DAC" />
+        <span>432 Hz Smart DAC</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-pill" href="index.html" data-i18n="nav_home">🏠 Start &amp; Downloads</a>
+        <a class="nav-pill" href="app.html" data-i18n="nav_app">🎵 App voorbeeld</a>
+        <a class="nav-pill active" href="uitleg.html" data-i18n="nav_guide">📖 Uitgebreide Uitleg</a>
+      </nav>
+      <div class="lang-switcher" role="group" aria-label="Language">
+        <span class="lang-icon" aria-hidden="true">🌐</span>
+        <button type="button" class="lang-btn" data-lang="en">🇬🇧 EN</button>
+        <button type="button" class="lang-btn" data-lang="de">🇩🇪 DE</button>
+        <button type="button" class="lang-btn" data-lang="fr">🇫🇷 FR</button>
+        <button type="button" class="lang-btn" data-lang="es">🇪🇸 ES</button>
+        <button type="button" class="lang-btn" data-lang="nl">🇳🇱 NL</button>
+        <button type="button" id="translateToggleBtn" class="translate-btn" data-i18n="btn_translate">🌍 Vertaal</button>
+        <div id="translatePopover" class="translate-popover">
+          <h4 data-i18n="tr_title"></h4>
+          <p data-i18n="tr_desc"></p>
+          <a id="globalTranslateWebBtn" class="btn btn-blue btn-sm" target="_blank" rel="noopener" href="#" data-i18n="tr_btn_web"></a>
+          <p id="globalTranslateLocalNote" style="margin-bottom:0;" data-i18n="tr_local_note"></p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero" style="margin-bottom: 18px;">
+      <div class="version-pill" data-i18n="guide_badge"></div>
+      <h1 data-i18n="guide_title"></h1>
+      <p class="hero-lead" style="margin-bottom: 0;" data-i18n="guide_lead"></p>
+    </section>
+
+    <section id="digitaal-geluid" class="highlight-feature">
+      <div class="highlight-badge" data-i18n="hl_badge"></div>
+      <h2 data-i18n="hl_title"></h2>
+      <p data-i18n="hl_intro"></p>
+
+      <figure class="visual-example">
+        <img src="voorbeeld_geluid.jpg" data-i18n-alt="visual_alt" alt="Waveform comparison" />
+        <figcaption class="visual-legend">
+          <div class="legend-item legend-cold" data-i18n-html="legend_cold"></div>
+          <div class="legend-item legend-warm" data-i18n-html="legend_warm"></div>
+        </figcaption>
+      </figure>
+
+      <div class="highlight-points" style="margin-top: 18px;">
+        <div class="highlight-point">
+          <h3 data-i18n="hl_p1_title"></h3>
+          <p data-i18n="hl_p1_desc"></p>
+        </div>
+        <div class="highlight-point">
+          <h3 data-i18n="hl_p2_title"></h3>
+          <p data-i18n="hl_p2_desc"></p>
+        </div>
+        <div class="highlight-point">
+          <h3 data-i18n="hl_p3_title"></h3>
+          <p data-i18n="hl_p3_desc"></p>
+        </div>
+        <div class="highlight-point">
+          <h3 data-i18n="hl_p4_title"></h3>
+          <p data-i18n="hl_p4_desc"></p>
+        </div>
+      </div>
+    </section>
+
+    <article class="article-card">
+      <h2 data-i18n="sec1_title"></h2>
+      <p data-i18n="sec1_p1"></p>
+      <p style="margin-bottom: 0;" data-i18n="sec1_p2"></p>
+    </article>
+
+    <article class="article-card">
+      <h2 data-i18n="sec2_title"></h2>
+      <ul>
+        <li data-i18n-html="sec2_li1"></li>
+        <li data-i18n-html="sec2_li2"></li>
+        <li data-i18n-html="sec2_li3"></li>
+        <li data-i18n-html="sec2_li4"></li>
+      </ul>
+    </article>
+
+    <article class="article-card" id="dac-dongle">
+      <h2 data-i18n="dac_title"></h2>
+      <p data-i18n-html="dac_lead"></p>
+      <ul>
+        <li data-i18n-html="dac_li1"></li>
+        <li data-i18n-html="dac_li2"></li>
+        <li data-i18n-html="dac_li3"></li>
+      </ul>
+      <p style="margin-top:12px;margin-bottom:0;padding:12px 14px;border-radius:12px;background:rgba(16,185,129,0.1);border:1px solid rgba(52,211,153,0.38);color:#d1fae5;" data-i18n-html="dac_analog_note"></p>
+    </article>
+
+    <article class="article-card">
+      <h2 data-i18n="sec3_title"></h2>
+      <ul>
+        <li data-i18n-html="sec3_li1"></li>
+        <li data-i18n-html="sec3_li2"></li>
+        <li data-i18n-html="sec3_li3"></li>
+        <li data-i18n-html="sec3_li4"></li>
+      </ul>
+    </article>
+
+    <article class="article-card">
+      <h2 data-i18n="sec4_title"></h2>
+      <p style="margin-bottom: 0;" data-i18n="sec4_p1"></p>
+    </article>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="app.html" data-i18n="guide_cta_app"></a>
+      <a class="btn btn-ghost" href="index.html" data-i18n="guide_cta_home"></a>
+    </div>
+
+    <footer class="footer">
+      <div data-i18n="footer_text"></div>
+      <div style="margin-top:8px;color:#cbd5e1;font-size:0.83rem;" data-i18n-html="footer_collab"></div>
+    </footer>
+  </main>
+
+  <script src="i18n.js"></script>
+</body>
+</html>
