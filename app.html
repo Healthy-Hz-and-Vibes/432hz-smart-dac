@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
   <link rel="shortcut icon" type="image/png" href="icon-192.png" />
   <!-- PWA_HEAD_END -->
-  <title>432 Hz Smart DAC Speler v10.6</title>
+  <title>432 Hz Smart DAC Speler v10.7</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -36,7 +36,53 @@
     }
     .container {
       width: 100%;
-      max-width: 560px;
+      max-width: 1180px;
+    }
+    .app-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .app-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .app-col .card {
+      margin-bottom: 0;
+    }
+    @media (min-width: 860px) {
+      .app-columns {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+      }
+      .app-col {
+        gap: 16px;
+      }
+    }
+    .hero-card {
+      padding: 16px 20px;
+    }
+    .radio-item.compact {
+      padding: 9px 12px;
+      align-items: center;
+    }
+    .radio-item.compact input {
+      margin-top: 0;
+    }
+    .btn-repeat {
+      flex: none;
+      min-width: 82px;
+      padding: 11px 9px;
+      font-size: 0.82rem;
+    }
+    .btn-repeat.active {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.8);
+      color: #6ee7b7;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.22);
     }
     .app-topbar {
       display: flex;
@@ -386,9 +432,9 @@
     button.seek-btn { flex: 1; min-width: 0; padding: 11px 6px; font-size: 0.84rem; }
     .playlist {
       list-style: none;
-      margin: 12px 0 0 0;
+      margin: 10px 0 0 0;
       padding: 0;
-      max-height: 230px;
+      max-height: 158px;
       overflow-y: auto;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -438,15 +484,30 @@
       box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.4), 0 12px 28px rgba(0, 0, 0, 0.4);
       background: #162436;
     }
+    .pl-test-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      font-size: 0.79rem;
+      color: #d1fae5;
+    }
+    .pl-test-banner strong { color: #6ee7b7; }
     .pl-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
     }
     .pl-count { font-size: 0.81rem; font-weight: 700; color: #cbd5e1; }
     .pl-toolbar-btns { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -757,6 +818,340 @@
       line-height: 1.4;
       margin-top: 10px;
     }
+    /* Boventonen-Schermpje & Zuivere WAV-Recorder (Studio) */
+    .harm-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .harm-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .harm-status-pill.mic-live {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(96, 165, 250, 0.55);
+      color: #93c5fd;
+    }
+    .harm-status-pill.rec-live {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(248, 113, 113, 0.75);
+      color: #fca5a5;
+      animation: harmPulse 1.1s infinite;
+    }
+    @keyframes harmPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .harm-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .harm-tab-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .harm-tab-btn.active {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.7);
+      color: #ecfdf5;
+    }
+    #harmonicsCanvas {
+      width: 100%;
+      height: 190px;
+      display: block;
+      background: #060a12;
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .harm-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .harm-metric-box {
+      background: rgba(11, 18, 32, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .harm-metric-label {
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .harm-metric-val {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f8fafc;
+      word-break: break-word;
+    }
+    .harm-metric-val.good { color: #6ee7b7; }
+    .harm-metric-val.warn { color: #fde68a; }
+    .harm-metric-val.bad { color: #fca5a5; }
+    .rec-panel {
+      background: rgba(11, 18, 32, 0.82);
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .rec-meter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+    .rec-meter-bar {
+      position: relative;
+      height: 11px;
+      background: #060a12;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .rec-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981 0%, #34d399 68%, #f59e0b 86%, #ef4444 100%);
+      transition: width 0.05s linear;
+    }
+    .rec-meter-peak {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #f8fafc;
+      left: 0%;
+      pointer-events: none;
+    }
+    .rec-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .rec-bit-select {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .btn-rec {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #ffffff;
+      border-color: #ef4444;
+    }
+    .rec-result-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+    .rec-result-box.visible { display: block; }
+    .rec-result-meta {
+      font-size: 0.8rem;
+      color: #d1fae5;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .rec-err-note {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      font-size: 0.79rem;
+      line-height: 1.4;
+    }
+    .rec-err-note.visible { display: block; }
+    /* Meerkleurig Cymatics-Scherm */
+    .cym-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #0e172a 0%, #050811 78%);
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      border-radius: 16px;
+      padding: 16px 12px 14px 12px;
+      margin-bottom: 12px;
+    }
+    .cym-stage:fullscreen {
+      background: #02040a;
+      padding: 24px;
+      border: none;
+      border-radius: 0;
+    }
+    .cym-stage:fullscreen #cymaticsCanvas {
+      width: min(82vmin, 640px);
+      height: min(82vmin, 640px);
+    }
+    .cym-dish-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #272e3a, #11151d);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: background 0.25s, box-shadow 0.25s;
+    }
+    .cym-dish-wrap.has-color {
+      background: conic-gradient(from 0deg, rgba(16,185,129,0.55), rgba(56,189,248,0.55), rgba(168,85,247,0.55), rgba(245,158,11,0.55), rgba(16,185,129,0.55));
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.22), inset 0 0 16px rgba(0, 0, 0, 0.8);
+    }
+    #cymaticsCanvas {
+      width: min(76vw, 310px);
+      height: min(76vw, 310px);
+      border-radius: 8px;
+      display: block;
+      background: #06070a;
+    }
+    .cym-shape-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .cym-shape-btn {
+      flex: 1;
+      min-width: 66px;
+      padding: 7px 6px;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .cym-shape-btn.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.8);
+      color: #ecfdf5;
+    }
+    .cym-readout {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+    .cym-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cym-palette-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .cym-pal-btn {
+      flex: 1;
+      min-width: 82px;
+      padding: 7px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .cym-pal-btn.active {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: rgba(96, 165, 250, 0.8);
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.28);
+    }
+    .cym-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .cym-tracks-box {
+      background: rgba(11, 18, 32, 0.82);
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .cym-tracks-title {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: #93c5fd;
+      margin-bottom: 7px;
+    }
+    .cym-tracks-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .cym-track-btn {
+      flex: 1;
+      min-width: 145px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(71, 85, 105, 0.9);
+      color: #e2e8f0;
+      cursor: pointer;
+      text-align: left;
+    }
+    .cym-track-btn:hover {
+      border-color: rgba(52, 211, 153, 0.75);
+      background: rgba(16, 185, 129, 0.14);
+    }
     .footer-note {
       text-align: center;
       font-size: 0.77rem;
@@ -769,8 +1164,8 @@
 <div class="container">
   <div class="app-topbar">
     <div class="top-nav" id="webNavLinks">
-      <a class="top-link" href="index.html" data-t="nav_downloads">🏠 Downloads</a>
-      <a class="top-link amber" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
+      <a class="top-link" id="navDownloadsLink" href="index.html#downloads" data-t="nav_downloads">🏠 Downloads</a>
+      <a class="top-link amber" id="navGuideLink" href="uitleg.html" data-t="nav_guide">📖 Uitleg</a>
     </div>
     <div class="lang-bar" role="group" aria-label="Language">
       <span style="font-size:0.8rem;padding-left:3px;" aria-hidden="true">🌐</span>
@@ -811,235 +1206,379 @@
     <p style="margin:6px 0 0 0;" data-t="og_v10"></p>
   </div>
 
-  <div class="card">
-    <h1 data-t="app_title">🎵 432 Hz Smart DAC Speler v10</h1>
-    <div class="subtitle" data-t-html="app_subtitle"></div>
-
-    <div class="section-title" data-t="mode_section"></div>
-    <div class="radio-list">
-      <label class="radio-item">
-        <input type="radio" name="dacmode" value="auto" checked onchange="setUserMode('auto')" />
-        <div>
-          <strong data-t="mode_auto_title"></strong><br />
-          <span style="color:var(--muted)" data-t="mode_auto_desc"></span>
-        </div>
-      </label>
-      <label class="radio-item">
-        <input type="radio" name="dacmode" value="direct" onchange="setUserMode('direct')" />
-        <div>
-          <strong data-t="mode_direct_title"></strong><br />
-          <span style="color:var(--muted)" data-t="mode_direct_desc"></span>
-        </div>
-      </label>
-      <label class="radio-item">
-        <input type="radio" name="dacmode" value="convert" onchange="setUserMode('convert')" />
-        <div>
-          <strong data-t="mode_convert_title"></strong><br />
-          <span style="color:var(--muted)" data-t="mode_convert_desc"></span>
-        </div>
-      </label>
-    </div>
-
-    <div class="status-box" style="margin-top:14px; margin-bottom:0;">
-      <div id="modeBadge" class="badge badge-direct">✅ DIRECT 1:1 • 🛡️ v10</div>
-      <div id="statusTitle" class="status-line" data-t="status_ready"></div>
-      <div id="statusReason" class="reason-line" data-t="status_reason_ready"></div>
-      <canvas id="specCanvas" width="480" height="66"></canvas>
-    </div>
+  <div class="card hero-card">
+    <h1 data-t="app_title">🎵 432 Hz Smart DAC Speler v10.7</h1>
+    <div class="subtitle" style="margin-bottom:0;" data-t-html="app_subtitle"></div>
   </div>
 
-  <div class="card" id="audioCard">
-    <div class="section-title" data-t="play_section"></div>
-    <div class="btn-group" style="margin-top:0;">
-      <label class="file-label primary">
-        <span data-t="pick_files"></span>
-        <input type="file" id="audioFileInput" accept="audio/*,.mp3,.MP3,.flac,.FLAC,.wav,.WAV,.m4a,.M4A,.ogg,.OGG,.aac,.AAC,.opus,.OPUS,.webm,.mp4,.aif,.aiff,.wma" multiple />
-      </label>
-      <label class="file-label blue">
-        <span data-t="add_files"></span>
-        <input type="file" id="addFileInput" accept="audio/*,.mp3,.MP3,.flac,.FLAC,.wav,.WAV,.m4a,.M4A,.ogg,.OGG,.aac,.AAC,.opus,.OPUS,.webm,.mp4,.aif,.aiff,.wma" multiple />
-      </label>
-    </div>
-    <div class="subtitle" style="margin-top:8px; margin-bottom:4px;" data-t-html="pick_tip"></div>
-
-    <div class="now-playing">
-      <div class="now-playing-label" data-t="now_playing_label"></div>
-      <div id="nowPlayingTitle" class="now-playing-title" data-t="no_track_selected"></div>
-    </div>
-
-    <audio id="audioPlayer" playsinline preload="auto" style="display:none;"></audio>
-
-    <div class="seek-box">
-      <div class="seek-times">
-        <span><span data-t="time_current"></span> <strong id="currentTimeLabel">00:00</strong></span>
-        <span><span data-t="time_duration"></span> <strong id="durationLabel">00:00</strong></span>
-      </div>
-      <input type="range" id="seekBar" class="seek-slider" min="0" max="100" step="0.1" value="0" disabled />
-    </div>
-
-    <div class="btn-group">
-      <button class="seek-btn" onclick="seekBy(-30)">⏪ -30s</button>
-      <button class="seek-btn" onclick="seekBy(-10)">⏪ -10s</button>
-      <button class="seek-btn" onclick="seekBy(10)">+10s ⏩</button>
-      <button class="seek-btn" onclick="seekBy(30)">+30s ⏩</button>
-    </div>
-
-    <div class="btn-group">
-      <button class="small-btn" onclick="prevTrack()" data-t="btn_prev"></button>
-      <button onclick="togglePlayPause()" id="playPauseBtn" data-t="btn_play"></button>
-      <button class="small-btn" onclick="nextTrack()" data-t="btn_next"></button>
-    </div>
-
-    <div class="seek-box" style="margin-top: 10px;">
-      <div class="seek-times">
-        <span data-t="vol_label">🔊 Speler-volume</span>
-        <span><strong id="volumeLabel">90%</strong></span>
-      </div>
-      <input type="range" id="volumeBar" class="seek-slider" min="0" max="100" step="1" value="90" />
-    </div>
-
-    <div class="btn-group">
-      <button onclick="remeasureCurrent()" data-t="btn_remeasure"></button>
-    </div>
-
-    <div class="pl-toolbar">
-      <span id="plCountLabel" class="pl-count"></span>
-      <div class="pl-toolbar-btns">
-        <button type="button" class="mini-btn primary" onclick="toggleSavePlaylistBar()" data-t="btn_pl_save"></button>
-        <button type="button" class="mini-btn" onclick="clearPlaylist()" data-t="btn_pl_clear"></button>
-      </div>
-    </div>
-
-    <div id="plSaveRow" class="pl-save-row">
-      <input type="text" id="plNameInput" class="pl-name-input" maxlength="80" />
-      <button type="button" class="mini-btn primary" onclick="saveCurrentPlaylist()" data-t="btn_pl_confirm_save"></button>
-      <button type="button" class="mini-btn" onclick="toggleSavePlaylistBar(false)" data-t="btn_pl_cancel"></button>
-    </div>
-    <div id="plFeedback" class="pl-feedback"></div>
-
-    <ul id="playlistEl" class="playlist"></ul>
-
-    <div class="saved-pl-box">
-      <div class="saved-pl-title">
-        <span data-t="saved_pl_title"></span>
-        <span style="font-weight:400;font-size:0.73rem;" data-t="saved_pl_sub"></span>
-      </div>
-      <div id="savedPlaylistsWrap" class="saved-pl-list"></div>
-    </div>
-  </div>
-
-  <div class="card" id="eqCard">
-    <div class="eq-header">
-      <div class="section-title" style="margin-bottom:0;" data-t="eq_title"></div>
-      <label class="eq-toggle-wrap" for="eqToggle">
-        <span id="eqToggleText" class="eq-toggle-text">Uit</span>
-        <span class="eq-switch">
-          <input type="checkbox" id="eqToggle" />
-          <span class="eq-switch-track"></span>
-        </span>
-      </label>
-    </div>
-
-    <div id="eqStatusLine" class="eq-status-pill"></div>
-
-    <div id="eqBody" class="eq-body is-bypassed">
-      <div class="eq-presets" id="eqPresetGrid">
-        <button type="button" class="eq-preset-btn active" data-preset="flat" onclick="applyEqPreset('flat')" data-t="pre_flat"></button>
-        <button type="button" class="eq-preset-btn" data-preset="warm" onclick="applyEqPreset('warm')" data-t="pre_warm"></button>
-        <button type="button" class="eq-preset-btn" data-preset="bass" onclick="applyEqPreset('bass')" data-t="pre_bass"></button>
-        <button type="button" class="eq-preset-btn" data-preset="voice" onclick="applyEqPreset('voice')" data-t="pre_voice"></button>
-        <button type="button" class="eq-preset-btn" data-preset="bright" onclick="applyEqPreset('bright')" data-t="pre_bright"></button>
-        <button type="button" class="eq-preset-btn" data-preset="sleep" onclick="applyEqPreset('sleep')" data-t="pre_sleep"></button>
-      </div>
-
-      <div class="eq-bands">
-        <div class="eq-band-col">
-          <span class="eq-band-val" id="eqVal0">0 dB</span>
-          <div class="eq-fader-area" id="eqFader0" data-band="0" role="slider" tabindex="0" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0">
-            <div class="eq-fader-rail" id="eqRail0">
-              <div class="eq-fader-tick" style="top:25%;"></div>
-              <div class="eq-fader-tick" style="top:75%;"></div>
-              <div class="eq-fader-fill" id="eqFill0"></div>
-              <div class="eq-fader-thumb" id="eqThumb0"></div>
-            </div>
-          </div>
-          <div class="eq-band-info"><span class="eq-band-name" data-t="b0"></span><span class="eq-band-hz">60 Hz</span></div>
-        </div>
-
-        <div class="eq-band-col">
-          <span class="eq-band-val" id="eqVal1">0 dB</span>
-          <div class="eq-fader-area" id="eqFader1" data-band="1" role="slider" tabindex="0" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0">
-            <div class="eq-fader-rail" id="eqRail1">
-              <div class="eq-fader-tick" style="top:25%;"></div>
-              <div class="eq-fader-tick" style="top:75%;"></div>
-              <div class="eq-fader-fill" id="eqFill1"></div>
-              <div class="eq-fader-thumb" id="eqThumb1"></div>
-            </div>
-          </div>
-          <div class="eq-band-info"><span class="eq-band-name" data-t="b1"></span><span class="eq-band-hz">230 Hz</span></div>
-        </div>
-
-        <div class="eq-band-col">
-          <span class="eq-band-val" id="eqVal2">0 dB</span>
-          <div class="eq-fader-area" id="eqFader2" data-band="2" role="slider" tabindex="0" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0">
-            <div class="eq-fader-rail" id="eqRail2">
-              <div class="eq-fader-tick" style="top:25%;"></div>
-              <div class="eq-fader-tick" style="top:75%;"></div>
-              <div class="eq-fader-fill" id="eqFill2"></div>
-              <div class="eq-fader-thumb" id="eqThumb2"></div>
-            </div>
-          </div>
-          <div class="eq-band-info"><span class="eq-band-name" data-t="b2"></span><span class="eq-band-hz">910 Hz</span></div>
-        </div>
-
-        <div class="eq-band-col">
-          <span class="eq-band-val" id="eqVal3">0 dB</span>
-          <div class="eq-fader-area" id="eqFader3" data-band="3" role="slider" tabindex="0" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0">
-            <div class="eq-fader-rail" id="eqRail3">
-              <div class="eq-fader-tick" style="top:25%;"></div>
-              <div class="eq-fader-tick" style="top:75%;"></div>
-              <div class="eq-fader-fill" id="eqFill3"></div>
-              <div class="eq-fader-thumb" id="eqThumb3"></div>
-            </div>
-          </div>
-          <div class="eq-band-info"><span class="eq-band-name" data-t="b3"></span><span class="eq-band-hz">3,6 kHz</span></div>
-        </div>
-
-        <div class="eq-band-col">
-          <span class="eq-band-val" id="eqVal4">0 dB</span>
-          <div class="eq-fader-area" id="eqFader4" data-band="4" role="slider" tabindex="0" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0">
-            <div class="eq-fader-rail" id="eqRail4">
-              <div class="eq-fader-tick" style="top:25%;"></div>
-              <div class="eq-fader-tick" style="top:75%;"></div>
-              <div class="eq-fader-fill" id="eqFill4"></div>
-              <div class="eq-fader-thumb" id="eqThumb4"></div>
-            </div>
-          </div>
-          <div class="eq-band-info"><span class="eq-band-name" data-t="b4"></span><span class="eq-band-hz">14 kHz</span></div>
+  <div class="app-columns">
+    <!-- KOLOM 1 (LINKS): Afstemmings-Modus, Speel Muziek, 5-Bands EQ, Test-Generator -->
+    <div class="app-col">
+      <div class="card" id="modeCard">
+        <div class="section-title" data-t="mode_section"></div>
+        <div class="radio-list">
+          <label class="radio-item compact">
+            <input type="radio" name="dacmode" value="auto" checked onchange="setUserMode('auto')" />
+            <strong data-t="mode_auto_title"></strong>
+          </label>
+          <label class="radio-item compact">
+            <input type="radio" name="dacmode" value="direct" onchange="setUserMode('direct')" />
+            <strong data-t="mode_direct_title"></strong>
+          </label>
+          <label class="radio-item compact">
+            <input type="radio" name="dacmode" value="convert" onchange="setUserMode('convert')" />
+            <strong data-t="mode_convert_title"></strong>
+          </label>
         </div>
       </div>
 
-      <div class="eq-scale-hint">
-        <span data-t="eq_top"></span>
-        <span data-t="eq_mid"></span>
-        <span data-t="eq_bot"></span>
+      <div class="card" id="audioCard">
+        <div class="section-title" data-t="play_section"></div>
+        <div class="btn-group" style="margin-top:0;">
+          <label class="file-label primary">
+            <span data-t="pick_files"></span>
+            <input type="file" id="audioFileInput" accept="audio/*,.mp3,.MP3,.flac,.FLAC,.wav,.WAV,.m4a,.M4A,.ogg,.OGG,.aac,.AAC,.opus,.OPUS,.webm,.mp4,.aif,.aiff,.wma" multiple />
+          </label>
+          <label class="file-label blue">
+            <span data-t="add_files"></span>
+            <input type="file" id="addFileInput" accept="audio/*,.mp3,.MP3,.flac,.FLAC,.wav,.WAV,.m4a,.M4A,.ogg,.OGG,.aac,.AAC,.opus,.OPUS,.webm,.mp4,.aif,.aiff,.wma" multiple />
+          </label>
+        </div>
+        <div class="subtitle" style="margin-top:8px; margin-bottom:4px;" data-t-html="pick_tip"></div>
+
+        <div class="now-playing">
+          <div class="now-playing-label" data-t="now_playing_label"></div>
+          <div id="nowPlayingTitle" class="now-playing-title" data-t="no_track_selected"></div>
+        </div>
+
+        <audio id="audioPlayer" playsinline preload="auto" style="display:none;"></audio>
+
+        <div class="seek-box">
+          <div class="seek-times">
+            <span><span data-t="time_current"></span> <strong id="currentTimeLabel">00:00</strong></span>
+            <span><span data-t="time_duration"></span> <strong id="durationLabel">00:00</strong></span>
+          </div>
+          <input type="range" id="seekBar" class="seek-slider" min="0" max="100" step="0.1" value="0" disabled />
+        </div>
+
+        <div class="btn-group">
+          <button class="seek-btn" onclick="seekBy(-30)">⏪ -30s</button>
+          <button class="seek-btn" onclick="seekBy(-10)">⏪ -10s</button>
+          <button class="seek-btn" onclick="seekBy(10)">+10s ⏩</button>
+          <button class="seek-btn" onclick="seekBy(30)">+30s ⏩</button>
+        </div>
+
+        <div class="btn-group">
+          <button class="small-btn" onclick="prevTrack()" data-t="btn_prev"></button>
+          <button onclick="togglePlayPause()" id="playPauseBtn" data-t="btn_play"></button>
+          <button class="small-btn" onclick="nextTrack()" data-t="btn_next"></button>
+          <button type="button" class="btn-repeat" id="repeatBtn" onclick="cycleRepeatMode()">🔁 Uit</button>
+        </div>
+
+        <div class="seek-box" style="margin-top: 10px;">
+          <div class="seek-times">
+            <span data-t="vol_label">🔊 Speler-volume</span>
+            <span><strong id="volumeLabel">90%</strong></span>
+          </div>
+          <input type="range" id="volumeBar" class="seek-slider" min="0" max="100" step="1" value="90" />
+        </div>
+
+        <div class="btn-group">
+          <button onclick="remeasureCurrent()" data-t="btn_remeasure"></button>
+        </div>
       </div>
 
-      <div class="btn-group">
-        <button type="button" onclick="resetEqFlat()" data-t="btn_eq_reset"></button>
+      <div class="card" id="playlistCard">
+        <div class="pl-test-banner">
+          <div>
+            <strong data-t="pl_test_box_title">🎵 Test Tracks</strong>
+            <span style="color:#cbd5e1;margin-left:5px;" data-t="pl_test_box_sub"></span>
+          </div>
+          <button type="button" class="mini-btn primary" onclick="loadAllTestTracks()" data-t="pl_test_box_btn"></button>
+        </div>
+        <div class="pl-toolbar">
+          <span id="plCountLabel" class="pl-count"></span>
+          <div class="pl-toolbar-btns">
+            <button type="button" class="mini-btn primary" onclick="toggleSavePlaylistBar()" data-t="btn_pl_save"></button>
+            <button type="button" class="mini-btn" onclick="clearPlaylist()" data-t="btn_pl_clear"></button>
+          </div>
+        </div>
+
+        <div id="plSaveRow" class="pl-save-row">
+          <input type="text" id="plNameInput" class="pl-name-input" maxlength="80" />
+          <button type="button" class="mini-btn primary" onclick="saveCurrentPlaylist()" data-t="btn_pl_confirm_save"></button>
+          <button type="button" class="mini-btn" onclick="toggleSavePlaylistBar(false)" data-t="btn_pl_cancel"></button>
+        </div>
+        <div id="plFeedback" class="pl-feedback"></div>
+
+        <ul id="playlistEl" class="playlist"></ul>
+
+        <div class="saved-pl-box">
+          <div class="saved-pl-title">
+            <span data-t="saved_pl_title"></span>
+            <span style="font-weight:400;font-size:0.73rem;" data-t="saved_pl_sub"></span>
+          </div>
+          <div id="savedPlaylistsWrap" class="saved-pl-list"></div>
+        </div>
+      </div>
+
+      <div class="card" id="harmonicsCard">
+        <div class="harm-header">
+          <div class="section-title" style="margin-bottom:0;" data-t="harm_title"></div>
+          <span id="harmStatusPill" class="harm-status-pill" data-t="harm_pill_track"></span>
+        </div>
+        <div class="subtitle" style="margin-bottom:10px;" data-t="harm_desc"></div>
+
+        <div class="harm-tabs" role="tablist">
+          <button type="button" id="harmTabTrack" class="harm-tab-btn active" onclick="setHarmonicsSource('track')" data-t="harm_tab_track"></button>
+          <button type="button" id="harmTabMic" class="harm-tab-btn" onclick="setHarmonicsSource('mic')" data-t="harm_tab_mic"></button>
+        </div>
+
+        <canvas id="harmonicsCanvas" width="640" height="190"></canvas>
+
+        <div class="harm-metrics">
+          <div class="harm-metric-box">
+            <div class="harm-metric-label" data-t="harm_lbl_fund"></div>
+            <div id="harmFundVal" class="harm-metric-val">—</div>
+          </div>
+          <div class="harm-metric-box">
+            <div class="harm-metric-label" data-t="harm_lbl_range"></div>
+            <div id="harmRangeVal" class="harm-metric-val">—</div>
+          </div>
+          <div class="harm-metric-box">
+            <div class="harm-metric-label" data-t="harm_lbl_tech"></div>
+            <div id="harmTechVal" class="harm-metric-val">—</div>
+          </div>
+        </div>
+
+        <div class="rec-panel">
+          <div class="rec-meter-row">
+            <span data-t="rec_meter_label"></span>
+            <span id="recPeakLabel">— dBFS</span>
+          </div>
+          <div class="rec-meter-bar">
+            <div id="recMeterFill" class="rec-meter-fill"></div>
+            <div id="recMeterPeak" class="rec-meter-peak"></div>
+          </div>
+
+          <div class="rec-controls-row">
+            <button type="button" id="recMicBtn" class="blue" style="flex:1;min-width:135px;padding:10px 12px;font-size:0.84rem;" onclick="toggleLiveMic()" data-t="rec_btn_mic_start"></button>
+            <button type="button" id="recToggleBtn" class="btn-rec" style="flex:1;min-width:155px;padding:10px 12px;font-size:0.84rem;" onclick="togglePureRecording()" data-t="rec_btn_start"></button>
+            <select id="recBitDepth" class="rec-bit-select" aria-label="WAV Bit Depth">
+              <option value="24" selected data-t="rec_opt_24">24-bit WAV (Studio)</option>
+              <option value="16" data-t="rec_opt_16">16-bit WAV (CD)</option>
+            </select>
+          </div>
+
+          <div id="recErrorBox" class="rec-err-note"></div>
+
+          <div id="recResultBox" class="rec-result-box">
+            <div id="recResultMeta" class="rec-result-meta"></div>
+            <div class="btn-group" style="margin-top:0;">
+              <button type="button" class="primary" style="padding:9px 12px;font-size:0.84rem;" onclick="loadLastRecordingInPlayer()" data-t="rec_btn_play_in_dac"></button>
+              <a id="recDownloadLink" class="file-label blue" style="padding:9px 12px;font-size:0.84rem;text-decoration:none;" download="432Hz_Pure_Recording.wav" data-t="rec_btn_save_wav"></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="eq-note" data-t-html="harm_honest_tip"></div>
+      </div>
+
+      <div class="card" id="testCard">
+        <div class="section-title" data-t="test_title"></div>
+        <div class="subtitle" style="margin-bottom:10px;" data-t="test_desc"></div>
+        <div class="btn-group">
+          <button class="primary" onclick="playTestTone(432)" data-t-html="btn_test_432"></button>
+          <button class="blue" onclick="playTestTone(440)" data-t-html="btn_test_440"></button>
+          <button class="small-btn" onclick="stopTestTone()" data-t="btn_stop"></button>
+        </div>
       </div>
     </div>
 
-    <div class="eq-note" data-t-html="eq_note"></div>
-  </div>
+    <!-- KOLOM 2 (RECHTS): Actieve Stand, Chladni/Cymatics-Scherm, 5-Bands Equalizer -->
+    <div class="app-col">
+      <div class="card" id="statusCard">
+        <div class="status-box" style="margin:0;">
+          <div id="modeBadge" class="badge badge-direct">✅ DIRECT 1:1 • 🛡️ v10.7</div>
+          <div id="statusTitle" class="status-line" data-t="status_ready"></div>
+          <div id="statusReason" class="reason-line" data-t="status_reason_ready"></div>
+          <canvas id="specCanvas" width="480" height="66"></canvas>
+        </div>
+      </div>
 
-  <div class="card">
-    <div class="section-title" data-t="test_title"></div>
-    <div class="subtitle" style="margin-bottom:10px;" data-t="test_desc"></div>
-    <div class="btn-group">
-      <button class="primary" onclick="playTestTone(432)" data-t-html="btn_test_432"></button>
-      <button class="blue" onclick="playTestTone(440)" data-t-html="btn_test_440"></button>
-      <button class="small-btn" onclick="stopTestTone()" data-t="btn_stop"></button>
+      <div class="card" id="cymaticsCard">
+        <div class="harm-header">
+          <div class="section-title" style="margin-bottom:0;" data-t="cym_title"></div>
+          <span id="cymStatusPill" class="harm-status-pill" data-t="cym_pill_ready"></span>
+        </div>
+        <div class="subtitle" style="margin-bottom:10px;" data-t="cym_desc"></div>
+
+        <div id="cymStage" class="cym-stage">
+          <div id="cymDishWrap" class="cym-dish-wrap">
+            <canvas id="cymaticsCanvas" width="260" height="260"></canvas>
+          </div>
+          <div id="cymReadout" class="cym-readout" data-t="cym_readout_ready"></div>
+        </div>
+
+        <div class="cym-controls-bar">
+          <div class="harm-tabs" style="margin-bottom:0;flex:1;min-width:220px;">
+            <button type="button" id="cymStyleSand" class="harm-tab-btn active" onclick="setCymaticsStyle('sand')" data-t="cym_style_sand"></button>
+            <button type="button" id="cymStyleWater" class="harm-tab-btn" onclick="setCymaticsStyle('water')" data-t="cym_style_water"></button>
+          </div>
+          <button type="button" class="mini-btn" style="padding:8px 11px;" onclick="toggleCymaticsFullscreen()" data-t="cym_btn_full"></button>
+        </div>
+
+        <div class="cym-shape-row" id="cymShapeRow">
+          <button type="button" class="cym-shape-btn active" data-shape="4" onclick="setCymaticsShape(4)" data-t="cym_sh_4"></button>
+          <button type="button" class="cym-shape-btn" data-shape="6" onclick="setCymaticsShape(6)" data-t="cym_sh_6"></button>
+          <button type="button" class="cym-shape-btn" data-shape="8" onclick="setCymaticsShape(8)" data-t="cym_sh_8"></button>
+          <button type="button" class="cym-shape-btn" data-shape="12" onclick="setCymaticsShape(12)" data-t="cym_sh_12"></button>
+          <button type="button" class="cym-shape-btn" data-shape="0" onclick="setCymaticsShape(0)" data-t="cym_sh_0"></button>
+        </div>
+
+        <div class="cym-palette-row" id="cymPaletteRow">
+          <button type="button" class="cym-pal-btn active" data-pal="natural" onclick="setCymaticsPalette('natural')">
+            <span class="cym-swatch" style="background:linear-gradient(135deg,#f8f5ec,#d6cdb8);"></span>
+            <span data-t="cym_pal_natural"></span>
+          </button>
+          <button type="button" class="cym-pal-btn" data-pal="prism" onclick="setCymaticsPalette('prism')">
+            <span class="cym-swatch" style="background:linear-gradient(135deg,#06b6d4,#10b981,#f59e0b,#ec4899);"></span>
+            <span data-t="cym_pal_prism"></span>
+          </button>
+          <button type="button" class="cym-pal-btn" data-pal="gold" onclick="setCymaticsPalette('gold')">
+            <span class="cym-swatch" style="background:linear-gradient(135deg,#059669,#14b8a6,#fbbf24);"></span>
+            <span data-t="cym_pal_gold"></span>
+          </button>
+          <button type="button" class="cym-pal-btn" data-pal="aurora" onclick="setCymaticsPalette('aurora')">
+            <span class="cym-swatch" style="background:linear-gradient(135deg,#7c3aed,#06b6d4,#f472b6);"></span>
+            <span data-t="cym_pal_aurora"></span>
+          </button>
+          <button type="button" class="cym-pal-btn" data-pal="solar" onclick="setCymaticsPalette('solar')">
+            <span class="cym-swatch" style="background:linear-gradient(135deg,#dc2626,#f97316,#fde047);"></span>
+            <span data-t="cym_pal_solar"></span>
+          </button>
+          <button type="button" class="cym-pal-btn" data-pal="ocean" onclick="setCymaticsPalette('ocean')">
+            <span class="cym-swatch" style="background:linear-gradient(135deg,#1d4ed8,#06b6d4,#e0f2fe);"></span>
+            <span data-t="cym_pal_ocean"></span>
+          </button>
+        </div>
+
+        <div class="cym-tracks-box">
+          <div class="cym-tracks-title" data-t="cym_tracks_title"></div>
+          <div class="cym-tracks-row">
+            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('chladniSweep')" data-t="cym_btn_t1"></button>
+            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('cym440')" data-t="cym_btn_t2"></button>
+            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('cym528')" data-t="cym_btn_t3"></button>
+          </div>
+        </div>
+
+        <div class="eq-note" data-t-html="cym_tip"></div>
+      </div>
+
+      <div class="card" id="eqCard">
+        <div class="eq-header">
+          <div class="section-title" style="margin-bottom:0;" data-t="eq_title"></div>
+          <label class="eq-toggle-wrap" for="eqToggle">
+            <span id="eqToggleText" class="eq-toggle-text">Uit</span>
+            <span class="eq-switch">
+              <input type="checkbox" id="eqToggle" />
+              <span class="eq-switch-track"></span>
+            </span>
+          </label>
+        </div>
+
+        <div id="eqStatusLine" class="eq-status-pill"></div>
+
+        <div id="eqBody" class="eq-body is-bypassed">
+          <div class="eq-presets" id="eqPresetGrid">
+            <button type="button" class="eq-preset-btn active" data-preset="flat" onclick="applyEqPreset('flat')" data-t="pre_flat"></button>
+            <button type="button" class="eq-preset-btn" data-preset="warm" onclick="applyEqPreset('warm')" data-t="pre_warm"></button>
+            <button type="button" class="eq-preset-btn" data-preset="bass" onclick="applyEqPreset('bass')" data-t="pre_bass"></button>
+            <button type="button" class="eq-preset-btn" data-preset="voice" onclick="applyEqPreset('voice')" data-t="pre_voice"></button>
+            <button type="button" class="eq-preset-btn" data-preset="bright" onclick="applyEqPreset('bright')" data-t="pre_bright"></button>
+            <button type="button" class="eq-preset-btn" data-preset="sleep" onclick="applyEqPreset('sleep')" data-t="pre_sleep"></button>
+          </div>
+
+          <div class="eq-bands">
+            <div class="eq-band-col">
+              <span class="eq-band-val" id="eqVal0">0 dB</span>
+              <div class="eq-fader-area" id="eqFader0" data-band="0" role="slider" tabindex="0" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0">
+                <div class="eq-fader-rail" id="eqRail0">
+                  <div class="eq-fader-tick" style="top:25%;"></div>
+                  <div class="eq-fader-tick" style="top:75%;"></div>
+                  <div class="eq-fader-fill" id="eqFill0"></div>
+                  <div class="eq-fader-thumb" id="eqThumb0"></div>
+                </div>
+              </div>
+              <div class="eq-band-info"><span class="eq-band-name" data-t="b0"></span><span class="eq-band-hz">60 Hz</span></div>
+            </div>
+
+            <div class="eq-band-col">
+              <span class="eq-band-val" id="eqVal1">0 dB</span>
+              <div class="eq-fader-area" id="eqFader1" data-band="1" role="slider" tabindex="0" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0">
+                <div class="eq-fader-rail" id="eqRail1">
+                  <div class="eq-fader-tick" style="top:25%;"></div>
+                  <div class="eq-fader-tick" style="top:75%;"></div>
+                  <div class="eq-fader-fill" id="eqFill1"></div>
+                  <div class="eq-fader-thumb" id="eqThumb1"></div>
+                </div>
+              </div>
+              <div class="eq-band-info"><span class="eq-band-name" data-t="b1"></span><span class="eq-band-hz">230 Hz</span></div>
+            </div>
+
+            <div class="eq-band-col">
+              <span class="eq-band-val" id="eqVal2">0 dB</span>
+              <div class="eq-fader-area" id="eqFader2" data-band="2" role="slider" tabindex="0" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0">
+                <div class="eq-fader-rail" id="eqRail2">
+                  <div class="eq-fader-tick" style="top:25%;"></div>
+                  <div class="eq-fader-tick" style="top:75%;"></div>
+                  <div class="eq-fader-fill" id="eqFill2"></div>
+                  <div class="eq-fader-thumb" id="eqThumb2"></div>
+                </div>
+              </div>
+              <div class="eq-band-info"><span class="eq-band-name" data-t="b2"></span><span class="eq-band-hz">910 Hz</span></div>
+            </div>
+
+            <div class="eq-band-col">
+              <span class="eq-band-val" id="eqVal3">0 dB</span>
+              <div class="eq-fader-area" id="eqFader3" data-band="3" role="slider" tabindex="0" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0">
+                <div class="eq-fader-rail" id="eqRail3">
+                  <div class="eq-fader-tick" style="top:25%;"></div>
+                  <div class="eq-fader-tick" style="top:75%;"></div>
+                  <div class="eq-fader-fill" id="eqFill3"></div>
+                  <div class="eq-fader-thumb" id="eqThumb3"></div>
+                </div>
+              </div>
+              <div class="eq-band-info"><span class="eq-band-name" data-t="b3"></span><span class="eq-band-hz">3,6 kHz</span></div>
+            </div>
+
+            <div class="eq-band-col">
+              <span class="eq-band-val" id="eqVal4">0 dB</span>
+              <div class="eq-fader-area" id="eqFader4" data-band="4" role="slider" tabindex="0" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0">
+                <div class="eq-fader-rail" id="eqRail4">
+                  <div class="eq-fader-tick" style="top:25%;"></div>
+                  <div class="eq-fader-tick" style="top:75%;"></div>
+                  <div class="eq-fader-fill" id="eqFill4"></div>
+                  <div class="eq-fader-thumb" id="eqThumb4"></div>
+                </div>
+              </div>
+              <div class="eq-band-info"><span class="eq-band-name" data-t="b4"></span><span class="eq-band-hz">14 kHz</span></div>
+            </div>
+          </div>
+
+          <div class="eq-scale-hint">
+            <span data-t="eq_top"></span>
+            <span data-t="eq_mid"></span>
+            <span data-t="eq_bot"></span>
+          </div>
+
+          <div class="btn-group">
+            <button type="button" onclick="resetEqFlat()" data-t="btn_eq_reset"></button>
+          </div>
+        </div>
+
+        <div class="eq-note" data-t-html="eq_note"></div>
+      </div>
     </div>
   </div>
 
@@ -1070,19 +1609,19 @@ const I18N = {
     og_title: '✨ Waarom standaard digitaal geluid vaak "kil en gevoelloos" klinkt',
     og_intro: 'Veel muzikanten en gevoelige luisteraars merken dat doorsnee digitaal geluid hard of vlak aanvoelt. Vier concrete oorzaken:',
     og_li1: '<strong>Weggeknipte boventonen:</strong> MP3 en streaming verwijderen subtiele klankkleuren en natuurlijke nagalm.',
-    og_li2: '<strong>Digitaal clippen:</strong> Te hard opgenomen muziek snijdt golftoppen af, wat knetterende, vermoeiende bijtonen geeft.',
+    og_li2: '<strong>Digitaal clippen:</strong> Te hard opgenomen muziek snijdt golftoppen af, wat scherpe, vermoeiende bijtonen geeft.',
     og_li3: '<strong>Ruwe software-omzetting:</strong> Meerdere mixers in telefoons/browsers vervagen de natuurlijke warmte.',
     og_li4: '<strong>440 Hz vs. 432 Hz:</strong> 432 Hz (-31,77 cents) valt bij veel luisteraars rustiger, warmer en organischer.',
-    og_v10: 'Deze v10 speler laat 432 Hz-opnames 100% 1-op-1 onaangeroerd, stemt 440 Hz vloeiend af op 432 Hz en voorkomt met -2,5 dB headroom digitaal knetteren.',
-    app_title: '🎵 432 Hz Smart DAC Speler v10.6',
-    app_subtitle: '100% offline, zuivere audiospeler voor elke telefoon, tablet of computer.<br>Directe hardware-route (EQ Uit) + Anti-Knetter v10 beveiliging + 5-bands Equalizer.',
+    og_v10: 'Deze v10 speler laat 432 Hz-opnames 100% 1-op-1 onaangeroerd en stemt 440 Hz vloeiend en zuiver af op 432 Hz.',
+    app_title: '🎵 432 Hz Smart DAC Speler v10.7',
+    app_subtitle: '100% offline, zuivere audiospeler voor elke telefoon, tablet of computer.<br>Directe hardware-route (EQ Uit) + Chladni/Cymatics + Boventonen & 5-bands Equalizer.',
     status_ready: 'DAC Gereed — Kies één of meer muziekbestanden',
-    status_reason_ready: 'Zuivere weergave met stille achtergrond-meting en anti-knetter beveiliging.',
+    status_reason_ready: 'Zuivere weergave met stille achtergrond-meting en directe 1-op-1 route.',
     canvas_ready: '432 Hz Smart DAC v10 gereed (0% achtergrond-ruis)',
     mode_section: 'Afstemmings-Modus',
     mode_auto_title: '🤖 Automatisch (Aanbevolen)',
     mode_auto_desc: 'Meet stil op de achtergrond: 440 Hz wordt 432 Hz; 432 Hz, helende tonen en spraak blijven zuiver 1:1.',
-    mode_direct_title: '💎 Altijd Direct 1:1 (432 Hz = 432 Hz)',
+    mode_direct_title: '💎 Altijd Direct 1:1',
     mode_direct_desc: '100% ongewijzigde doorgifte zonder enige toonhoogte-aanpassing.',
     mode_convert_title: '🔄 Altijd 440 Hz → 432 Hz Omzetten',
     mode_convert_desc: 'Verlaagt standaard 440 Hz muziek exact met factor 432/440 (-31,77 cents) naar 432 Hz.',
@@ -1122,7 +1661,7 @@ const I18N = {
     eq_title: '🎚️ 5-Bands Equalizer',
     eq_on: 'Aan',
     eq_off: 'Uit',
-    eq_status_on: '<strong>Aan — Stand: {preset}</strong> (5-bands EQ + automatische v10 anti-knetter headroom actief).',
+    eq_status_on: '<strong>Aan — Stand: {preset}</strong> (5-bands Equalizer actief).',
     eq_status_off: '<strong>Uit (Directe Hardware-Route • 🛡️ v10):</strong> geluid gaat rechtstreeks zonder extra klankkleuring.',
     pre_flat: 'Vlak (0 dB)',
     pre_warm: 'Warm (432)',
@@ -1134,19 +1673,19 @@ const I18N = {
     b0: 'Bas', b1: 'L-mid', b2: 'Mid', b3: 'H-mid', b4: 'Hoog',
     eq_top: '⬆ Boven = +12 dB', eq_mid: 'Midden = 0 dB', eq_bot: '⬇ Onder = -12 dB',
     btn_eq_reset: '↺ Reset naar Vlak (0 dB)',
-    eq_note: '💡 <strong>Tip:</strong> Met de EQ <strong>Uit</strong> blijft het geluid 100% op de directe hardware-route. Dubbelklik op een schuif om hem terug op 0 dB te zetten; v10 berekent automatisch veilige headroom tegen knetteren.',
+    eq_note: '💡 <strong>Tip:</strong> Met de EQ <strong>Uit</strong> blijft het geluid 100% op de directe hardware-route. Dubbelklik op een schuif om hem terug op 0 dB te zetten.',
     test_title: '🔊 Ingebouwde 432 Hz & 440 Hz Test-Generator',
     test_desc: 'Test hier live dat een 432 Hz-toon 1-op-1 op 432 Hz blijft, en een 440 Hz-toon automatisch wordt afgestemd op 432 Hz:',
     btn_test_432: '432 Hz Bron<br><small>(Blijft 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Bron<br><small>(Wordt 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Smart DAC v10.6 • 100% Offline',
+    footer: '432 Hz Smart DAC v10.7 • 100% Offline',
     footer_collab: '✨ Met zorg ontstaan in samenwerking met <strong>Antigravity AI</strong>, gekoppeld aan andere slimme AI-applicaties.',
     badge_measure: '🔍 STILLE METING VOOR START...',
-    badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 5-BANDS EQ • 🛡️ v10.6',
-    badge_direct: '✅ DIRECT 1:1 ZUIVER • 🛡️ v10.6',
-    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ 5-BANDS EQ • 🛡️ v10.6',
-    badge_convert: '🔄 440 → 432 Hz (-31,77c) • 🛡️ v10.6',
+    badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 5-BANDS EQ • 🛡️ v10.7',
+    badge_direct: '✅ DIRECT 1:1 ZUIVER • 🛡️ v10.7',
+    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ 5-BANDS EQ • 🛡️ v10.7',
+    badge_convert: '🔄 440 → 432 Hz (-31,77c) • 🛡️ v10.7',
     st_direct: 'Actieve Stand: Direct 1:1 Zuiver (432 Hz = 432 Hz)',
     st_convert: 'Actieve Stand: Afgestemd op A4 = 432 Hz (vanuit 440 Hz)',
     st_measuring: 'Stille achtergrond-meting bezig...',
@@ -1165,7 +1704,79 @@ const I18N = {
     rs_mus440: 'Muziek op A4 = 440 Hz herkend (piek {f} Hz) → 440 → 432 Hz',
     rs_unclear: 'Stemming niet eenduidig (piek {f} Hz) → veilig op Direct 1:1',
     rs_test_conv: 'Test-toon {f} Hz → omgezet naar {out} Hz',
-    rs_test_dir: 'Test-toon {f} Hz → blijft zuiver 1:1 ({out} Hz)'
+    rs_test_dir: 'Test-toon {f} Hz → blijft zuiver 1:1 ({out} Hz)',
+    harm_title: '🎼 Boventonen-Schermpje & Zuivere WAV-Recorder',
+    harm_desc: 'Bekijk live alle boventonen (20 Hz – 22+ kHz) van je muziek of microfoon, en neem 100% ongecomprimeerd op als puur WAV-bestand zonder spraakfilters.',
+    harm_pill_track: '🎵 Track-spectrum',
+    harm_pill_mic: '🎙️ Microfoon live',
+    harm_pill_rec: '🔴 Opname • {t} ({mb} MB)',
+    harm_tab_track: '🎵 Huidig nummer',
+    harm_tab_mic: '🎙️ Live Microfoon',
+    harm_lbl_fund: 'Grondtoon & Boventonen',
+    harm_lbl_range: 'Hoogste boventonen',
+    harm_lbl_tech: 'Signaal & Filters',
+    harm_fund_none: 'Speel een nummer of start microfoon',
+    harm_fund_res: '{f} Hz (+ {n} boventonen)',
+    harm_fund_single: '{f} Hz (zuivere toon)',
+    harm_range_full: 'Tot {khz} kHz (Rijk • volledig)',
+    harm_range_cut: 'Rond {khz} kHz (Mogelijk MP3-cut)',
+    harm_range_mid: 'Tot {khz} kHz (Warm/midden)',
+    harm_tech_track: '{sr} kHz • Direct 1:1 analyse',
+    harm_tech_mic: '{sr} kHz • {ch} • Filters UIT',
+    harm_zone_label: 'Boventonen 12–20+ kHz',
+    harm_wait_msg: 'Kies een nummer of tik op "Live Microfoon" om boventonen (20 Hz – 22+ kHz) te bekijken',
+    rec_meter_label: '🎙️ Microfoon-niveau & Anti-Clipping meter',
+    rec_btn_mic_start: '🎙️ Start Live Microfoon',
+    rec_btn_mic_stop: '⏹ Stop Microfoon',
+    rec_btn_start: '🔴 Start Zuivere WAV-Opname',
+    rec_btn_stop: '⏹ Stop Opname',
+    rec_opt_24: '24-bit WAV (Studio)',
+    rec_opt_16: '16-bit WAV (CD)',
+    rec_btn_play_in_dac: '▶ Luister in 432 Hz Speler',
+    rec_btn_save_wav: '⬇️ Sla WAV op',
+    rec_result_ok: '✅ Opname gereed: <strong>{name}</strong> ({dur}, {sr} kHz, {bits}-bit {ch}, piek {peak} dBFS — 0% clipping!)',
+    rec_result_clip: '⚠️ Opname gereed: <strong>{name}</strong> ({dur}, {sr} kHz, {bits}-bit {ch}, piek {peak} dBFS — {clips} pieken tegen plafond; zet microfoon iets zachter).',
+    rec_err_https: 'Voor microfoon-opnames heeft je browser een veilige pagina nodig (open via Optie 1 Web-App of in Firefox). Het boventonen-schermpje voor muziekbestanden werkt hier wel altijd direct!',
+    rec_err_denied: 'Geen microfoon-toegang gekregen. Geef toestemming in je browser (slotje/microfoon-icoon in de adresbalk) en probeer opnieuw.',
+    rec_err_generic: 'Kon de microfoon niet openen ({err}). Controleer of er een microfoon is aangesloten.',
+    rec_loaded_pl: '🎙️ Opname geladen in de 432 Hz speler!',
+    harm_honest_tip: '💡 <strong>Eerlijk & zuiver:</strong> Alle spraakfilters (ruisonderdrukking, echo-filter, automatische volumeknijper) worden uitgeschakeld en de opname is 100% ongecomprimeerd WAV. Voor de allerfijnste hoge boventonen van klankschalen of akoestische instrumenten geeft een externe USB-microfoon het beste resultaat.',
+    cym_title: '🌀 Meerkleurig Cymatics-Scherm',
+    cym_desc: 'Zie geluidsgolven, 432 Hz en boventonen live tot leven komen als meerkleurige geometrische klankpatronen — werkt op muziek, de Cymatics-testtracks én de microfoon.',
+    cym_pill_ready: '✨ 432 Hz Ruststand',
+    cym_pill_live: '🌀 Live • {f} Hz',
+    cym_pill_mic: '🎙️ Live Microfoon • {f} Hz',
+    cym_readout_ready: 'Speel Track 01 (Chladni-Sweep), muziek of de microfoon om zandpatronen te zien ontstaan',
+    cym_readout_live: '{f} Hz • {m}-voudige symmetrie • Boventonen {hi}%',
+    cym_readout_stable: '✨ {f} Hz • Stabiele Chladni-vorm ({m}-voudig) — 3s rust',
+    cym_readout_sweep: '🌊 {f} Hz • Frequentie stijgt (zand zoekt nieuwe vorm...)',
+    cym_style_water: '🫧 Water-Cymascoop',
+    cym_style_sand: '✨ Chladni-Zand (Plaat)',
+    cym_btn_full: '⛶ Groot scherm',
+    cym_pal_natural: 'Natuurzand',
+    cym_pal_prism: 'Prisma',
+    cym_pal_gold: '432 Goud',
+    cym_sh_4: '▢ 4-kant',
+    cym_sh_6: '⬡ 6-kant',
+    cym_sh_8: '◇ 8-kant',
+    cym_sh_12: '✳ 12-kant',
+    cym_sh_0: '○ Rond',
+    cym_pal_aurora: 'Aurora',
+    cym_pal_solar: 'Zon',
+    cym_pal_ocean: 'Water',
+    cym_tracks_title: '🎵 Speciale Cymatics Testtracks (direct luisteren & kijken):',
+    cym_btn_t1: '✨ 01: Chladni Zand-Sweep 20→2000 Hz',
+    cym_btn_t2: '🎵 07: 440→432 Hz Harmonie',
+    cym_btn_t3: '💧 08: 528 & 432 Hz Water',
+    cym_tip: '💡 <strong>Tip:</strong> Start <em>01: Chladni Zand-Sweep 20→2000 Hz</em> om echte zandkorrels op een trilplaat te zien dansen en bij elke stabiele frequentie (108, 216, 324, 432, 648, 1080, 1728 Hz) 3 seconden strak te zien stilstaan!',
+    pl_test_box_title: '🎵 Test Tracks',
+    pl_test_box_sub: 'Incl. Chladni 20→2000 Hz zand-sweep',
+    pl_test_box_btn: '↺ Laad Test Tracks',
+    rep_off: '🔁 Uit',
+    rep_inf: '🔁 0 (∞)',
+    rep_n: '🔁 {n}×',
+    rep_prog: '🔁 {done}/{n}×',
+    rep_title: 'Herhalen: Uit, 0 (= onophoudelijk) of 1 t/m 5 keer'
   },
   en: {
     page_title: '432 Hz Smart DAC Player v10',
@@ -1187,16 +1798,16 @@ const I18N = {
     og_li2: '<strong>Digital clipping:</strong> Overly loud recordings chop off wave peaks, adding harsh, fatiguing distortion.',
     og_li3: '<strong>Rough software mixers:</strong> Multiple software stages blur subtle phase warmth.',
     og_li4: '<strong>440 Hz vs. 432 Hz:</strong> A4 = 432 Hz (-31.77 cents) feels calmer, warmer, and more organic to many ears.',
-    og_v10: 'This v10 player leaves 432 Hz recordings 100% 1:1 untouched, smoothly tunes 440 Hz to 432 Hz, and prevents digital crackling with -2.5 dB safe headroom.',
-    app_title: '🎵 432 Hz Smart DAC Player v10.6',
-    app_subtitle: '100% offline, pure audio player for any smartphone, tablet, or computer.<br>Direct hardware path (EQ Off) + Anti-Crackle v10 protection + 5-band Equalizer.',
+    og_v10: 'This v10 player leaves 432 Hz recordings 100% 1:1 untouched and smoothly tunes 440 Hz music to 432 Hz.',
+    app_title: '🎵 432 Hz Smart DAC Player v10.7',
+    app_subtitle: '100% offline, pure audio player for any smartphone, tablet, or computer.<br>Direct hardware path (EQ Off) + Chladni/Cymatics + Harmonics & 5-band Equalizer.',
     status_ready: 'DAC Ready — Choose one or more audio files',
-    status_reason_ready: 'Pure playback with silent background detection and anti-crackle headroom.',
+    status_reason_ready: 'Pure playback with silent background detection and direct 1:1 path.',
     canvas_ready: '432 Hz Smart DAC v10 ready (0% background noise)',
     mode_section: 'Tuning Mode',
     mode_auto_title: '🤖 Automatic (Recommended)',
     mode_auto_desc: 'Silently analyzes in the background: 440 Hz is tuned to 432 Hz; 432 Hz, healing tones, and speech stay pure 1:1.',
-    mode_direct_title: '💎 Always Direct 1:1 (432 Hz = 432 Hz)',
+    mode_direct_title: '💎 Always Direct 1:1',
     mode_direct_desc: '100% unmodified passthrough with zero pitch adjustment.',
     mode_convert_title: '🔄 Always Convert 440 Hz → 432 Hz',
     mode_convert_desc: 'Lowers standard 440 Hz music by the exact ratio 432/440 (-31.77 cents) to 432 Hz.',
@@ -1236,7 +1847,7 @@ const I18N = {
     eq_title: '🎚️ 5-Band Equalizer',
     eq_on: 'On',
     eq_off: 'Off',
-    eq_status_on: '<strong>On — Preset: {preset}</strong> (5-band EQ + automatic v10 anti-crackle headroom active).',
+    eq_status_on: '<strong>On — Preset: {preset}</strong> (5-band Equalizer active).',
     eq_status_off: '<strong>Off (Direct Hardware Path • 🛡️ v10):</strong> audio passes directly without extra coloration.',
     pre_flat: 'Flat (0 dB)',
     pre_warm: 'Warm (432)',
@@ -1248,19 +1859,19 @@ const I18N = {
     b0: 'Bass', b1: 'L-mid', b2: 'Mid', b3: 'H-mid', b4: 'High',
     eq_top: '⬆ Top = +12 dB', eq_mid: 'Center = 0 dB', eq_bot: '⬇ Bottom = -12 dB',
     btn_eq_reset: '↺ Reset to Flat (0 dB)',
-    eq_note: '💡 <strong>Tip:</strong> With EQ <strong>Off</strong>, audio stays on the pure direct hardware path. Double-click any fader to reset it to 0 dB; v10 automatically computes safe headroom to prevent crackling.',
+    eq_note: '💡 <strong>Tip:</strong> With EQ <strong>Off</strong>, audio stays on the pure direct hardware path. Double-click any fader to reset it to 0 dB.',
     test_title: '🔊 Built-in 432 Hz & 440 Hz Test Generator',
     test_desc: 'Verify live by ear that a 432 Hz tone stays 1:1 at 432 Hz, while a 440 Hz tone automatically tunes down to 432 Hz:',
     btn_test_432: '432 Hz Source<br><small>(Stays 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Source<br><small>(Tuned to 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Smart DAC v10.6 • 100% Offline',
+    footer: '432 Hz Smart DAC v10.7 • 100% Offline',
     footer_collab: '✨ Crafted in collaboration with <strong>Antigravity AI</strong>, connected with other smart AI applications.',
     badge_measure: '🔍 SILENT ANALYSIS BEFORE PLAY...',
-    badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 5-BAND EQ • 🛡️ v10.6',
-    badge_direct: '✅ DIRECT 1:1 PURE • 🛡️ v10.6',
-    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ 5-BAND EQ • 🛡️ v10.6',
-    badge_convert: '🔄 440 → 432 Hz (-31.77c) • 🛡️ v10.6',
+    badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 5-BAND EQ • 🛡️ v10.7',
+    badge_direct: '✅ DIRECT 1:1 PURE • 🛡️ v10.7',
+    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ 5-BAND EQ • 🛡️ v10.7',
+    badge_convert: '🔄 440 → 432 Hz (-31.77c) • 🛡️ v10.7',
     st_direct: 'Active Mode: Direct 1:1 Pure (432 Hz = 432 Hz)',
     st_convert: 'Active Mode: Tuned to A4 = 432 Hz (from 440 Hz)',
     st_measuring: 'Silent background analysis running...',
@@ -1279,7 +1890,79 @@ const I18N = {
     rs_mus440: 'Music at A4 = 440 Hz detected (peak {f} Hz) → 440 → 432 Hz',
     rs_unclear: 'Tuning ambiguous (peak {f} Hz) → safely on Direct 1:1',
     rs_test_conv: 'Test tone {f} Hz → tuned to {out} Hz',
-    rs_test_dir: 'Test tone {f} Hz → stays pure 1:1 ({out} Hz)'
+    rs_test_dir: 'Test tone {f} Hz → stays pure 1:1 ({out} Hz)',
+    harm_title: '🎼 Harmonics Analyzer & Pure WAV Recorder',
+    harm_desc: 'Inspect full-range harmonics (20 Hz – 22+ kHz) from your music or microphone, and record 100% uncompressed WAV with all voice filters switched off.',
+    harm_pill_track: '🎵 Track Spectrum',
+    harm_pill_mic: '🎙️ Live Microphone',
+    harm_pill_rec: '🔴 Recording • {t} ({mb} MB)',
+    harm_tab_track: '🎵 Current Track',
+    harm_tab_mic: '🎙️ Live Microphone',
+    harm_lbl_fund: 'Fundamental & Overtones',
+    harm_lbl_range: 'Upper Harmonics',
+    harm_lbl_tech: 'Signal & Filters',
+    harm_fund_none: 'Play a track or start microphone',
+    harm_fund_res: '{f} Hz (+ {n} harmonics)',
+    harm_fund_single: '{f} Hz (pure tone)',
+    harm_range_full: 'Up to {khz} kHz (Rich • full)',
+    harm_range_cut: 'Drops near {khz} kHz (MP3 cut?)',
+    harm_range_mid: 'Up to {khz} kHz (Warm/mid)',
+    harm_tech_track: '{sr} kHz • Direct 1:1 analysis',
+    harm_tech_mic: '{sr} kHz • {ch} • Filters OFF',
+    harm_zone_label: 'Overtones 12–20+ kHz',
+    harm_wait_msg: 'Choose a track or tap "Live Microphone" to view harmonics (20 Hz – 22+ kHz)',
+    rec_meter_label: '🎙️ Microphone Level & Anti-Clipping Meter',
+    rec_btn_mic_start: '🎙️ Start Live Mic',
+    rec_btn_mic_stop: '⏹ Stop Mic',
+    rec_btn_start: '🔴 Start Pure WAV Recording',
+    rec_btn_stop: '⏹ Stop Recording',
+    rec_opt_24: '24-bit WAV (Studio)',
+    rec_opt_16: '16-bit WAV (CD)',
+    rec_btn_play_in_dac: '▶ Play in 432 Hz Player',
+    rec_btn_save_wav: '⬇️ Save WAV File',
+    rec_result_ok: '✅ Recording ready: <strong>{name}</strong> ({dur}, {sr} kHz, {bits}-bit {ch}, peak {peak} dBFS — 0% clipping!)',
+    rec_result_clip: '⚠️ Recording ready: <strong>{name}</strong> ({dur}, {sr} kHz, {bits}-bit {ch}, peak {peak} dBFS — {clips} clipped peaks; lower mic gain slightly).',
+    rec_err_https: 'Microphone recording requires a secure page in this browser (open via Option 1 Web App or use Firefox). The harmonics display for audio files always works offline here!',
+    rec_err_denied: 'Microphone permission was denied. Allow microphone access in your browser address bar and try again.',
+    rec_err_generic: 'Could not open microphone ({err}). Please check your microphone connection.',
+    rec_loaded_pl: '🎙️ Recording loaded into the 432 Hz player!',
+    harm_honest_tip: '💡 <strong>Honest & pure:</strong> All browser voice filters (noise suppression, echo cancellation, auto-gain) are switched OFF and recording is 100% uncompressed PCM WAV. For capturing the most delicate high overtones of singing bowls or acoustic instruments, an external USB microphone or audio interface yields the finest results.',
+    cym_title: '🌀 Multi-Color Cymatics Screen',
+    cym_desc: 'Watch sound frequencies, 432 Hz, and overtones come alive as vibrant multi-color geometric resonance patterns — works with music, Cymatics test tracks, and live microphone.',
+    cym_pill_ready: '✨ 432 Hz Idle',
+    cym_pill_live: '🌀 Live • {f} Hz',
+    cym_pill_mic: '🎙️ Live Mic • {f} Hz',
+    cym_readout_ready: 'Play Track 01 (Chladni Sweep), music, or live mic to watch sand patterns form',
+    cym_readout_live: '{f} Hz • {m}-fold symmetry • Overtones {hi}%',
+    cym_readout_stable: '✨ {f} Hz • Stable Chladni Geometry ({m}-fold) — 3s hold',
+    cym_readout_sweep: '🌊 {f} Hz • Sweeping frequency (sand shifting...)',
+    cym_style_water: '🫧 Water Cymascope',
+    cym_style_sand: '✨ Chladni Sand (Plate)',
+    cym_btn_full: '⛶ Fullscreen',
+    cym_pal_natural: 'Natural Sand',
+    cym_pal_prism: 'Prism',
+    cym_pal_gold: '432 Gold',
+    cym_sh_4: '▢ 4-sided',
+    cym_sh_6: '⬡ 6-sided',
+    cym_sh_8: '◇ 8-sided',
+    cym_sh_12: '✳ 12-sided',
+    cym_sh_0: '○ Round',
+    cym_pal_aurora: 'Aurora',
+    cym_pal_solar: 'Solar',
+    cym_pal_ocean: 'Water',
+    cym_tracks_title: '🎵 Dedicated Cymatics Test Tracks (play & watch instantly):',
+    cym_btn_t1: '✨ 01: Chladni Sand Sweep 20→2000 Hz',
+    cym_btn_t2: '🎵 07: 440→432 Hz Harmony',
+    cym_btn_t3: '💧 08: 528 & 432 Hz Water',
+    cym_tip: '💡 <strong>Tip:</strong> Play <em>01: Chladni Sand Sweep 20→2000 Hz</em> to watch thousands of sand grains dance across the plate and lock sharply for 3 seconds at each stable resonance (108, 216, 324, 432, 648, 1080, 1728 Hz)!',
+    pl_test_box_title: '🎵 Test Tracks',
+    pl_test_box_sub: 'Incl. Chladni 20→2000 Hz sand sweep',
+    pl_test_box_btn: '↺ Load Test Tracks',
+    rep_off: '🔁 Off',
+    rep_inf: '🔁 0 (∞)',
+    rep_n: '🔁 {n}×',
+    rep_prog: '🔁 {done}/{n}×',
+    rep_title: 'Repeat: Off, 0 (= continuous loop), or 1 to 5 times'
   },
   de: {
     page_title: '432 Hz Smart DAC Player v10',
@@ -1298,19 +1981,19 @@ const I18N = {
     og_title: '✨ Warum gewöhnlicher digitaler Klang oft „kühl und leblos“ klingt',
     og_intro: 'Viele Musiker und feinhörige Menschen spüren, dass digitale Standardmusik hart oder flach wirkt. Vier konkrete Gründe:',
     og_li1: '<strong>Entfernte Obertöne:</strong> MP3 und Streaming schneiden feine Klangfarben und Raumklang weg.',
-    og_li2: '<strong>Digitales Clipping:</strong> Zu laute Aufnahmen kappen Wellenspitzen und erzeugen ermüdendes Knistern.',
+    og_li2: '<strong>Digitales Clipping:</strong> Zu laute Aufnahmen kappen Wellenspitzen und wirken ermüdend.',
     og_li3: '<strong>Grobe Software-Mixer:</strong> Mehrere Zwischenstufen nehmen dem Klang seine natürliche Wärme.',
     og_li4: '<strong>440 Hz vs. 432 Hz:</strong> A4 = 432 Hz (-31,77 Cent) klingt für viele Ohren ruhiger, voller und organischer.',
-    og_v10: 'Dieser v10 Player lässt 432 Hz Aufnahmen 100% 1:1 unverändert, stimmt 440 Hz sauber auf 432 Hz ab und verhindert Knistern mit -2,5 dB Headroom.',
-    app_title: '🎵 432 Hz Smart DAC Player v10.6',
-    app_subtitle: '100% offline, reiner Audioplayer für jedes Smartphone, Tablet oder Computer.<br>Direkter Hardware-Pfad (EQ Aus) + Anti-Knister v10 Schutz + 5-Band Equalizer.',
+    og_v10: 'Dieser v10 Player lässt 432 Hz Aufnahmen 100% 1:1 unverändert und stimmt 440 Hz sauber auf 432 Hz ab.',
+    app_title: '🎵 432 Hz Smart DAC Player v10.7',
+    app_subtitle: '100% offline, reiner Audioplayer für jedes Smartphone, Tablet oder Computer.<br>Direkter Hardware-Pfad (EQ Aus) + Chladni/Cymatics + Obertöne & 5-Band Equalizer.',
     status_ready: 'DAC Bereit — Wähle eine oder mehrere Audiodateien',
-    status_reason_ready: 'Reine Wiedergabe mit stiller Hintergrund-Messung und Anti-Knister Schutz.',
+    status_reason_ready: 'Reine Wiedergabe mit stiller Hintergrund-Messung und direktem 1:1 Pfad.',
     canvas_ready: '432 Hz Smart DAC v10 bereit (0% Hintergrundrauschen)',
     mode_section: 'Stimmungs-Modus',
     mode_auto_title: '🤖 Automatisch (Empfohlen)',
     mode_auto_desc: 'Misst still im Hintergrund: 440 Hz wird 432 Hz; 432 Hz, Heilfrequenzen und Sprache bleiben rein 1:1.',
-    mode_direct_title: '💎 Immer Direkt 1:1 (432 Hz = 432 Hz)',
+    mode_direct_title: '💎 Immer Direkt 1:1',
     mode_direct_desc: '100% unveränderte Durchgabe ohne Tonhöhenänderung.',
     mode_convert_title: '🔄 Immer 440 Hz → 432 Hz Umwandeln',
     mode_convert_desc: 'Senkt 440 Hz Musik exakt im Verhältnis 432/440 (-31,77 Cent) auf 432 Hz.',
@@ -1350,7 +2033,7 @@ const I18N = {
     eq_title: '🎚️ 5-Band Equalizer',
     eq_on: 'An',
     eq_off: 'Aus',
-    eq_status_on: '<strong>An — Preset: {preset}</strong> (5-Band EQ + automatischer v10 Anti-Knister Headroom aktiv).',
+    eq_status_on: '<strong>An — Preset: {preset}</strong> (5-Band Equalizer aktiv).',
     eq_status_off: '<strong>Aus (Direkter Hardware-Pfad • 🛡️ v10):</strong> reiner Klang ohne zusätzliche Färbung.',
     pre_flat: 'Linear (0 dB)', pre_warm: 'Warm (432)', pre_bass: 'Bass-Boost', pre_voice: 'Stimmen', pre_bright: 'Hell', pre_sleep: 'Schlaf', pre_custom: 'Eigene',
     b0: 'Bass', b1: 'L-Mid', b2: 'Mid', b3: 'H-Mid', b4: 'Höhen',
@@ -1362,13 +2045,13 @@ const I18N = {
     btn_test_432: '432 Hz Quelle<br><small>(Bleibt 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Quelle<br><small>(Wird 432 Hz)</small>',
     btn_stop: '⏹ Stopp',
-    footer: '432 Hz Smart DAC v10.6 • 100% Offline',
+    footer: '432 Hz Smart DAC v10.7 • 100% Offline',
     footer_collab: '✨ Entstanden in Zusammenarbeit mit <strong>Antigravity AI</strong>, verbunden mit weiteren intelligenten KI-Anwendungen.',
     badge_measure: '🔍 STILLE HINTERGRUND-MESSUNG...',
-    badge_direct_eq: '✅ DIREKT 1:1 + 🎚️ 5-BAND EQ • 🛡️ v10',
-    badge_direct: '✅ DIREKT 1:1 REIN • 🛡️ ANTI-KNISTER v10',
-    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ 5-BAND EQ • 🛡️ v10',
-    badge_convert: '🔄 440 → 432 Hz (-31,77c) • 🛡️ ANTI-KNISTER v10',
+    badge_direct_eq: '✅ DIREKT 1:1 + 🎚️ 5-BAND EQ • 🛡️ v10.7',
+    badge_direct: '✅ DIREKT 1:1 REIN • 🛡️ v10.7',
+    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ 5-BAND EQ • 🛡️ v10.7',
+    badge_convert: '🔄 440 → 432 Hz (-31,77c) • 🛡️ v10.7',
     st_direct: 'Aktiver Modus: Direkt 1:1 Rein (432 Hz = 432 Hz)',
     st_convert: 'Aktiver Modus: Abgestimmt auf A4 = 432 Hz (von 440 Hz)',
     st_measuring: 'Stille Hintergrund-Messung läuft...',
@@ -1387,7 +2070,79 @@ const I18N = {
     rs_mus440: 'Musik in A4 = 440 Hz erkannt (Peak {f} Hz) → 440 → 432 Hz',
     rs_unclear: 'Stimmung nicht eindeutig (Peak {f} Hz) → sicher auf Direkt 1:1',
     rs_test_conv: 'Testton {f} Hz → abgestimmt auf {out} Hz',
-    rs_test_dir: 'Testton {f} Hz → bleibt rein 1:1 ({out} Hz)'
+    rs_test_dir: 'Testton {f} Hz → bleibt rein 1:1 ({out} Hz)',
+    harm_title: '🎼 Oberton-Anzeige & Reiner WAV-Recorder',
+    harm_desc: 'Sieh alle Obertöne (20 Hz – 22+ kHz) live bei Musik oder Mikrofon und nimm 100% unkomprimiert als reine WAV-Datei ohne Sprachfilter auf.',
+    harm_pill_track: '🎵 Titel-Spektrum',
+    harm_pill_mic: '🎙️ Mikrofon live',
+    harm_pill_rec: '🔴 Aufnahme • {t} ({mb} MB)',
+    harm_tab_track: '🎵 Aktueller Titel',
+    harm_tab_mic: '🎙️ Live-Mikrofon',
+    harm_lbl_fund: 'Grundton & Obertöne',
+    harm_lbl_range: 'Höchste Obertöne',
+    harm_lbl_tech: 'Signal & Filter',
+    harm_fund_none: 'Titel abspielen oder Mikrofon starten',
+    harm_fund_res: '{f} Hz (+ {n} Obertöne)',
+    harm_fund_single: '{f} Hz (reiner Ton)',
+    harm_range_full: 'Bis {khz} kHz (Reich • voll)',
+    harm_range_cut: 'Fällt ab {khz} kHz (MP3-Cut?)',
+    harm_range_mid: 'Bis {khz} kHz (Warm/Mitten)',
+    harm_tech_track: '{sr} kHz • Direkte 1:1 Analyse',
+    harm_tech_mic: '{sr} kHz • {ch} • Filter AUS',
+    harm_zone_label: 'Obertöne 12–20+ kHz',
+    harm_wait_msg: 'Wähle einen Titel oder tippe auf „Live-Mikrofon“, um Obertöne (20 Hz – 22+ kHz) zu sehen',
+    rec_meter_label: '🎙️ Mikrofon-Pegel & Anti-Clipping Anzeige',
+    rec_btn_mic_start: '🎙️ Live-Mikrofon starten',
+    rec_btn_mic_stop: '⏹ Mikrofon stoppen',
+    rec_btn_start: '🔴 Reine WAV-Aufnahme starten',
+    rec_btn_stop: '⏹ Aufnahme stoppen',
+    rec_opt_24: '24-bit WAV (Studio)',
+    rec_opt_16: '16-bit WAV (CD)',
+    rec_btn_play_in_dac: '▶ Im 432 Hz Player anhören',
+    rec_btn_save_wav: '⬇️ WAV speichern',
+    rec_result_ok: '✅ Aufnahme bereit: <strong>{name}</strong> ({dur}, {sr} kHz, {bits}-bit {ch}, Spitze {peak} dBFS — 0% Clipping!)',
+    rec_result_clip: '⚠️ Aufnahme bereit: <strong>{name}</strong> ({dur}, {sr} kHz, {bits}-bit {ch}, Spitze {peak} dBFS — {clips} übersteuerte Spitzen; Pegel etwas senken).',
+    rec_err_https: 'Für Mikrofonaufnahmen benötigt dieser Browser eine sichere Adresse (Option 1 Web-App oder Firefox). Die Oberton-Anzeige für Musikdateien funktioniert hier immer direkt!',
+    rec_err_denied: 'Mikrofonzugriff wurde verweigert. Bitte erlaube das Mikrofon in der Adressleiste und versuche es erneut.',
+    rec_err_generic: 'Mikrofon konnte nicht geöffnet werden ({err}). Bitte Mikrofon-Verbindung prüfen.',
+    rec_loaded_pl: '🎙️ Aufnahme in den 432 Hz Player geladen!',
+    harm_honest_tip: '💡 <strong>Ehrlich & rein:</strong> Alle Sprachfilter (Rauschunterdrückung, Echo-Filter, Auto-Gain) werden abgeschaltet und die Aufnahme erfolgt 100% unkomprimiert als PCM WAV. Für feinste Obertöne von Klangschalen oder akustischen Instrumenten liefert ein externes USB-Mikrofon die besten Ergebnisse.',
+    cym_title: '🌀 Mehrfarbiger Cymatics-Bildschirm',
+    cym_desc: 'Erlebe Klangfrequenzen, 432 Hz und Obertöne live als leuchtende mehrfarbige Resonanzmuster — funktioniert mit Musik, Cymatics-Testtracks und Live-Mikrofon.',
+    cym_pill_ready: '✨ 432 Hz Ruhe',
+    cym_pill_live: '🌀 Live • {f} Hz',
+    cym_pill_mic: '🎙️ Live-Mikro • {f} Hz',
+    cym_readout_ready: 'Starte Track 01 (Chladni-Sweep), Musik oder Mikrofon für echte Sandmuster',
+    cym_readout_live: '{f} Hz • {m}-fache Symmetrie • Obertöne {hi}%',
+    cym_readout_stable: '✨ {f} Hz • Stabile Chladni-Form ({m}-fach) — 3s Halt',
+    cym_readout_sweep: '🌊 {f} Hz • Frequenz steigt (Sand bewegt sich...)',
+    cym_style_water: '🫧 Wasser-Cymaskop',
+    cym_style_sand: '✨ Chladni-Sand (Platte)',
+    cym_btn_full: '⛶ Vollbild',
+    cym_pal_natural: 'Natursand',
+    cym_pal_prism: 'Prisma',
+    cym_pal_gold: '432 Gold',
+    cym_sh_4: '▢ 4-eckig',
+    cym_sh_6: '⬡ 6-eckig',
+    cym_sh_8: '◇ 8-eckig',
+    cym_sh_12: '✳ 12-eckig',
+    cym_sh_0: '○ Rund',
+    cym_pal_aurora: 'Aurora',
+    cym_pal_solar: 'Sonne',
+    cym_pal_ocean: 'Wasser',
+    cym_tracks_title: '🎵 Spezielle Cymatics-Testtracks (sofort hören & sehen):',
+    cym_btn_t1: '✨ 01: Chladni Sand-Sweep 20→2000 Hz',
+    cym_btn_t2: '🎵 07: 440→432 Hz Harmonie',
+    cym_btn_t3: '💧 08: 528 & 432 Hz Wasser',
+    cym_tip: '💡 <strong>Tipp:</strong> Starte <em>01: Chladni Sand-Sweep 20→2000 Hz</em> und beobachte, wie tausende Sandkörner tanzen und bei jeder stabilen Resonanz (108, 216, 324, 432, 648, 1080, 1728 Hz) 3 Sekunden scharf einrasten!',
+    pl_test_box_title: '🎵 Test Tracks',
+    pl_test_box_sub: 'Inkl. Chladni 20→2000 Hz Sand-Sweep',
+    pl_test_box_btn: '↺ Test Tracks laden',
+    rep_off: '🔁 Aus',
+    rep_inf: '🔁 0 (∞)',
+    rep_n: '🔁 {n}×',
+    rep_prog: '🔁 {done}/{n}×',
+    rep_title: 'Wiederholen: Aus, 0 (= endlos) oder 1 bis 5 Mal'
   },
   fr: {
     page_title: 'Lecteur 432 Hz Smart DAC v10',
@@ -1406,19 +2161,19 @@ const I18N = {
     og_title: '✨ Pourquoi l’audio numérique standard paraît souvent « froid et sans âme »',
     og_intro: 'De nombreux musiciens et auditeurs sensibles trouvent le son numérique courant dur ou plat. Quatre causes concrètes :',
     og_li1: '<strong>Harmoniques supprimées :</strong> Le MP3 et le streaming retirent les nuances les plus fines.',
-    og_li2: '<strong>Écrêtage numérique :</strong> Les enregistrements trop forts coupent les crêtes et créent des crépitements.',
+    og_li2: '<strong>Écrêtage numérique :</strong> Les enregistrements trop forts coupent les crêtes et fatiguent l’oreille.',
     og_li3: '<strong>Mixeurs logiciels grossiers :</strong> Les traitements superflus ternissent la chaleur naturelle.',
     og_li4: '<strong>440 Hz vs 432 Hz :</strong> Le La 432 Hz (-31,77 cents) est souvent perçu comme plus rond et apaisant.',
-    og_v10: 'Ce lecteur v10 laisse le 432 Hz 100% intact (1:1), accorde le 440 Hz en 432 Hz et évite tout crépitement grâce à une marge de -2,5 dB.',
-    app_title: '🎵 Lecteur 432 Hz Smart DAC v10',
-    app_subtitle: 'Lecteur audio pur 100% hors-ligne pour smartphone, tablette ou ordinateur.<br>Chemin matériel direct (EQ Coupé) + protection Anti-Crépitement v10 + EQ 5 bandes.',
+    og_v10: 'Ce lecteur v10 laisse le 432 Hz 100% intact (1:1) et accorde le 440 Hz avec précision en 432 Hz.',
+    app_title: '🎵 Lecteur 432 Hz Smart DAC v10.7',
+    app_subtitle: 'Lecteur audio pur 100% hors-ligne pour smartphone, tablette ou ordinateur.<br>Chemin matériel direct (EQ Coupé) + Chladni/Cymatique + Harmoniques & EQ 5 bandes.',
     status_ready: 'DAC Prêt — Choisissez un ou plusieurs fichiers audio',
-    status_reason_ready: 'Lecture pure avec analyse silencieuse en arrière-plan et marge anti-crépitement.',
+    status_reason_ready: 'Lecture pure avec analyse silencieuse et chemin matériel direct 1:1.',
     canvas_ready: '432 Hz Smart DAC v10 prêt (0% bruit de fond)',
     mode_section: 'Mode d’Accordage',
     mode_auto_title: '🤖 Automatique (Recommandé)',
     mode_auto_desc: 'Analyse en silence : le 440 Hz devient 432 Hz ; le 432 Hz, les fréquences harmoniques et la voix restent 1:1.',
-    mode_direct_title: '💎 Toujours Direct 1:1 (432 Hz = 432 Hz)',
+    mode_direct_title: '💎 Toujours Direct 1:1',
     mode_direct_desc: 'Transmission 100% intacte sans modification de hauteur.',
     mode_convert_title: '🔄 Toujours Convertir 440 Hz → 432 Hz',
     mode_convert_desc: 'Abaisse la musique 440 Hz exactement selon le rapport 432/440 (-31,77 cents).',
@@ -1458,7 +2213,7 @@ const I18N = {
     eq_title: '🎚️ Égaliseur 5 Bandes',
     eq_on: 'Actif',
     eq_off: 'Coupé',
-    eq_status_on: '<strong>Actif — Préréglage : {preset}</strong> (EQ 5 bandes + marge anti-crépitement v10).',
+    eq_status_on: '<strong>Actif — Préréglage : {preset}</strong> (Égaliseur 5 bandes actif).',
     eq_status_off: '<strong>Coupé (Chemin Matériel Direct • 🛡️ v10) :</strong> son direct sans coloration.',
     pre_flat: 'Plat (0 dB)', pre_warm: 'Chaud (432)', pre_bass: 'Basses+', pre_voice: 'Voix', pre_bright: 'Clair', pre_sleep: 'Repos', pre_custom: 'Perso',
     b0: 'Basses', b1: 'B-méd', b2: 'Méd', b3: 'H-méd', b4: 'Aigus',
@@ -1470,13 +2225,13 @@ const I18N = {
     btn_test_432: 'Source 432 Hz<br><small>(Reste 1:1 432 Hz)</small>',
     btn_test_440: 'Source 440 Hz<br><small>(Accordé à 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Smart DAC v10.6 • 100% Hors-ligne',
+    footer: '432 Hz Smart DAC v10.7 • 100% Hors-ligne',
     footer_collab: '✨ Créé en collaboration avec <strong>Antigravity AI</strong>, associé à d’autres applications d’IA intelligentes.',
     badge_measure: '🔍 ANALYSE SILENCIEUSE...',
-    badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ EQ 5 BANDES • 🛡️ v10',
-    badge_direct: '✅ DIRECT 1:1 PUR • 🛡️ ANTI-CRÉPITEMENT v10',
-    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ EQ 5 BANDES • 🛡️ v10',
-    badge_convert: '🔄 440 → 432 Hz (-31,77c) • 🛡️ ANTI-CRÉPITEMENT v10',
+    badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ EQ 5 BANDES • 🛡️ v10.7',
+    badge_direct: '✅ DIRECT 1:1 PUR • 🛡️ v10.7',
+    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ EQ 5 BANDES • 🛡️ v10.7',
+    badge_convert: '🔄 440 → 432 Hz (-31,77c) • 🛡️ v10.7',
     st_direct: 'Mode actif : Direct 1:1 Pur (432 Hz = 432 Hz)',
     st_convert: 'Mode actif : Accordé sur La = 432 Hz (depuis 440 Hz)',
     st_measuring: 'Analyse silencieuse en cours...',
@@ -1495,7 +2250,79 @@ const I18N = {
     rs_mus440: 'Musique en La = 440 Hz détectée (pic {f} Hz) → 440 → 432 Hz',
     rs_unclear: 'Accordage ambigu (pic {f} Hz) → Direct 1:1 par sécurité',
     rs_test_conv: 'Son de test {f} Hz → accordé à {out} Hz',
-    rs_test_dir: 'Son de test {f} Hz → reste pur 1:1 ({out} Hz)'
+    rs_test_dir: 'Son de test {f} Hz → reste pur 1:1 ({out} Hz)',
+    harm_title: '🎼 Écran Harmoniques & Enregistreur WAV Pur',
+    harm_desc: 'Visualisez en direct toutes les harmoniques (20 Hz – 22+ kHz) de votre musique ou micro, et enregistrez en WAV 100% non compressé sans filtres vocaux.',
+    harm_pill_track: '🎵 Spectre de la piste',
+    harm_pill_mic: '🎙️ Micro en direct',
+    harm_pill_rec: '🔴 Enregistrement • {t} ({mb} Mo)',
+    harm_tab_track: '🎵 Piste actuelle',
+    harm_tab_mic: '🎙️ Micro en direct',
+    harm_lbl_fund: 'Fondamentale & Harmoniques',
+    harm_lbl_range: 'Harmoniques aiguës',
+    harm_lbl_tech: 'Signal & Filtres',
+    harm_fund_none: 'Lancez une piste ou le micro',
+    harm_fund_res: '{f} Hz (+ {n} harmoniques)',
+    harm_fund_single: '{f} Hz (son pur)',
+    harm_range_full: 'Jusqu’à {khz} kHz (Riche • complet)',
+    harm_range_cut: 'Coupe vers {khz} kHz (MP3 ?)',
+    harm_range_mid: 'Jusqu’à {khz} kHz (Chaud/médium)',
+    harm_tech_track: '{sr} kHz • Analyse directe 1:1',
+    harm_tech_mic: '{sr} kHz • {ch} • Filtres DÉSACTIVÉS',
+    harm_zone_label: 'Harmoniques 12–20+ kHz',
+    harm_wait_msg: 'Choisissez une piste ou cliquez sur « Micro en direct » pour voir les harmoniques (20 Hz – 22+ kHz)',
+    rec_meter_label: '🎙️ Niveau micro & indicateur Anti-Écrêtage',
+    rec_btn_mic_start: '🎙️ Activer le micro',
+    rec_btn_mic_stop: '⏹ Couper le micro',
+    rec_btn_start: '🔴 Enregistrer en WAV pur',
+    rec_btn_stop: '⏹ Arrêter l’enregistrement',
+    rec_opt_24: 'WAV 24-bit (Studio)',
+    rec_opt_16: 'WAV 16-bit (CD)',
+    rec_btn_play_in_dac: '▶ Écouter dans le lecteur 432 Hz',
+    rec_btn_save_wav: '⬇️ Enregistrer le WAV',
+    rec_result_ok: '✅ Enregistrement prêt : <strong>{name}</strong> ({dur}, {sr} kHz, {bits}-bit {ch}, crête {peak} dBFS — 0% écrêtage !)',
+    rec_result_clip: '⚠️ Enregistrement prêt : <strong>{name}</strong> ({dur}, {sr} kHz, {bits}-bit {ch}, crête {peak} dBFS — {clips} crêtes saturées ; baissez un peu le gain).',
+    rec_err_https: 'L’enregistrement micro nécessite une page sécurisée dans ce navigateur (Option 1 Web-App ou Firefox). L’écran harmoniques pour vos fichiers audio fonctionne toujours ici !',
+    rec_err_denied: 'Accès au micro refusé. Autorisez le micro dans la barre d’adresse de votre navigateur et réessayez.',
+    rec_err_generic: 'Impossible d’ouvrir le micro ({err}). Vérifiez que votre micro est bien branché.',
+    rec_loaded_pl: '🎙️ Enregistrement chargé dans le lecteur 432 Hz !',
+    harm_honest_tip: '💡 <strong>Honnête & pur :</strong> Tous les filtres vocaux du navigateur (réduction de bruit, anti-écho, gain automatique) sont désactivés et l’enregistrement est en WAV PCM 100% non compressé. Pour capter les harmoniques les plus fines (bols chantants, instruments acoustiques), un micro USB externe offre les meilleurs résultats.',
+    cym_title: '🌀 Écran Cymatique Multicolore',
+    cym_desc: 'Observez les fréquences, le 432 Hz et les harmoniques prendre vie en motifs géométriques multicolores — avec votre musique, les pistes cymatiques ou le micro en direct.',
+    cym_pill_ready: '✨ 432 Hz Veille',
+    cym_pill_live: '🌀 Direct • {f} Hz',
+    cym_pill_mic: '🎙️ Micro • {f} Hz',
+    cym_readout_ready: 'Lancez la piste 01 (Balayage Chladni), une musique ou le micro pour voir le sable vibrer',
+    cym_readout_live: '{f} Hz • Symétrie ×{m} • Harmoniques {hi}%',
+    cym_readout_stable: '✨ {f} Hz • Figure Chladni stable (×{m}) — pause 3s',
+    cym_readout_sweep: '🌊 {f} Hz • Montée en fréquence (le sable danse...)',
+    cym_style_water: '🫧 Cymascope Eau',
+    cym_style_sand: '✨ Sable Chladni (Plaque)',
+    cym_btn_full: '⛶ Plein écran',
+    cym_pal_natural: 'Sable naturel',
+    cym_pal_prism: 'Prisme',
+    cym_pal_gold: '432 Or',
+    cym_sh_4: '▢ 4 côtés',
+    cym_sh_6: '⬡ 6 côtés',
+    cym_sh_8: '◇ 8 côtés',
+    cym_sh_12: '✳ 12 côtés',
+    cym_sh_0: '○ Rond',
+    cym_pal_aurora: 'Aurore',
+    cym_pal_solar: 'Soleil',
+    cym_pal_ocean: 'Eau',
+    cym_tracks_title: '🎵 Pistes de test Cymatiques dédiées (écouter & voir) :',
+    cym_btn_t1: '✨ 01 : Balayage Sable 20→2000 Hz',
+    cym_btn_t2: '🎵 07 : Harmonie 440→432 Hz',
+    cym_btn_t3: '💧 08 : Eau 528 & 432 Hz',
+    cym_tip: '💡 <strong>Astuce :</strong> Lancez <em>01 : Balayage Sable 20→2000 Hz</em> pour voir des milliers de grains de sable danser sur la plaque et se figer 3 secondes sur chaque géométrie stable (108, 216, 324, 432, 648, 1080, 1728 Hz) !',
+    pl_test_box_title: '🎵 Pistes de test',
+    pl_test_box_sub: 'Avec balayage sable Chladni 20→2000 Hz',
+    pl_test_box_btn: '↺ Charger les tests',
+    rep_off: '🔁 Non',
+    rep_inf: '🔁 0 (∞)',
+    rep_n: '🔁 {n}×',
+    rep_prog: '🔁 {done}/{n}×',
+    rep_title: 'Répéter : Non, 0 (= en boucle infinie) ou 1 à 5 fois'
   },
   es: {
     page_title: 'Reproductor 432 Hz Smart DAC v10',
@@ -1514,19 +2341,19 @@ const I18N = {
     og_title: '✨ Por qué el audio digital estándar suele sonar «frío y sin sentimiento»',
     og_intro: 'Muchos músicos y oyentes sensibles sienten que el sonido digital cotidiano resulta áspero o plano. Cuatro causas concretas:',
     og_li1: '<strong>Armónicos eliminados:</strong> MP3 y streaming recortan los matices sutiles y la reverberación natural.',
-    og_li2: '<strong>Recorte digital (clipping):</strong> Las grabaciones muy fuertes cortan las crestas y generan chasquidos.',
+    og_li2: '<strong>Recorte digital (clipping):</strong> Las grabaciones muy fuertes cortan las crestas y generan fatiga auditiva.',
     og_li3: '<strong>Mezcladores de software bruscos:</strong> Múltiples capas digitales apagan la calidez original.',
     og_li4: '<strong>440 Hz vs 432 Hz:</strong> La = 432 Hz (-31,77 cents) resulta más cálido, sereno y orgánico para muchos oídos.',
-    og_v10: 'Este reproductor v10 deja el 432 Hz 100% intacto (1:1), afina el 440 Hz a 432 Hz y evita chasquidos con -2,5 dB de margen seguro.',
-    app_title: '🎵 Reproductor 432 Hz Smart DAC v10',
-    app_subtitle: 'Reproductor puro 100% sin conexión para cualquier móvil, tablet u ordenador.<br>Ruta directa de hardware (EQ Apagado) + protección Anti-Chasquidos v10 + EQ 5 bandas.',
+    og_v10: 'Este reproductor v10 deja el 432 Hz 100% intacto (1:1) y afina el 440 Hz con fluidez a 432 Hz.',
+    app_title: '🎵 Reproductor 432 Hz Smart DAC v10.7',
+    app_subtitle: 'Reproductor puro 100% sin conexión para cualquier móvil, tablet u ordenador.<br>Ruta directa de hardware (EQ Apagado) + Chladni/Cimática + Armónicos y EQ 5 bandas.',
     status_ready: 'DAC Listo — Elige uno o más archivos de audio',
-    status_reason_ready: 'Reproducción pura con análisis silencioso y protección anti-chasquidos.',
+    status_reason_ready: 'Reproducción pura con análisis silencioso y ruta directa 1:1.',
     canvas_ready: '432 Hz Smart DAC v10 listo (0% ruido de fondo)',
     mode_section: 'Modo de Afinación',
     mode_auto_title: '🤖 Automático (Recomendado)',
     mode_auto_desc: 'Analiza en silencio: 440 Hz pasa a 432 Hz; 432 Hz, tonos sanadores y voz permanecen 1:1.',
-    mode_direct_title: '💎 Siempre Directo 1:1 (432 Hz = 432 Hz)',
+    mode_direct_title: '💎 Siempre Directo 1:1',
     mode_direct_desc: 'Reproducción 100% sin cambios en la afinación.',
     mode_convert_title: '🔄 Siempre Convertir 440 Hz → 432 Hz',
     mode_convert_desc: 'Baja la música en 440 Hz exactamente según el factor 432/440 (-31,77 cents).',
@@ -1566,7 +2393,7 @@ const I18N = {
     eq_title: '🎚️ Ecualizador de 5 Bandas',
     eq_on: 'Sí',
     eq_off: 'No',
-    eq_status_on: '<strong>Activo — Ajuste: {preset}</strong> (EQ 5 bandas + margen anti-chasquidos v10).',
+    eq_status_on: '<strong>Activo — Ajuste: {preset}</strong> (Ecualizador de 5 bandas activo).',
     eq_status_off: '<strong>Apagado (Ruta Directa • 🛡️ v10):</strong> sonido directo sin coloración adicional.',
     pre_flat: 'Plano (0 dB)', pre_warm: 'Cálido (432)', pre_bass: 'Graves+', pre_voice: 'Voces', pre_bright: 'Claro', pre_sleep: 'Relax', pre_custom: 'Manual',
     b0: 'Graves', b1: 'G-med', b2: 'Med', b3: 'A-med', b4: 'Agudos',
@@ -1578,13 +2405,13 @@ const I18N = {
     btn_test_432: 'Fuente 432 Hz<br><small>(Sigue 1:1 432 Hz)</small>',
     btn_test_440: 'Fuente 440 Hz<br><small>(Pasa a 432 Hz)</small>',
     btn_stop: '⏹ Parar',
-    footer: '432 Hz Smart DAC v10.6 • 100% Sin Conexión',
+    footer: '432 Hz Smart DAC v10.7 • 100% Sin Conexión',
     footer_collab: '✨ Creado en colaboración con <strong>Antigravity AI</strong>, conectado con otras aplicaciones inteligentes de IA.',
     badge_measure: '🔍 ANÁLISIS SILENCIOSO...',
-    badge_direct_eq: '✅ DIRECTO 1:1 + 🎚️ EQ 5 BANDAS • 🛡️ v10',
-    badge_direct: '✅ DIRECTO 1:1 PURO • 🛡️ ANTI-CHASQUIDOS v10',
-    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ EQ 5 BANDAS • 🛡️ v10',
-    badge_convert: '🔄 440 → 432 Hz (-31,77c) • 🛡️ ANTI-CHASQUIDOS v10',
+    badge_direct_eq: '✅ DIRECTO 1:1 + 🎚️ EQ 5 BANDAS • 🛡️ v10.7',
+    badge_direct: '✅ DIRECTO 1:1 PURO • 🛡️ v10.7',
+    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ EQ 5 BANDAS • 🛡️ v10.7',
+    badge_convert: '🔄 440 → 432 Hz (-31,77c) • 🛡️ v10.7',
     st_direct: 'Modo activo: Directo 1:1 Puro (432 Hz = 432 Hz)',
     st_convert: 'Modo activo: Afinado a La = 432 Hz (desde 440 Hz)',
     st_measuring: 'Análisis silencioso en curso...',
@@ -1603,7 +2430,79 @@ const I18N = {
     rs_mus440: 'Música en La = 440 Hz detectada (pico {f} Hz) → 440 → 432 Hz',
     rs_unclear: 'Afinación ambigua (pico {f} Hz) → seguro en Directo 1:1',
     rs_test_conv: 'Tono de prueba {f} Hz → afinado a {out} Hz',
-    rs_test_dir: 'Tono de prueba {f} Hz → sigue puro 1:1 ({out} Hz)'
+    rs_test_dir: 'Tono de prueba {f} Hz → sigue puro 1:1 ({out} Hz)',
+    harm_title: '🎼 Visor de Armónicos y Grabadora WAV Pura',
+    harm_desc: 'Observa en vivo todos los armónicos (20 Hz – 22+ kHz) de tu música o micrófono, y graba en WAV 100% sin compresión ni filtros de voz.',
+    harm_pill_track: '🎵 Espectro de pista',
+    harm_pill_mic: '🎙️ Micrófono en vivo',
+    harm_pill_rec: '🔴 Grabando • {t} ({mb} MB)',
+    harm_tab_track: '🎵 Pista actual',
+    harm_tab_mic: '🎙️ Micrófono en vivo',
+    harm_lbl_fund: 'Fundamental y Armónicos',
+    harm_lbl_range: 'Armónicos agudos',
+    harm_lbl_tech: 'Señal y Filtros',
+    harm_fund_none: 'Reproduce una pista o activa el micro',
+    harm_fund_res: '{f} Hz (+ {n} armónicos)',
+    harm_fund_single: '{f} Hz (tono puro)',
+    harm_range_full: 'Hasta {khz} kHz (Rico • completo)',
+    harm_range_cut: 'Corta en {khz} kHz (¿MP3?)',
+    harm_range_mid: 'Hasta {khz} kHz (Cálido/medio)',
+    harm_tech_track: '{sr} kHz • Análisis directo 1:1',
+    harm_tech_mic: '{sr} kHz • {ch} • Filtros APAGADOS',
+    harm_zone_label: 'Armónicos 12–20+ kHz',
+    harm_wait_msg: 'Elige una pista o pulsa «Micrófono en vivo» para ver los armónicos (20 Hz – 22+ kHz)',
+    rec_meter_label: '🎙️ Nivel de micrófono y medidor Anti-Recorte',
+    rec_btn_mic_start: '🎙️ Activar micrófono',
+    rec_btn_mic_stop: '⏹ Detener micrófono',
+    rec_btn_start: '🔴 Grabar WAV puro',
+    rec_btn_stop: '⏹ Detener grabación',
+    rec_opt_24: 'WAV 24-bit (Estudio)',
+    rec_opt_16: 'WAV 16-bit (CD)',
+    rec_btn_play_in_dac: '▶ Escuchar en reproductor 432 Hz',
+    rec_btn_save_wav: '⬇️ Guardar archivo WAV',
+    rec_result_ok: '✅ Grabación lista: <strong>{name}</strong> ({dur}, {sr} kHz, {bits}-bit {ch}, pico {peak} dBFS — ¡0% recorte!)',
+    rec_result_clip: '⚠️ Grabación lista: <strong>{name}</strong> ({dur}, {sr} kHz, {bits}-bit {ch}, pico {peak} dBFS — {clips} picos recortados; baja un poco el volumen del micro).',
+    rec_err_https: 'La grabación con micrófono requiere una página segura en este navegador (Opción 1 Web-App o Firefox). ¡El visor de armónicos para archivos de audio siempre funciona aquí!',
+    rec_err_denied: 'Permiso de micrófono denegado. Permite el acceso al micrófono en la barra de direcciones e inténtalo de nuevo.',
+    rec_err_generic: 'No se pudo abrir el micrófono ({err}). Comprueba que el micrófono esté conectado.',
+    rec_loaded_pl: '🎙️ ¡Grabación cargada en el reproductor 432 Hz!',
+    harm_honest_tip: '💡 <strong>Honesto y puro:</strong> Todos los filtros de voz del navegador (reducción de ruido, cancelación de eco, ganancia automática) se apagan y la grabación es WAV PCM 100% sin compresión. Para captar los armónicos más finos de cuencos o instrumentos acústicos, un micrófono USB externo da el mejor resultado.',
+    cym_title: '🌀 Pantalla Cimática Multicolor',
+    cym_desc: 'Observa las frecuencias, el 432 Hz y los armónicos cobrar vida en mandalas geométricos multicolores — con tu música, pistas cimáticas y micrófono en vivo.',
+    cym_pill_ready: '✨ 432 Hz Reposo',
+    cym_pill_live: '🌀 Vivo • {f} Hz',
+    cym_pill_mic: '🎙️ Micro • {f} Hz',
+    cym_readout_ready: 'Reproduce la pista 01 (Barrido Chladni), música o micro para ver la arena vibrar',
+    cym_readout_live: '{f} Hz • Simetría ×{m} • Armónicos {hi}%',
+    cym_readout_stable: '✨ {f} Hz • Figura Chladni estable (×{m}) — pausa 3s',
+    cym_readout_sweep: '🌊 {f} Hz • Subiendo frecuencia (arena en movimiento...)',
+    cym_style_water: '🫧 Cimascopio Agua',
+    cym_style_sand: '✨ Arena Chladni (Placa)',
+    cym_btn_full: '⛶ Pantalla completa',
+    cym_pal_natural: 'Arena natural',
+    cym_pal_prism: 'Prisma',
+    cym_pal_gold: '432 Oro',
+    cym_sh_4: '▢ 4 lados',
+    cym_sh_6: '⬡ 6 lados',
+    cym_sh_8: '◇ 8 lados',
+    cym_sh_12: '✳ 12 lados',
+    cym_sh_0: '○ Redondo',
+    cym_pal_aurora: 'Aurora',
+    cym_pal_solar: 'Sol',
+    cym_pal_ocean: 'Agua',
+    cym_tracks_title: '🎵 Pistas de prueba Cimáticas (escuchar y ver al instante):',
+    cym_btn_t1: '✨ 01: Barrido Arena 20→2000 Hz',
+    cym_btn_t2: '🎵 07: Armonía 440→432 Hz',
+    cym_btn_t3: '💧 08: Agua 528 y 432 Hz',
+    cym_tip: '💡 <strong>Consejo:</strong> Reproduce <em>01: Barrido Arena 20→2000 Hz</em> para ver miles de granos de arena bailar en la placa y fijarse 3 segundos en cada geometría estable (108, 216, 324, 432, 648, 1080, 1728 Hz).',
+    pl_test_box_title: '🎵 Pistas de prueba',
+    pl_test_box_sub: 'Incl. barrido Chladni 20→2000 Hz',
+    pl_test_box_btn: '↺ Cargar pruebas',
+    rep_off: '🔁 No',
+    rep_inf: '🔁 0 (∞)',
+    rep_n: '🔁 {n}×',
+    rep_prog: '🔁 {done}/{n}×',
+    rep_title: 'Repetir: No, 0 (= bucle infinito) o de 1 a 5 veces'
   }
 };
 
@@ -1687,6 +2586,7 @@ let player = document.getElementById('audioPlayer');
 const fileInput = document.getElementById('audioFileInput');
 const addFileInput = document.getElementById('addFileInput');
 const audioCard = document.getElementById('audioCard');
+const playlistCard = document.getElementById('playlistCard');
 const playlistEl = document.getElementById('playlistEl');
 const plCountLabel = document.getElementById('plCountLabel');
 const plSaveRow = document.getElementById('plSaveRow');
@@ -1709,8 +2609,26 @@ const ctx2d = canvas.getContext('2d');
 let isSeeking = false;
 
 if (IS_STANDALONE_OFFLINE_FILE) {
-  const nav = document.getElementById('webNavLinks');
-  if (nav) nav.style.display = 'none';
+  const dlLink = document.getElementById('navDownloadsLink');
+  if (dlLink) {
+    dlLink.href = 'https://healthy-hz-and-vibes.github.io/432hz-smart-dac/#downloads';
+    dlLink.target = '_blank';
+    dlLink.rel = 'noopener';
+  }
+  const guideLink = document.getElementById('navGuideLink');
+  if (guideLink) {
+    guideLink.href = '#offlineGuidePanel';
+    guideLink.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      const panel = document.getElementById('offlineGuidePanel');
+      if (panel) {
+        panel.classList.toggle('open');
+        if (panel.classList.contains('open') && panel.scrollIntoView) {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    });
+  }
   const stripLink = document.getElementById('guideStripLink');
   if (stripLink) {
     const btn = document.createElement('button');
@@ -1749,6 +2667,9 @@ function applyAppLanguage(lang) {
   if (plNameInput) plNameInput.placeholder = T('pl_name_placeholder');
   if (typeof renderPlaylist === 'function') renderPlaylist();
   if (typeof renderSavedPlaylistsCache === 'function') renderSavedPlaylistsCache();
+  if (typeof refreshHarmonicsLabels === 'function') refreshHarmonicsLabels();
+  if (typeof refreshCymaticsLabels === 'function') refreshCymaticsLabels();
+  if (typeof updateRepeatBtnUI === 'function') updateRepeatBtnUI();
   updateEqUI();
   updateUI(null, null, false);
 }
@@ -2230,6 +3151,7 @@ function drawSpectrum(avgPower, sampleRate, route) {
     else ctx2d.lineTo(x, y);
   }
   ctx2d.stroke();
+  if (typeof onTrackSpectrumReady === 'function') onTrackSpectrumReady(avgPower, sampleRate, route);
 }
 
 function updateUI(title, reason, measuring) {
@@ -3034,22 +3956,97 @@ function updateMediaSession(trackName) {
 // 5 STANDAARD INGEBOUWDE TESTTRACKS (TOTDAT EIGEN MUZIEK WORDT GEKOZEN)
 // =========================================================================
 
+// Exacte 20 Hz -> 2000 Hz Chladni-Sweep tijdlijn (snel door onstabiele zones, vertraagt naar elke stabiele vorm, blijft 3.0s hangen, versnelt daarna weer)
+const CHLADNI_SWEEP_SEGMENTS = [
+  ['sweep', 1.7,   20.0,  108.0,  1, 2, 'out'],
+  ['hold',  3.0,  108.0,  108.0,  1, 2, 'hold'],
+  ['sweep', 1.7,  108.0,  216.0,  1, 3, 'scurve'],
+  ['hold',  3.0,  216.0,  216.0,  1, 3, 'hold'],
+  ['sweep', 1.7,  216.0,  324.0,  2, 3, 'scurve'],
+  ['hold',  3.0,  324.0,  324.0,  2, 3, 'hold'],
+  ['sweep', 1.7,  324.0,  432.0,  2, 5, 'scurve'],
+  ['hold',  3.0,  432.0,  432.0,  2, 5, 'hold'],
+  ['sweep', 1.8,  432.0,  648.0,  3, 5, 'scurve'],
+  ['hold',  3.0,  648.0,  648.0,  3, 5, 'hold'],
+  ['sweep', 1.9,  648.0, 1080.0,  4, 7, 'scurve'],
+  ['hold',  3.0, 1080.0, 1080.0,  4, 7, 'hold'],
+  ['sweep', 1.9, 1080.0, 1728.0,  5, 8, 'scurve'],
+  ['hold',  3.0, 1728.0, 1728.0,  5, 8, 'hold'],
+  ['sweep', 1.2, 1728.0, 2000.0,  6, 9, 'in']
+];
+const CHLADNI_SWEEP_TOTAL_DUR = CHLADNI_SWEEP_SEGMENTS.reduce((a, s) => a + s[1], 0);
+
+function chladniSweepStateAt(tSec) {
+  let acc = 0;
+  for (let i = 0; i < CHLADNI_SWEEP_SEGMENTS.length; i++) {
+    const [kind, dur, f0, f1, m, n, curve] = CHLADNI_SWEEP_SEGMENTS[i];
+    if (tSec <= acc + dur || i === CHLADNI_SWEEP_SEGMENTS.length - 1) {
+      const u = Math.max(0, Math.min(1, (tSec - acc) / Math.max(0.001, dur)));
+      if (kind === 'hold') {
+        return { freq: f0, m, n, isHold: true, stability: 1.0, speedNorm: 0.0 };
+      }
+      let e = u;
+      let speed = 1.0;
+      if (curve === 'out') {
+        e = 1 - Math.pow(1 - u, 2.4);
+        speed = Math.pow(1 - u, 1.4);
+      } else if (curve === 'in') {
+        e = Math.pow(u, 2.2);
+        speed = Math.pow(u, 1.2);
+      } else {
+        // S-curve: versnelt weg, gaat vlot in het midden, vertraagt soepel richting de stabiele vorm
+        e = u * u * u * (u * (u * 6 - 15) + 10);
+        speed = Math.min(1, 30 * u * u * (1 - u) * (1 - u) / 1.875);
+      }
+      const freq = f0 * Math.pow(f1 / f0, e);
+      // Stabiliteit is laag midden in de sweep en hoog vlak bij de stabiele vorm
+      const stability = Math.max(0.05, 1.0 - speed * 0.92);
+      return { freq, m, n, isHold: false, stability, speedNorm: speed };
+    }
+    acc += dur;
+  }
+  return { freq: 2000, m: 11, n: 7.5, isHold: false, stability: 0.2, speedNorm: 0.8 };
+}
+
 const DEFAULT_DEMO_TRACKS = [
-  { demoId: 'bowl440', demoFile: 'Test-track_01_Klankschaal_440Hz_Boventonen.wav', name: 'Test-track/01 — Klankschaal 440 Hz (Test 440→432)' },
-  { demoId: 'bowl432', demoFile: 'Test-track_02_Klankschaal_432Hz_Zuiver_1op1.wav', name: 'Test-track/02 — Klankschaal 432 Hz (Test Direct 1:1)' },
-  { demoId: 'harp440', demoFile: 'Test-track_03_Harp_En_Piano_Akkoorden_440Hz.wav', name: 'Test-track/03 — Harp & Piano Akkoorden 440 Hz' },
-  { demoId: 'eq432',   demoFile: 'Test-track_04_5Bands_EQ_Gevoeligheid_432Hz.wav',   name: 'Test-track/04 — 5-Bands EQ Gevoeligheid 432 Hz' },
-  { demoId: 'peak440', demoFile: 'Test-track_05_Hoge_Piek_Test_440Hz.wav',          name: 'Test-track/05 — Hoge Piek-Test 440 Hz' }
+  { demoId: 'chladniSweep', demoFile: 'Test-track_01_Chladni_Zand_Sweep_20Hz_tot_2kHz.wav', name: 'Test-track/01 — Chladni Zand-Sweep 20 Hz → 2 kHz (3s stabiel)' },
+  { demoId: 'bowl440', demoFile: 'Test-track_01_Klankschaal_440Hz_Boventonen.wav', name: 'Test-track/02 — Klankschaal 440 Hz (Test 440→432)' },
+  { demoId: 'bowl432', demoFile: 'Test-track_02_Klankschaal_432Hz_Zuiver_1op1.wav', name: 'Test-track/03 — Klankschaal 432 Hz (Test Direct 1:1)' },
+  { demoId: 'harp440', demoFile: 'Test-track_03_Harp_En_Piano_Akkoorden_440Hz.wav', name: 'Test-track/04 — Harp & Piano Akkoorden 440 Hz' },
+  { demoId: 'eq432',   demoFile: 'Test-track_04_5Bands_EQ_Gevoeligheid_432Hz.wav',   name: 'Test-track/05 — 5-Bands EQ Gevoeligheid 432 Hz' },
+  { demoId: 'peak440', demoFile: 'Test-track_05_Hoge_Piek_Test_440Hz.wav',          name: 'Test-track/06 — Hoge Piek-Test 440 Hz' },
+  { demoId: 'cym440',  demoFile: 'Test-track_07_Cymatics_440_vs_432_Harmonie.wav',   name: 'Test-track/07 — Cymatics 440→432 Hz Akkoord & Boventonen' },
+  { demoId: 'cym528',  demoFile: 'Test-track_08_Cymatics_Solfeggio_528Hz_Water.wav', name: 'Test-track/08 — Cymatics 528 Hz & 432 Hz Water-Resonantie' }
 ];
 
 function synthesizeDemoWavBlob(demoId) {
   const sr = 48000;
-  const dur = 12.0;
+  const dur = demoId === 'chladniSweep'
+    ? CHLADNI_SWEEP_TOTAL_DUR
+    : ((demoId === 'cym440' || demoId === 'cym528') ? 16.0 : 12.0);
   const n = Math.floor(sr * dur);
   const L = new Float32Array(n);
   const R = new Float32Array(n);
 
-  if (demoId === 'bowl440' || demoId === 'bowl432') {
+  if (demoId === 'chladniSweep') {
+    let phase = 0;
+    const twoPi = 2 * Math.PI;
+    for (let i = 0; i < n; i++) {
+      const t = i / sr;
+      const st = chladniSweepStateAt(t);
+      const f = st.freq;
+      phase += (twoPi * f) / sr;
+      if (phase > twoPi * 1000) phase -= twoPi * 1000;
+      // Lichte hoorbare plaat-warmte onder 120 Hz, en zuivere strakke toon tijdens de 3s stabiele vormen
+      const lowWarmth = f < 140 ? 0.16 * (1 - Math.max(0, (f - 20) / 120)) : 0.03;
+      const holdGain = st.isHold ? 1.0 : (0.78 + 0.18 * st.stability);
+      // Zachte equal-loudness compensatie zodat 1728 Hz niet schel wordt t.o.v. 108-432 Hz
+      const eqComp = f > 500 ? Math.pow(500 / f, 0.34) : 1.0;
+      const val = holdGain * eqComp * (Math.sin(phase) + lowWarmth * Math.sin(2 * phase));
+      L[i] = val;
+      R[i] = val;
+    }
+  } else if (demoId === 'bowl440' || demoId === 'bowl432') {
     const a4 = demoId === 'bowl432' ? 432.0 : 440.0;
     const strikes = [0.25, 5.8];
     const harms = [[0.5, 0.28, 5.2], [1.0, 0.55, 4.5], [2.0, 0.24, 3.4], [3.0, 0.12, 2.5], [4.0, 0.06, 1.8]];
@@ -3099,6 +4096,82 @@ function synthesizeDemoWavBlob(demoId) {
         vl += s * gL; vr += s * gR;
       }
       L[i] = vl; R[i] = vr;
+    }
+  } else if (demoId === 'cym432') {
+    // 5 vloeiende heilige geometrie-fasen op A4=432 Hz: 108 -> 216 -> 432 -> 648 -> 864 Hz
+    const stages = [
+      [0.0, 3.3, 108.0, [1, 2, 3, 4]],
+      [3.1, 6.5, 216.0, [1, 2, 3, 4, 6]],
+      [6.3, 9.7, 432.0, [0.5, 1, 2, 3, 4, 6]],
+      [9.5, 12.9, 648.0, [0.5, 1, 1.5, 2, 3]],
+      [12.7, 16.0, 864.0, [0.5, 1, 2, 3, 4]]
+    ];
+    for (const [t0, t1, f0, mults] of stages) {
+      const i0 = Math.floor(t0 * sr), i1 = Math.min(n, Math.floor(t1 * sr));
+      const span = Math.max(0.2, t1 - t0);
+      for (let i = i0; i < i1; i++) {
+        const dt = (i - i0) / sr;
+        const env = Math.sin(Math.PI * Math.min(1, dt / span));
+        const smooth = Math.pow(Math.max(0, env), 0.55);
+        let vl = 0, vr = 0;
+        for (let k = 0; k < mults.length; k++) {
+          const m = mults[k];
+          const f = f0 * m;
+          const amp = m === 1 ? 0.55 : (m < 1 ? 0.22 : 0.24 / Math.pow(m, 0.85));
+          vl += amp * Math.sin(2 * Math.PI * f * dt);
+          vr += amp * Math.sin(2 * Math.PI * (f + (m === 1 ? 0.25 : 0.12)) * dt + 0.15);
+        }
+        L[i] += vl * smooth; R[i] += vr * smooth;
+      }
+    }
+  } else if (demoId === 'cym440') {
+    // Rijke 440 Hz harmonische akkoorden + hoge boventonen (wordt automatisch omgezet naar 432 Hz!)
+    const segs = [
+      [0.0, 5.5, [220, 440, 660, 880, 1320, 2640, 5280]],
+      [5.2, 10.8, [277.18, 440, 554.37, 880, 1760, 3520, 7040]],
+      [10.5, 16.0, [329.63, 440, 659.25, 880, 1320, 2640, 10560]]
+    ];
+    for (const [t0, t1, freqs] of segs) {
+      const i0 = Math.floor(t0 * sr), i1 = Math.min(n, Math.floor(t1 * sr));
+      const span = Math.max(0.2, t1 - t0);
+      for (let i = i0; i < i1; i++) {
+        const dt = (i - i0) / sr;
+        const env = Math.pow(Math.max(0, Math.sin(Math.PI * Math.min(1, dt / span))), 0.45);
+        let vl = 0, vr = 0;
+        for (let k = 0; k < freqs.length; k++) {
+          const f = freqs[k];
+          const amp = (k < 2 ? 0.36 : 0.26 / Math.pow(k, 0.72));
+          const sh = 0.85 + 0.15 * Math.sin(2 * Math.PI * (0.45 + k * 0.11) * dt);
+          vl += amp * sh * Math.sin(2 * Math.PI * f * dt);
+          vr += amp * sh * Math.sin(2 * Math.PI * (f + 0.22) * dt + k * 0.3);
+        }
+        L[i] += vl * env; R[i] += vr * env;
+      }
+    }
+  } else if (demoId === 'cym528') {
+    // 528 Hz & 432 Hz water-resonantie pulsen (blijft Direct 1:1!)
+    const segs = [
+      [0.0, 4.2, 528.0], [4.0, 8.2, 432.0], [8.0, 12.2, 528.0], [12.0, 16.0, 432.0]
+    ];
+    for (const [t0, t1, f0] of segs) {
+      const i0 = Math.floor(t0 * sr), i1 = Math.min(n, Math.floor(t1 * sr));
+      const span = Math.max(0.2, t1 - t0);
+      for (let i = i0; i < i1; i++) {
+        const dt = (i - i0) / sr;
+        const env = Math.pow(Math.max(0, Math.sin(Math.PI * Math.min(1, dt / span))), 0.5);
+        const ripple = 0.82 + 0.18 * Math.sin(2 * Math.PI * 1.5 * dt);
+        const vl = ripple * (0.56 * Math.sin(2 * Math.PI * f0 * dt)
+          + 0.22 * Math.sin(2 * Math.PI * (f0 * 2) * dt)
+          + 0.11 * Math.sin(2 * Math.PI * (f0 * 3) * dt)
+          + 0.05 * Math.sin(2 * Math.PI * (f0 * 4) * dt)
+          + 0.025 * Math.sin(2 * Math.PI * (f0 * 8) * dt));
+        const vr = ripple * (0.56 * Math.sin(2 * Math.PI * (f0 + 0.3) * dt + 0.2)
+          + 0.22 * Math.sin(2 * Math.PI * (f0 * 2 + 0.15) * dt)
+          + 0.11 * Math.sin(2 * Math.PI * (f0 * 3) * dt + 0.4)
+          + 0.05 * Math.sin(2 * Math.PI * (f0 * 4) * dt)
+          + 0.025 * Math.sin(2 * Math.PI * (f0 * 8) * dt));
+        L[i] += vl * env; R[i] += vr * env;
+      }
     }
   } else {
     for (let i = 0; i < n; i++) {
@@ -3177,6 +4250,12 @@ function initDefaultTestPlaylist() {
   renderPlaylist();
 }
 
+function loadAllTestTracks() {
+  playlist.forEach(revokeTrackUrls);
+  initDefaultTestPlaylist();
+  loadTrack(0, true);
+}
+
 async function loadTrack(index, autoPlay) {
   if (index < 0 || index >= playlist.length) return;
   stopTestTone();
@@ -3184,6 +4263,8 @@ async function loadTrack(index, autoPlay) {
   player.pause();
 
   currentTrackIndex = index;
+  repeatDoneForTrack = 0;
+  if (typeof updateRepeatBtnUI === 'function') updateRepeatBtnUI();
   const track = playlist[index];
   nowPlayingTitle.textContent = `${index + 1}/${playlist.length} — ${track.name}`;
   renderPlaylist();
@@ -3210,6 +4291,7 @@ async function loadTrack(index, autoPlay) {
   }
 
   updateMediaSession(track.name);
+  if (typeof buildCymaticsTimelineForTrack === 'function') buildCymaticsTimelineForTrack(track);
   if (autoPlay && currentTrackIndex === index) {
     ensureEqReady();
     player.play().catch(() => {});
@@ -3291,6 +4373,7 @@ window.addEventListener('dragenter', (ev) => {
   ev.preventDefault();
   dragDepth++;
   if (audioCard) audioCard.classList.add('drop-active');
+  if (playlistCard) playlistCard.classList.add('drop-active');
 });
 window.addEventListener('dragover', (ev) => {
   ev.preventDefault();
@@ -3300,11 +4383,13 @@ window.addEventListener('dragleave', (ev) => {
   ev.preventDefault();
   dragDepth = Math.max(0, dragDepth - 1);
   if (dragDepth === 0 && audioCard) audioCard.classList.remove('drop-active');
+  if (dragDepth === 0 && playlistCard) playlistCard.classList.remove('drop-active');
 });
 window.addEventListener('drop', (ev) => {
   ev.preventDefault();
   dragDepth = 0;
   if (audioCard) audioCard.classList.remove('drop-active');
+  if (playlistCard) playlistCard.classList.remove('drop-active');
   const dt = ev.dataTransfer;
   if (!dt) return;
   const dropped = Array.from(dt.files || []).filter((f) => {
@@ -3340,6 +4425,21 @@ function bindPlayerEvents(el) {
   });
   el.addEventListener('ended', () => {
     if (el !== player) return;
+    if (repeatMode === 0) {
+      player.currentTime = 0;
+      player.play().catch(() => {});
+      updateRepeatBtnUI();
+      return;
+    }
+    if (typeof repeatMode === 'number' && repeatMode >= 1 && repeatDoneForTrack < repeatMode) {
+      repeatDoneForTrack++;
+      player.currentTime = 0;
+      player.play().catch(() => {});
+      updateRepeatBtnUI();
+      return;
+    }
+    repeatDoneForTrack = 0;
+    updateRepeatBtnUI();
     if (currentTrackIndex + 1 < playlist.length) loadTrack(currentTrackIndex + 1, true);
   });
   el.addEventListener('loadedmetadata', () => { if (el === player) syncDurationAndSeek(); });
@@ -3465,6 +4565,11 @@ function ensureEqReady() {
       eqMaster = eqAudioCtx.createGain();
       eqMaster.gain.value = appVolumePct / 100.0;
 
+      // Passieve read-only analyser voor live Cymatics als EQ aan staat (verandert audio niet!)
+      window.eqCymAnalyser = eqAudioCtx.createAnalyser();
+      window.eqCymAnalyser.fftSize = 4096;
+      window.eqCymAnalyser.smoothingTimeConstant = 0.72;
+
       eqSource.connect(eqHeadroom);
       eqHeadroom.connect(eqPreamp);
       let node = eqPreamp;
@@ -3473,6 +4578,7 @@ function ensureEqReady() {
       eqLimiter.connect(eqShaper);
       eqShaper.connect(eqMaster);
       eqMaster.connect(eqAudioCtx.destination);
+      eqMaster.connect(window.eqCymAnalyser);
       eqConnectedToCurrentPlayer = true;
       try { player.volume = 1.0; } catch (e) {}
     }
@@ -3491,7 +4597,8 @@ function disconnectEqForHardwareBypass() {
   const wasPlaying = !oldPlayer.paused && !oldPlayer.ended;
   oldPlayer.pause();
 
-  [eqSource, eqHeadroom, eqPreamp, eqLimiter, eqShaper, eqMaster].forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
+  [eqSource, eqHeadroom, eqPreamp, eqLimiter, eqShaper, eqMaster, window.eqCymAnalyser].forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
+  window.eqCymAnalyser = null;
   eqFilters.forEach((f) => { try { f.disconnect(); } catch (e) {} });
   if (eqAudioCtx) { const c = eqAudioCtx; eqAudioCtx = null; try { c.close(); } catch (e) {} }
   eqSource = eqHeadroom = eqPreamp = eqLimiter = eqShaper = eqMaster = null;
@@ -3694,9 +4801,1591 @@ function stopTestTone() {
   }
 }
 
+// =========================================================================
+// BOVENTONEN-SCHERMPJE (20 Hz – 22+ kHz) & ZUIVERE WAV-RECORDER (STUDIO)
+// =========================================================================
+const harmCanvas = document.getElementById('harmonicsCanvas');
+const harmCtx = harmCanvas ? harmCanvas.getContext('2d') : null;
+let harmMode = 'track'; // 'track' | 'mic'
+let lastTrackHarmData = null; // { power, sampleRate, route }
+
+let micStream = null;
+let micAudioCtx = null;
+let micSourceNode = null;
+let micAnalyser = null;
+let micCaptureNode = null;
+let micSilentGain = null;
+let micWorkletUrl = null;
+let micRafId = null;
+let micActualChannels = 1;
+let micActualSampleRate = 48000;
+
+let isPureRecording = false;
+let recChunks = []; // array of [ch0Float32, ch1Float32?, ...]
+let recTotalFrames = 0;
+let recPeakAbs = 0;
+let recClipCount = 0;
+let recPeakHold = 0;
+let recPeakHoldTime = 0;
+let recStartMs = 0;
+let recTimerId = null;
+let lastRecording = null; // { blob, url, name, durSec, sr, bits, channels, peakDb, clips }
+
+function showRecError(msg) {
+  const box = document.getElementById('recErrorBox');
+  if (!box) return;
+  if (!msg) {
+    box.textContent = '';
+    box.classList.remove('visible');
+    return;
+  }
+  box.textContent = msg;
+  box.classList.add('visible');
+}
+
+function updateHarmStatusUI() {
+  const pill = document.getElementById('harmStatusPill');
+  const tabTrack = document.getElementById('harmTabTrack');
+  const tabMic = document.getElementById('harmTabMic');
+  const micBtn = document.getElementById('recMicBtn');
+  const recBtn = document.getElementById('recToggleBtn');
+  if (tabTrack) tabTrack.classList.toggle('active', harmMode === 'track');
+  if (tabMic) tabMic.classList.toggle('active', harmMode === 'mic');
+
+  if (micBtn) {
+    micBtn.textContent = micStream ? T('rec_btn_mic_stop') : T('rec_btn_mic_start');
+  }
+  if (recBtn) {
+    recBtn.textContent = isPureRecording ? T('rec_btn_stop') : T('rec_btn_start');
+  }
+  if (pill) {
+    pill.classList.remove('mic-live', 'rec-live');
+    if (isPureRecording) {
+      pill.classList.add('rec-live');
+      const sec = Math.max(0, (Date.now() - recStartMs) / 1000);
+      const bits = Number((document.getElementById('recBitDepth') || {}).value || 24);
+      const estMb = ((recTotalFrames * micActualChannels * (bits / 8)) / (1024 * 1024)).toFixed(1);
+      pill.textContent = T('harm_pill_rec', { t: formatTime(sec), mb: estMb });
+    } else if (micStream) {
+      pill.classList.add('mic-live');
+      pill.textContent = T('harm_pill_mic');
+    } else {
+      pill.textContent = T('harm_pill_track');
+    }
+  }
+}
+
+function setHarmonicsSource(mode) {
+  harmMode = mode === 'mic' ? 'mic' : 'track';
+  updateHarmStatusUI();
+  if (harmMode === 'mic') {
+    if (!micStream) startLiveMic();
+  } else {
+    if (lastTrackHarmData) {
+      renderHarmonicsSpectrum(lastTrackHarmData.power, lastTrackHarmData.sampleRate, false, lastTrackHarmData.route);
+    } else {
+      drawEmptyHarmonicsCanvas();
+    }
+  }
+}
+
+function onTrackSpectrumReady(avgPower, sampleRate, route) {
+  lastTrackHarmData = { power: avgPower, sampleRate, route };
+  if (harmMode === 'track' && !micStream) {
+    renderHarmonicsSpectrum(avgPower, sampleRate, false, route);
+  }
+}
+
+function drawEmptyHarmonicsCanvas() {
+  if (!harmCtx || !harmCanvas) return;
+  const W = harmCanvas.width, H = harmCanvas.height;
+  harmCtx.fillStyle = '#060a12';
+  harmCtx.fillRect(0, 0, W, H);
+  drawHarmonicsGrid(48000);
+  harmCtx.fillStyle = '#94a3b8';
+  harmCtx.font = '12px sans-serif';
+  harmCtx.textAlign = 'center';
+  harmCtx.fillText(T('harm_wait_msg'), W / 2, H / 2);
+  harmCtx.textAlign = 'left';
+  const fEl = document.getElementById('harmFundVal');
+  const rEl = document.getElementById('harmRangeVal');
+  const tEl = document.getElementById('harmTechVal');
+  if (fEl) { fEl.textContent = T('harm_fund_none'); fEl.className = 'harm-metric-val'; }
+  if (rEl) { rEl.textContent = '—'; rEl.className = 'harm-metric-val'; }
+  if (tEl) { tEl.textContent = '—'; tEl.className = 'harm-metric-val'; }
+}
+
+function drawHarmonicsGrid(sampleRate) {
+  if (!harmCtx || !harmCanvas) return { padL: 34, padR: 12, padT: 18, padB: 24, minFreq: 20, maxFreq: 22050 };
+  const W = harmCanvas.width, H = harmCanvas.height;
+  const padL = 34, padR = 12, padT = 18, padB = 24;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const minFreq = 20;
+  const maxFreq = Math.min(48000, Math.max(20000, Math.floor((sampleRate || 48000) / 2)));
+  const logMin = Math.log(minFreq), logSpan = Math.log(maxFreq / minFreq);
+  const fToX = (f) => padL + (Math.log(Math.max(minFreq, Math.min(maxFreq, f)) / minFreq) / logSpan) * plotW;
+
+  // Subtiele highlight-zone voor hoge boventonen (12 kHz - Nyquist)
+  const x12k = fToX(12000);
+  harmCtx.fillStyle = 'rgba(245, 158, 11, 0.07)';
+  harmCtx.fillRect(x12k, padT, padL + plotW - x12k, plotH);
+  harmCtx.fillStyle = 'rgba(253, 230, 138, 0.72)';
+  harmCtx.font = '10px sans-serif';
+  harmCtx.textAlign = 'right';
+  harmCtx.fillText(T('harm_zone_label'), padL + plotW - 4, padT + 11);
+  harmCtx.textAlign = 'left';
+
+  // Horizontale dB-lijnen (-80 tot 0 dB)
+  const dbSteps = [0, -20, -40, -60, -80];
+  harmCtx.font = '10px sans-serif';
+  dbSteps.forEach((db) => {
+    const y = padT + ((0 - db) / 80) * plotH;
+    harmCtx.strokeStyle = db === -60 ? 'rgba(51, 65, 85, 0.5)' : 'rgba(51, 65, 85, 0.35)';
+    harmCtx.lineWidth = 1;
+    harmCtx.beginPath();
+    harmCtx.moveTo(padL, y);
+    harmCtx.lineTo(padL + plotW, y);
+    harmCtx.stroke();
+    harmCtx.fillStyle = '#64748b';
+    harmCtx.fillText(`${db}`, 4, y + 3);
+  });
+
+  // Verticale logaritmische frequentielijnen
+  const freqs = [50, 100, 250, 432, 1000, 2000, 4000, 8000, 12000, 16000, 20000];
+  if (maxFreq > 26000) freqs.push(32000);
+  if (maxFreq > 38000) freqs.push(44000);
+  freqs.forEach((f) => {
+    if (f > maxFreq) return;
+    const x = fToX(f);
+    const is432 = f === 432;
+    harmCtx.strokeStyle = is432 ? 'rgba(16, 185, 129, 0.45)' : 'rgba(51, 65, 85, 0.4)';
+    harmCtx.lineWidth = is432 ? 1.2 : 1;
+    harmCtx.beginPath();
+    harmCtx.moveTo(x, padT);
+    harmCtx.lineTo(x, padT + plotH);
+    harmCtx.stroke();
+    harmCtx.fillStyle = is432 ? '#6ee7b7' : '#64748b';
+    harmCtx.textAlign = 'center';
+    const lbl = f >= 1000 ? `${f / 1000}k` : `${f}`;
+    harmCtx.fillText(lbl, x, H - 7);
+  });
+  harmCtx.textAlign = 'left';
+
+  return { padL, padR, padT, padB, plotW, plotH, minFreq, maxFreq, fToX };
+}
+
+function analyzeHarmonicsFromSpectrum(dataArr, sampleRate, isDbArray) {
+  if (!dataArr || !dataArr.length || !sampleRate) return null;
+  const nBins = dataArr.length;
+  const nyquist = sampleRate / 2;
+  const binHz = nyquist / nBins;
+  const dbArr = new Float32Array(nBins);
+  let maxDb = -160;
+
+  if (isDbArray) {
+    for (let i = 0; i < nBins; i++) {
+      const v = isFinite(dataArr[i]) ? dataArr[i] : -140;
+      dbArr[i] = v;
+      if (i >= 2 && v > maxDb) maxDb = v;
+    }
+  } else {
+    for (let i = 0; i < nBins; i++) {
+      const v = 10 * Math.log10(Math.max(1e-18, dataArr[i]));
+      dbArr[i] = v;
+      if (i >= 2 && v > maxDb) maxDb = v;
+    }
+  }
+
+  // Normaliseer relatief t.o.v. de sterkste piek (voor duidelijke weergave van boventonen)
+  const relFloor = isDbArray ? Math.max(-75, maxDb) : maxDb;
+  const normDb = new Float32Array(nBins);
+  for (let i = 0; i < nBins; i++) normDb[i] = dbArr[i] - relFloor;
+
+  // Zoek grondtoon (55 Hz – 1800 Hz)
+  const minB = Math.max(2, Math.ceil(55 / binHz));
+  const maxB = Math.min(nBins - 3, Math.floor(1800 / binHz));
+  let bestB = -1, bestVal = -999;
+  for (let b = minB; b <= maxB; b++) {
+    if (normDb[b] > bestVal && normDb[b] >= normDb[b - 1] && normDb[b] >= normDb[b + 1]) {
+      bestVal = normDb[b];
+      bestB = b;
+    }
+  }
+
+  let fundamentalHz = 0;
+  const harmonics = [];
+  const hasSignal = isDbArray ? maxDb > -68 : maxDb > -120;
+
+  if (hasSignal && bestB > 1) {
+    // Sub-bin parabolische verfijning
+    const yL = normDb[bestB - 1], yC = normDb[bestB], yR = normDb[bestB + 1];
+    const denom = yL - 2 * yC + yR;
+    const delta = Math.abs(denom) > 1e-6 ? Math.max(-0.5, Math.min(0.5, 0.5 * (yL - yR) / denom)) : 0;
+    let fCand = (bestB + delta) * binHz;
+
+    // Controleer of f/2 (een octaaf lager) eigenlijk de grondtoon is
+    if (fCand / 2 >= 55) {
+      const halfB = Math.round((fCand / 2) / binHz);
+      let localMax = -999, localIdx = halfB;
+      for (let b = Math.max(2, halfB - 3); b <= Math.min(nBins - 2, halfB + 3); b++) {
+        if (normDb[b] > localMax) { localMax = normDb[b]; localIdx = b; }
+      }
+      if (localMax > bestVal - 16) {
+        fCand = localIdx * binHz;
+      }
+    }
+    fundamentalHz = fCand;
+    harmonics.push({ n: 1, freq: fundamentalHz, relDb: normDb[Math.min(nBins - 1, Math.round(fundamentalHz / binHz))] });
+
+    // Zoek boventonen 2f .. 10f
+    for (let k = 2; k <= 10; k++) {
+      const targetF = fundamentalHz * k;
+      if (targetF > nyquist - 50) break;
+      const tolBins = Math.max(2, Math.round((targetF * 0.025) / binHz));
+      const centerB = Math.round(targetF / binHz);
+      let pkB = -1, pkDb = -999;
+      for (let b = Math.max(2, centerB - tolBins); b <= Math.min(nBins - 2, centerB + tolBins); b++) {
+        if (normDb[b] > pkDb) { pkDb = normDb[b]; pkB = b; }
+      }
+      if (pkB > 0 && pkDb > -52) {
+        // Vergelijk met directe omgeving om echte piek te onderscheiden van ruisvloer
+        const lRef = normDb[Math.max(1, pkB - Math.max(4, tolBins + 2))];
+        const rRef = normDb[Math.min(nBins - 1, pkB + Math.max(4, tolBins + 2))];
+        const floorRef = Math.min(lRef, rRef);
+        if (pkDb - floorRef >= 5.5) {
+          harmonics.push({ n: k, freq: pkB * binHz, relDb: pkDb });
+        }
+      }
+    }
+  }
+
+  // Meet bovenste boventoon-bereik (waar blijft energie boven -56 dB?)
+  let highestActiveHz = 0;
+  const bandStepHz = 500;
+  let energy14k = -90, energy18k = -90;
+  for (let f = 1000; f < Math.min(nyquist - 250, 24000); f += bandStepHz) {
+    const b0 = Math.max(2, Math.floor(f / binHz));
+    const b1 = Math.min(nBins - 1, Math.floor((f + bandStepHz) / binHz));
+    let sum = 0, cnt = 0;
+    for (let b = b0; b <= b1; b++) { sum += normDb[b]; cnt++; }
+    const avg = cnt ? sum / cnt : -90;
+    if (avg > -56) highestActiveHz = f + bandStepHz * 0.5;
+    if (f >= 13500 && f <= 14500) energy14k = avg;
+    if (f >= 17500 && f <= 18500) energy18k = avg;
+  }
+  const likelyMp3Cut = highestActiveHz >= 14000 && highestActiveHz <= 17200 && (energy14k - energy18k) > 15;
+
+  return { normDb, binHz, nyquist, hasSignal, fundamentalHz, harmonics, highestActiveHz, likelyMp3Cut };
+}
+
+function renderHarmonicsSpectrum(dataArr, sampleRate, isDbArray, route) {
+  if (!harmCtx || !harmCanvas) return;
+  const W = harmCanvas.width, H = harmCanvas.height;
+  harmCtx.fillStyle = '#060a12';
+  harmCtx.fillRect(0, 0, W, H);
+
+  const g = drawHarmonicsGrid(sampleRate);
+  const info = analyzeHarmonicsFromSpectrum(dataArr, sampleRate, isDbArray);
+  if (!info || !info.hasSignal) {
+    const fEl = document.getElementById('harmFundVal');
+    const rEl = document.getElementById('harmRangeVal');
+    if (fEl) { fEl.textContent = T('harm_fund_none'); fEl.className = 'harm-metric-val'; }
+    if (rEl) { rEl.textContent = '—'; rEl.className = 'harm-metric-val'; }
+    return;
+  }
+
+  // Teken logaritmisch boventonen-spectrum
+  const strokeCol = isDbArray ? '#38bdf8' : (route === 'convert' ? '#60a5fa' : '#34d399');
+  const fillGrad = harmCtx.createLinearGradient(0, g.padT, 0, g.padT + g.plotH);
+  fillGrad.addColorStop(0, isDbArray ? 'rgba(56, 189, 248, 0.36)' : 'rgba(16, 185, 129, 0.34)');
+  fillGrad.addColorStop(1, 'rgba(6, 10, 18, 0.02)');
+
+  const pts = [];
+  for (let px = 0; px <= g.plotW; px += 2) {
+    const t0 = px / g.plotW;
+    const t1 = Math.min(1, (px + 2) / g.plotW);
+    const f0 = g.minFreq * Math.pow(g.maxFreq / g.minFreq, t0);
+    const f1 = g.minFreq * Math.pow(g.maxFreq / g.minFreq, t1);
+    const b0 = Math.max(1, Math.floor(f0 / info.binHz));
+    const b1 = Math.min(info.normDb.length - 1, Math.max(b0, Math.ceil(f1 / info.binHz)));
+    let maxV = -80;
+    for (let b = b0; b <= b1; b++) if (info.normDb[b] > maxV) maxV = info.normDb[b];
+    const clamped = Math.max(-80, Math.min(0, maxV));
+    const x = g.padL + px;
+    const y = g.padT + ((0 - clamped) / 80) * g.plotH;
+    pts.push([x, y]);
+  }
+
+  if (pts.length > 1) {
+    harmCtx.beginPath();
+    harmCtx.moveTo(pts[0][0], g.padT + g.plotH);
+    for (const [x, y] of pts) harmCtx.lineTo(x, y);
+    harmCtx.lineTo(pts[pts.length - 1][0], g.padT + g.plotH);
+    harmCtx.closePath();
+    harmCtx.fillStyle = fillGrad;
+    harmCtx.fill();
+
+    harmCtx.beginPath();
+    for (let i = 0; i < pts.length; i++) {
+      if (i === 0) harmCtx.moveTo(pts[i][0], pts[i][1]);
+      else harmCtx.lineTo(pts[i][0], pts[i][1]);
+    }
+    harmCtx.strokeStyle = strokeCol;
+    harmCtx.lineWidth = 1.8;
+    harmCtx.stroke();
+  }
+
+  // Markeer gedetecteerde grondtoon (f1) en boventonen (2f, 3f, 4f...)
+  if (info.harmonics.length > 0) {
+    info.harmonics.forEach((h) => {
+      if (h.freq < g.minFreq || h.freq > g.maxFreq) return;
+      const x = g.fToX(h.freq);
+      const y = g.padT + ((0 - Math.max(-80, Math.min(0, h.relDb))) / 80) * g.plotH;
+      harmCtx.save();
+      harmCtx.setLineDash([2, 3]);
+      harmCtx.strokeStyle = h.n === 1 ? 'rgba(251, 191, 36, 0.85)' : 'rgba(253, 224, 71, 0.55)';
+      harmCtx.lineWidth = h.n === 1 ? 1.5 : 1;
+      harmCtx.beginPath();
+      harmCtx.moveTo(x, y);
+      harmCtx.lineTo(x, g.padT + g.plotH);
+      harmCtx.stroke();
+      harmCtx.restore();
+
+      harmCtx.fillStyle = h.n === 1 ? '#fbbf24' : '#fde68a';
+      harmCtx.beginPath();
+      harmCtx.arc(x, y, h.n === 1 ? 3.5 : 2.5, 0, Math.PI * 2);
+      harmCtx.fill();
+
+      harmCtx.font = 'bold 9.5px sans-serif';
+      harmCtx.textAlign = 'center';
+      harmCtx.fillText(h.n === 1 ? 'f1' : `${h.n}f`, x, Math.max(g.padT + 10, y - 5));
+      harmCtx.textAlign = 'left';
+    });
+  }
+
+  // Update 3 duidelijke info-vakjes onder het schermpje
+  const fEl = document.getElementById('harmFundVal');
+  const rEl = document.getElementById('harmRangeVal');
+  const tEl = document.getElementById('harmTechVal');
+
+  if (fEl) {
+    if (info.fundamentalHz > 0) {
+      const overtoneCount = Math.max(0, info.harmonics.length - 1);
+      fEl.textContent = overtoneCount > 0
+        ? T('harm_fund_res', { f: info.fundamentalHz.toFixed(1), n: overtoneCount })
+        : T('harm_fund_single', { f: info.fundamentalHz.toFixed(1) });
+      fEl.className = 'harm-metric-val good';
+    } else {
+      fEl.textContent = T('harm_fund_none');
+      fEl.className = 'harm-metric-val';
+    }
+  }
+  if (rEl) {
+    const khz = (Math.max(1000, info.highestActiveHz) / 1000).toFixed(1);
+    if (info.highestActiveHz >= 17500) {
+      rEl.textContent = T('harm_range_full', { khz });
+      rEl.className = 'harm-metric-val good';
+    } else if (info.likelyMp3Cut) {
+      rEl.textContent = T('harm_range_cut', { khz });
+      rEl.className = 'harm-metric-val warn';
+    } else {
+      rEl.textContent = T('harm_range_mid', { khz });
+      rEl.className = 'harm-metric-val';
+    }
+  }
+  if (tEl) {
+    const srKhz = (sampleRate / 1000).toFixed(1);
+    if (isDbArray) {
+      const chLbl = micActualChannels >= 2 ? 'Stereo' : 'Mono';
+      tEl.textContent = T('harm_tech_mic', { sr: srKhz, ch: chLbl });
+      tEl.className = 'harm-metric-val good';
+    } else {
+      tEl.textContent = T('harm_tech_track', { sr: srKhz });
+      tEl.className = 'harm-metric-val';
+    }
+  }
+}
+
+async function startLiveMic() {
+  showRecError('');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showRecError(T('rec_err_https'));
+    harmMode = 'track';
+    updateHarmStatusUI();
+    return false;
+  }
+  try {
+    // Vraag ruwe audio aan met ALLE spraakfilters expliciet UIT
+    let stream = null;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+          channelCount: { ideal: 2 },
+          sampleRate: { ideal: 96000 },
+          sampleSize: { ideal: 24 }
+        }
+      });
+    } catch (e1) {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+        });
+      } catch (e2) {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      }
+    }
+
+    micStream = stream;
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    const trackSettings = (stream.getAudioTracks()[0] && stream.getAudioTracks()[0].getSettings)
+      ? stream.getAudioTracks()[0].getSettings() : {};
+    const wantedSr = trackSettings.sampleRate || undefined;
+    try {
+      micAudioCtx = wantedSr
+        ? new AudioContextClass({ sampleRate: wantedSr, latencyHint: 'interactive' })
+        : new AudioContextClass({ latencyHint: 'interactive' });
+    } catch (e) {
+      micAudioCtx = new AudioContextClass();
+    }
+    if (micAudioCtx.state === 'suspended') await micAudioCtx.resume().catch(() => {});
+
+    micActualSampleRate = micAudioCtx.sampleRate || 48000;
+    micSourceNode = micAudioCtx.createMediaStreamSource(stream);
+    micActualChannels = Math.min(2, Math.max(1, trackSettings.channelCount || micSourceNode.channelCount || 1));
+
+    micAnalyser = micAudioCtx.createAnalyser();
+    micAnalyser.fftSize = 8192;
+    micAnalyser.smoothingTimeConstant = 0.72;
+    micSourceNode.connect(micAnalyser);
+
+    // Koppel ruwe PCM-opvang (AudioWorklet met automatische ScriptProcessor fallback)
+    micSilentGain = micAudioCtx.createGain();
+    micSilentGain.gain.value = 0;
+
+    const handleRawBlock = (channelBlocks) => {
+      if (!channelBlocks || !channelBlocks.length) return;
+      const ch0 = channelBlocks[0];
+      let blockPeak = 0;
+      for (let ch = 0; ch < channelBlocks.length; ch++) {
+        const buf = channelBlocks[ch];
+        for (let i = 0; i < buf.length; i++) {
+          const a = Math.abs(buf[i]);
+          if (a > blockPeak) blockPeak = a;
+          if (isPureRecording && a >= 0.995) recClipCount++;
+        }
+      }
+      updateRecMeterVisual(blockPeak);
+      if (isPureRecording) {
+        if (blockPeak > recPeakAbs) recPeakAbs = blockPeak;
+        const copy = channelBlocks.map((b) => new Float32Array(b));
+        recChunks.push(copy);
+        recTotalFrames += ch0.length;
+        // Veiligheidslimiet (~240 MB om telefoongeheugen te beschermen)
+        if (recTotalFrames * micActualChannels * 3 > 240 * 1024 * 1024) {
+          stopPureRecording();
+        }
+      }
+    };
+
+    let workletOk = false;
+    if (micAudioCtx.audioWorklet && typeof Blob !== 'undefined') {
+      try {
+        const workletCode = `
+          class PurePcmCapture extends AudioWorkletProcessor {
+            process(inputs) {
+              const input = inputs[0];
+              if (input && input.length > 0 && input[0].length > 0) {
+                const chans = [];
+                for (let c = 0; c < Math.min(2, input.length); c++) chans.push(new Float32Array(input[c]));
+                this.port.postMessage(chans);
+              }
+              return true;
+            }
+          }
+          registerProcessor('pure-pcm-capture', PurePcmCapture);
+        `;
+        micWorkletUrl = URL.createObjectURL(new Blob([workletCode], { type: 'application/javascript' }));
+        await micAudioCtx.audioWorklet.addModule(micWorkletUrl);
+        micCaptureNode = new AudioWorkletNode(micAudioCtx, 'pure-pcm-capture', {
+          numberOfInputs: 1, numberOfOutputs: 1, channelCount: micActualChannels
+        });
+        micCaptureNode.port.onmessage = (ev) => handleRawBlock(ev.data);
+        micSourceNode.connect(micCaptureNode);
+        micCaptureNode.connect(micSilentGain);
+        micSilentGain.connect(micAudioCtx.destination);
+        workletOk = true;
+      } catch (ew) {
+        workletOk = false;
+      }
+    }
+    if (!workletOk && typeof micAudioCtx.createScriptProcessor === 'function') {
+      micCaptureNode = micAudioCtx.createScriptProcessor(4096, micActualChannels, micActualChannels);
+      micCaptureNode.onaudioprocess = (ev) => {
+        const chans = [];
+        for (let c = 0; c < Math.min(micActualChannels, ev.inputBuffer.numberOfChannels); c++) {
+          chans.push(ev.inputBuffer.getChannelData(c));
+        }
+        handleRawBlock(chans);
+      };
+      micSourceNode.connect(micCaptureNode);
+      micCaptureNode.connect(micSilentGain);
+      micSilentGain.connect(micAudioCtx.destination);
+    }
+
+    harmMode = 'mic';
+    updateHarmStatusUI();
+    startMicHarmonicsLoop();
+    return true;
+  } catch (err) {
+    const name = (err && err.name) || '';
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+      showRecError(T('rec_err_denied'));
+    } else if (location.protocol === 'file:') {
+      showRecError(T('rec_err_https'));
+    } else {
+      showRecError(T('rec_err_generic', { err: name || String(err) }));
+    }
+    stopLiveMic();
+    return false;
+  }
+}
+
+function stopLiveMic() {
+  if (isPureRecording) stopPureRecording();
+  if (micRafId) { cancelAnimationFrame(micRafId); micRafId = null; }
+  try { if (micCaptureNode) micCaptureNode.disconnect(); } catch (e) {}
+  try { if (micAnalyser) micAnalyser.disconnect(); } catch (e) {}
+  try { if (micSourceNode) micSourceNode.disconnect(); } catch (e) {}
+  try { if (micSilentGain) micSilentGain.disconnect(); } catch (e) {}
+  if (micStream) {
+    try { micStream.getTracks().forEach((t) => t.stop()); } catch (e) {}
+    micStream = null;
+  }
+  if (micAudioCtx) {
+    const ctxRef = micAudioCtx;
+    micAudioCtx = null;
+    try { ctxRef.close(); } catch (e) {}
+  }
+  if (micWorkletUrl) {
+    try { URL.revokeObjectURL(micWorkletUrl); } catch (e) {}
+    micWorkletUrl = null;
+  }
+  micCaptureNode = micAnalyser = micSourceNode = micSilentGain = null;
+  updateRecMeterVisual(0, true);
+  harmMode = 'track';
+  updateHarmStatusUI();
+  if (lastTrackHarmData) {
+    renderHarmonicsSpectrum(lastTrackHarmData.power, lastTrackHarmData.sampleRate, false, lastTrackHarmData.route);
+  }
+}
+
+function toggleLiveMic() {
+  if (micStream) stopLiveMic();
+  else startLiveMic();
+}
+
+function startMicHarmonicsLoop() {
+  if (!micAnalyser) return;
+  const freqBins = new Float32Array(micAnalyser.frequencyBinCount);
+  let lastDraw = 0;
+  const tick = (ts) => {
+    if (!micAnalyser || !micStream) return;
+    if (ts - lastDraw >= 45) { // ~22 fps: vloeiend én heel licht voor telefoonaccu
+      lastDraw = ts;
+      micAnalyser.getFloatFrequencyData(freqBins);
+      if (harmMode === 'mic') {
+        renderHarmonicsSpectrum(freqBins, micActualSampleRate, true, 'direct');
+      }
+    }
+    micRafId = requestAnimationFrame(tick);
+  };
+  micRafId = requestAnimationFrame(tick);
+}
+
+function updateRecMeterVisual(peakAbs, reset) {
+  const fill = document.getElementById('recMeterFill');
+  const pkEl = document.getElementById('recMeterPeak');
+  const lbl = document.getElementById('recPeakLabel');
+  if (reset) {
+    recPeakHold = 0;
+    if (fill) fill.style.width = '0%';
+    if (pkEl) pkEl.style.left = '0%';
+    if (lbl) { lbl.textContent = '— dBFS'; lbl.style.color = '#cbd5e1'; }
+    return;
+  }
+  const now = performance.now();
+  if (peakAbs >= recPeakHold || now - recPeakHoldTime > 1200) {
+    recPeakHold = peakAbs;
+    recPeakHoldTime = now;
+  }
+  const db = peakAbs > 1e-6 ? 20 * Math.log10(peakAbs) : -60;
+  const holdDb = recPeakHold > 1e-6 ? 20 * Math.log10(recPeakHold) : -60;
+  const pct = Math.max(0, Math.min(100, ((db + 60) / 60) * 100));
+  const holdPct = Math.max(0, Math.min(100, ((holdDb + 60) / 60) * 100));
+  if (fill) fill.style.width = `${pct.toFixed(1)}%`;
+  if (pkEl) pkEl.style.left = `${holdPct.toFixed(1)}%`;
+  if (lbl) {
+    const isClip = holdDb >= -0.3;
+    lbl.textContent = `${holdDb.toFixed(1)} dBFS${isClip ? ' • CLIP!' : ''}`;
+    lbl.style.color = isClip ? '#fca5a5' : (holdDb > -6 ? '#fde68a' : '#6ee7b7');
+  }
+}
+
+async function togglePureRecording() {
+  if (isPureRecording) {
+    stopPureRecording();
+    return;
+  }
+  // Pauzeer eventuele muziek tijdens opname om rondzingen te voorkomen
+  if (player && !player.paused) player.pause();
+  stopTestTone();
+
+  if (!micStream) {
+    const ok = await startLiveMic();
+    if (!ok) return;
+  }
+  recChunks = [];
+  recTotalFrames = 0;
+  recPeakAbs = 0;
+  recClipCount = 0;
+  recStartMs = Date.now();
+  isPureRecording = true;
+  const resBox = document.getElementById('recResultBox');
+  if (resBox) resBox.classList.remove('visible');
+  updateHarmStatusUI();
+  if (recTimerId) clearInterval(recTimerId);
+  recTimerId = setInterval(updateHarmStatusUI, 250);
+}
+
+function encodePurePcmWav(chunks, totalFrames, numChannels, sampleRate, bitsPerSample) {
+  const bytesPerSample = bitsPerSample === 24 ? 3 : 2;
+  const blockAlign = numChannels * bytesPerSample;
+  const dataSize = totalFrames * blockAlign;
+  const buffer = new ArrayBuffer(44 + dataSize);
+  const view = new DataView(buffer);
+  const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + dataSize, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true); // PCM uncompressed
+  view.setUint16(22, numChannels, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * blockAlign, true);
+  view.setUint16(32, blockAlign, true);
+  view.setUint16(34, bitsPerSample, true);
+  writeStr(36, 'data');
+  view.setUint32(40, dataSize, true);
+
+  let offset = 44;
+  for (let bIdx = 0; bIdx < chunks.length; bIdx++) {
+    const chArr = chunks[bIdx];
+    const frames = chArr[0].length;
+    for (let i = 0; i < frames; i++) {
+      for (let ch = 0; ch < numChannels; ch++) {
+        const src = chArr[Math.min(ch, chArr.length - 1)];
+        const sample = Math.max(-1, Math.min(1, src[i] || 0));
+        if (bitsPerSample === 24) {
+          let intVal = Math.round(sample * 8388607);
+          if (intVal < 0) intVal += 0x1000000;
+          view.setUint8(offset, intVal & 0xFF);
+          view.setUint8(offset + 1, (intVal >> 8) & 0xFF);
+          view.setUint8(offset + 2, (intVal >> 16) & 0xFF);
+          offset += 3;
+        } else {
+          view.setInt16(offset, Math.round(sample * 32767), true);
+          offset += 2;
+        }
+      }
+    }
+  }
+  return new Blob([buffer], { type: 'audio/wav' });
+}
+
+function stopPureRecording() {
+  if (!isPureRecording) return;
+  isPureRecording = false;
+  if (recTimerId) { clearInterval(recTimerId); recTimerId = null; }
+  updateHarmStatusUI();
+
+  if (recTotalFrames < 512) return;
+  const bits = Number((document.getElementById('recBitDepth') || {}).value || 24);
+  const channels = Math.min(micActualChannels, recChunks[0] ? recChunks[0].length : 1);
+  const wavBlob = encodePurePcmWav(recChunks, recTotalFrames, channels, micActualSampleRate, bits);
+  recChunks = []; // vrijgeven van tijdelijk geheugen
+
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}`;
+  const fileName = `432Hz_Pure_${stamp}_${bits}bit.wav`;
+  wavBlob.name = fileName;
+
+  if (lastRecording && lastRecording.url) {
+    try { URL.revokeObjectURL(lastRecording.url); } catch (e) {}
+  }
+  const url = URL.createObjectURL(wavBlob);
+  const durSec = recTotalFrames / micActualSampleRate;
+  const peakDb = recPeakAbs > 1e-6 ? (20 * Math.log10(recPeakAbs)).toFixed(1) : '-60.0';
+
+  lastRecording = {
+    blob: wavBlob,
+    url,
+    name: fileName,
+    durSec,
+    sr: micActualSampleRate,
+    bits,
+    channels,
+    peakDb,
+    clips: recClipCount
+  };
+
+  renderLastRecordingBox();
+}
+
+function renderLastRecordingBox() {
+  const resBox = document.getElementById('recResultBox');
+  const metaEl = document.getElementById('recResultMeta');
+  const dlLink = document.getElementById('recDownloadLink');
+  if (!lastRecording || !resBox || !metaEl) return;
+  const chLbl = lastRecording.channels >= 2 ? 'Stereo' : 'Mono';
+  const params = {
+    name: lastRecording.name,
+    dur: formatTime(lastRecording.durSec),
+    sr: (lastRecording.sr / 1000).toFixed(1),
+    bits: lastRecording.bits,
+    ch: chLbl,
+    peak: lastRecording.peakDb,
+    clips: lastRecording.clips
+  };
+  metaEl.innerHTML = lastRecording.clips > 0 ? T('rec_result_clip', params) : T('rec_result_ok', params);
+  if (dlLink) {
+    dlLink.href = lastRecording.url;
+    dlLink.download = lastRecording.name;
+  }
+  resBox.classList.add('visible');
+}
+
+function loadLastRecordingInPlayer() {
+  if (!lastRecording || !lastRecording.blob) return;
+  if (micStream) stopLiveMic();
+  const trackObj = {
+    name: lastRecording.name.replace(/\.wav$/i, ''),
+    url: URL.createObjectURL(lastRecording.blob),
+    url432Wav: undefined,
+    file: lastRecording.blob,
+    measuredResult: null
+  };
+  playlist.push(trackObj);
+  renderPlaylist();
+  loadTrack(playlist.length - 1, true);
+  showPlFeedback(T('rec_loaded_pl'));
+  const card = document.getElementById('audioCard');
+  if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function refreshHarmonicsLabels() {
+  updateHarmStatusUI();
+  renderLastRecordingBox();
+  if (harmMode === 'track') {
+    if (lastTrackHarmData) {
+      renderHarmonicsSpectrum(lastTrackHarmData.power, lastTrackHarmData.sampleRate, false, lastTrackHarmData.route);
+    } else {
+      drawEmptyHarmonicsCanvas();
+    }
+  }
+}
+
+// =========================================================================
+// MEERKLEURIG CYMATICS-SCHERM (WATER-CYMASCOOP & CHLADNI-ZAND)
+// =========================================================================
+const cymCanvas = document.getElementById('cymaticsCanvas');
+const cymCtx = cymCanvas ? cymCanvas.getContext('2d') : null;
+const CYM_SIZE = cymCanvas ? cymCanvas.width : 260;
+let cymStyle = 'sand'; // 'sand' (Chladni-Zand op plaat) | 'water' (Water-Cymascoop)
+let cymShape = 4; // 4 (4-kant klassiek!), 6 (6-kant), 8 (8-kant), 12 (12-kant), 0 (Rond)
+let cymPalette = 'natural'; // 'natural' (oorspronkelijk zand zonder kleur!) | 'prism' | 'gold' | 'aurora' | 'solar' | 'ocean'
+let cymRafId = null;
+let cymImgData = null;
+let cymR = null, cymTheta = null, cymEdge = null, cymInside = null;
+let cymPlateBg = null;
+let cymPolyAxesCos = [], cymPolyAxesSin = [], cymPolyHalfCos = [], cymPolyHalfSin = [];
+
+// Echte Chladni zandkorrel-simulatie op zwarte metalen trilplaat (7.500 korrels!)
+const SAND_COUNT = 7500;
+const sandX = new Float32Array(SAND_COUNT);
+const sandY = new Float32Array(SAND_COUNT);
+const sandTint = new Float32Array(SAND_COUNT);
+let sandDensity = null;
+let sandColorSum = null;
+
+// Vloeiend gedempte actuele visualisatie-parameters
+const cymState = {
+  freq: 432,
+  prevFreq: 432,
+  m: 2,
+  n: 5,
+  stability: 1.0,
+  isHold: false,
+  isSweepTrack: false,
+  bass: 0.45,
+  mid: 0.55,
+  high: 0.40,
+  energy: 0.55,
+  phase: 0
+};
+
+const CYM_PALETTES = {
+  natural: [[196, 189, 170], [220, 214, 196], [236, 232, 218], [248, 245, 236], [255, 253, 247]],
+  prism:   [[14, 24, 72],    [6, 182, 212],   [16, 185, 129],  [250, 204, 21],  [236, 72, 153]],
+  gold:    [[8, 22, 34],     [5, 150, 105],   [20, 184, 166],  [245, 158, 11],  [254, 243, 199]],
+  aurora:  [[18, 12, 52],    [124, 58, 237],  [6, 182, 212],   [56, 189, 248],  [244, 114, 182]],
+  solar:   [[36, 8, 14],     [220, 38, 38],   [249, 115, 22],  [251, 191, 36],  [254, 249, 195]],
+  ocean:   [[5, 14, 38],     [29, 78, 216],   [6, 182, 212],   [103, 232, 249], [240, 249, 255]]
+};
+
+function rebuildPolygonAxes(sides) {
+  cymPolyAxesCos = []; cymPolyAxesSin = [];
+  cymPolyHalfCos = []; cymPolyHalfSin = [];
+  const k = sides >= 6 ? sides : 8;
+  const halfK = Math.max(3, Math.floor(k / 2));
+  for (let j = 0; j < halfK; j++) {
+    const a = (j * Math.PI) / halfK;
+    cymPolyAxesCos.push(Math.cos(a));
+    cymPolyAxesSin.push(Math.sin(a));
+    const ah = a + Math.PI / k;
+    cymPolyHalfCos.push(Math.cos(ah));
+    cymPolyHalfSin.push(Math.sin(ah));
+  }
+}
+
+// Afstand tot rand van de gekozen plaatvorm: <= 1.0 betekent binnen de plaat
+function plateNormDist(x, y, sides) {
+  if (sides === 4) {
+    return Math.max(Math.abs(x), Math.abs(y)) / 0.92;
+  }
+  if (sides === 0) {
+    return Math.sqrt(x * x + y * y) / 0.94;
+  }
+  // Regelmatige 6-, 8- of 12-hoek (apothem = 0.91)
+  const apothem = 0.91;
+  let maxProj = 0;
+  for (let j = 0; j < cymPolyAxesCos.length; j++) {
+    const proj = Math.abs(x * cymPolyAxesCos[j] + y * cymPolyAxesSin[j]);
+    if (proj > maxProj) maxProj = proj;
+  }
+  return maxProj / apothem;
+}
+
+function chladniPlateWave(x, y, m, n, sides) {
+  const PI = Math.PI;
+  if (sides === 4) {
+    // Oorspronkelijke klassieke Ernst Chladni vierkante plaatvergelijking!
+    // cos(n*pi*x)*cos(m*pi*y) - cos(m*pi*x)*cos(n*pi*y) (en + bij even m+n voor extra klassieke ster-vormen)
+    const sx = x / 0.92, sy = y / 0.92;
+    const mm = Math.max(1, m);
+    const nn = Math.abs(n - mm) < 0.35 ? mm + 1 : n;
+    const sign = ((Math.round(mm) + Math.round(nn)) % 2 === 0) ? 1.0 : -1.0;
+    return 0.5 * (Math.cos(nn * PI * sx) * Math.cos(mm * PI * sy) + sign * Math.cos(mm * PI * sx) * Math.cos(nn * PI * sy));
+  }
+  if (sides === 6 || sides === 8 || sides === 12) {
+    // Echte 6-, 8- of 12-hoekige Chladni-plaat (staande golven langs alle symmetrie-assen!)
+    const k1 = (1.1 + n * 0.55) * PI;
+    const k2 = (0.75 + m * 0.62) * PI;
+    let sum1 = 0, sum2 = 0;
+    const cnt = cymPolyAxesCos.length;
+    for (let j = 0; j < cnt; j++) {
+      const p1 = x * cymPolyAxesCos[j] + y * cymPolyAxesSin[j];
+      const p2 = x * cymPolyHalfCos[j] + y * cymPolyHalfSin[j];
+      sum1 += Math.cos(k1 * p1);
+      sum2 += Math.cos(k2 * p2);
+    }
+    return (sum1 - 0.62 * sum2) / cnt;
+  }
+  // Ronde Chladni-plaat (sides === 0)
+  const r = Math.sqrt(x * x + y * y) / 0.94;
+  const th = Math.atan2(y, x);
+  const angM = Math.max(2, Math.round(m + 2));
+  const radN = Math.max(1.8, n * 0.85);
+  const w1 = Math.sin(radN * PI * r) * Math.cos(angM * th);
+  const w2 = Math.cos((radN * 0.72 + 0.5) * PI * r) * Math.cos(Math.max(1, Math.round(angM * 0.5)) * th);
+  return w1 - 0.45 * w2;
+}
+
+function resetSandParticles() {
+  for (let i = 0; i < SAND_COUNT; i++) {
+    let x = 0, y = 0;
+    for (let tries = 0; tries < 12; tries++) {
+      x = (Math.random() * 2 - 1) * 0.92;
+      y = (Math.random() * 2 - 1) * 0.92;
+      if (plateNormDist(x, y, cymShape) <= 0.985) break;
+    }
+    sandX[i] = x;
+    sandY[i] = y;
+    sandTint[i] = 0.74 + Math.random() * 0.42;
+  }
+}
+
+function stepChladniSand(m, n, stability, energy, subSteps) {
+  const steps = Math.max(1, subSteps || 2);
+  const chaos = Math.max(0, 1.0 - stability);
+  const baseKick = (0.044 + energy * 0.032) * (0.45 + 0.55 * stability);
+  const chaosKick = chaos * 0.115;
+  const sides = cymShape;
+
+  for (let s = 0; s < steps; s++) {
+    for (let i = 0; i < SAND_COUNT; i++) {
+      let x = sandX[i];
+      let y = sandY[i];
+      const z = Math.abs(chladniPlateWave(x, y, m, n, sides));
+
+      if (chaos > 0.35) {
+        // Buiten resonantie: onrustige plaat -> zandkorrels dansen los
+        const j = chaosKick * (0.45 + z * 1.45);
+        x += (Math.random() - 0.5) * j;
+        y += (Math.random() - 0.5) * j;
+      } else {
+        // In/nabij stabiele geometrische vorm: korrels stuiteren weg van buiken en rusten op knooplijnen
+        const jump = z * baseKick + 0.0014 * (1.12 - stability * 0.85);
+        if (z > 0.011) {
+          const nx = x + (Math.random() - 0.5) * jump * 2.1;
+          const ny = y + (Math.random() - 0.5) * jump * 2.1;
+          if (plateNormDist(nx, ny, sides) <= 0.985) {
+            const nz = Math.abs(chladniPlateWave(nx, ny, m, n, sides));
+            if (nz < z || Math.random() < 0.22) {
+              x = nx;
+              y = ny;
+            }
+          }
+        } else {
+          // Korrel ligt stil op de knooplijn met heel subtiele korrel-trilling
+          x += (Math.random() - 0.5) * 0.0020;
+          y += (Math.random() - 0.5) * 0.0020;
+        }
+      }
+
+      // Houd zandkorrels netjes binnen de rand van de 4-, 6-, 8-, 12-kantige of ronde plaat
+      const nd = plateNormDist(x, y, sides);
+      if (nd > 0.985) {
+        const pull = 0.96 / nd;
+        x *= pull;
+        y *= pull;
+      }
+      sandX[i] = x;
+      sandY[i] = y;
+    }
+  }
+}
+
+function rebuildPlateBackdrop() {
+  if (!cymCtx || !cymCanvas) return;
+  const S = CYM_SIZE;
+  const half = S / 2;
+  const sides = cymShape;
+  rebuildPolygonAxes(sides);
+
+  for (let y = 0; y < S; y++) {
+    const dy = (y - half + 0.5) / half;
+    for (let x = 0; x < S; x++) {
+      const dx = (x - half + 0.5) / half;
+      const idx = y * S + x;
+      const pIdx = idx << 2;
+      const r = Math.sqrt(dx * dx + dy * dy);
+      const nd = plateNormDist(dx, dy, sides);
+      if (nd > 1.0) {
+        cymInside[idx] = 0;
+        cymR[idx] = -1;
+        cymEdge[idx] = 0;
+        // Buitenkant rondom de metalen plaat (donkere werkbank-achtergrond)
+        cymPlateBg[pIdx] = 5; cymPlateBg[pIdx + 1] = 7; cymPlateBg[pIdx + 2] = 11; cymPlateBg[pIdx + 3] = 255;
+      } else {
+        cymInside[idx] = 1;
+        cymR[idx] = r;
+        cymTheta[idx] = Math.atan2(dy, dx);
+        cymEdge[idx] = nd > 0.95 ? Math.max(0.25, (1.0 - nd) / 0.05) : 1.0;
+        // Oorspronkelijke mat-zwarte stalen Chladni-trilplaat met subtiele stalen rand & middenboutje
+        const sheen = 1.0 - r * 0.30 + 0.025 * Math.sin((dx + dy) * 70);
+        const isRim = nd > 0.972;
+        const isCenterBolt = r < 0.028;
+        const baseR = isCenterBolt ? 58 : (isRim ? 42 : (13 * sheen));
+        const baseG = isCenterBolt ? 60 : (isRim ? 44 : (14 * sheen));
+        const baseB = isCenterBolt ? 64 : (isRim ? 48 : (16 * sheen));
+        cymPlateBg[pIdx] = baseR | 0;
+        cymPlateBg[pIdx + 1] = baseG | 0;
+        cymPlateBg[pIdx + 2] = baseB | 0;
+        cymPlateBg[pIdx + 3] = 255;
+      }
+    }
+  }
+}
+
+function initCymaticsGrid() {
+  if (!cymCtx || !cymCanvas) return;
+  const S = CYM_SIZE;
+  cymR = new Float32Array(S * S);
+  cymTheta = new Float32Array(S * S);
+  cymEdge = new Float32Array(S * S);
+  cymInside = new Uint8Array(S * S);
+  sandDensity = new Float32Array(S * S);
+  sandColorSum = new Float32Array(S * S);
+  cymImgData = cymCtx.createImageData(S, S);
+  cymPlateBg = new Uint8ClampedArray(S * S * 4);
+
+  rebuildPlateBackdrop();
+  resetSandParticles();
+  // Laat het natuurzand bij opstart direct in de klassieke 432 Hz vierkante Chladni-vorm (2, 5) zakken!
+  stepChladniSand(2, 5, 1.0, 0.75, 55);
+}
+
+function setCymaticsShape(sides) {
+  const valid = [4, 6, 8, 12, 0];
+  cymShape = valid.includes(Number(sides)) ? Number(sides) : 4;
+  document.querySelectorAll('#cymShapeRow .cym-shape-btn').forEach((btn) => {
+    btn.classList.toggle('active', Number(btn.getAttribute('data-shape')) === cymShape);
+  });
+  rebuildPlateBackdrop();
+  resetSandParticles();
+  stepChladniSand(Math.max(1, Math.round(cymState.m)), Math.max(2, Math.round(cymState.n)), 1.0, 0.75, 45);
+  drawCymaticsFrame(true);
+}
+
+function sampleCymPalette(stops, t) {
+  const ct = ((t % 1) + 1) % 1;
+  const scaled = ct * (stops.length - 1);
+  const i0 = Math.floor(scaled);
+  const i1 = Math.min(stops.length - 1, i0 + 1);
+  const f = scaled - i0;
+  const a = stops[i0], b = stops[i1];
+  return [
+    a[0] + (b[0] - a[0]) * f,
+    a[1] + (b[1] - a[1]) * f,
+    a[2] + (b[2] - a[2]) * f
+  ];
+}
+
+function setCymaticsStyle(style) {
+  cymStyle = style === 'sand' ? 'sand' : 'water';
+  const wBtn = document.getElementById('cymStyleWater');
+  const sBtn = document.getElementById('cymStyleSand');
+  if (wBtn) wBtn.classList.toggle('active', cymStyle === 'water');
+  if (sBtn) sBtn.classList.toggle('active', cymStyle === 'sand');
+  drawCymaticsFrame(true);
+}
+
+function setCymaticsPalette(pal) {
+  if (!CYM_PALETTES[pal]) return;
+  cymPalette = pal;
+  document.querySelectorAll('#cymPaletteRow .cym-pal-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.getAttribute('data-pal') === pal);
+  });
+  const wrap = document.getElementById('cymDishWrap');
+  if (wrap) wrap.classList.toggle('has-color', pal !== 'natural');
+  drawCymaticsFrame(true);
+}
+
+function toggleCymaticsFullscreen() {
+  const stage = document.getElementById('cymStage');
+  if (!stage) return;
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  } else if (stage.requestFullscreen) {
+    stage.requestFullscreen().catch(() => {});
+  } else if (stage.webkitRequestFullscreen) {
+    try { stage.webkitRequestFullscreen(); } catch (e) {}
+  }
+}
+
+async function playCymaticsDemo(demoId) {
+  // Zoek de Cymatics-testtrack in de afspeellijst of voeg hem toe
+  let idx = playlist.findIndex((t) => t.demoId === demoId);
+  if (idx < 0) {
+    const def = DEFAULT_DEMO_TRACKS.find((d) => d.demoId === demoId);
+    if (!def) return;
+    playlist.push({
+      name: def.name,
+      demoId: def.demoId,
+      demoFile: def.demoFile,
+      isDemo: true,
+      url: null,
+      url432Wav: undefined,
+      file: null,
+      measuredResult: null
+    });
+    idx = playlist.length - 1;
+    renderPlaylist();
+  }
+  await loadTrack(idx, true);
+  ensureCymaticsLoopRunning();
+}
+
+// Lichtgewicht Cymatics-tijdlijn voor Direct 1:1 weergave (zonder ooit het afspelen aan te raken!)
+async function buildCymaticsTimelineForTrack(track) {
+  if (!track || !track.file || track.cymTimeline) return;
+  const file = track.file;
+  const nameLower = (file.name || '').toLowerCase();
+  const isWav = nameLower.endsWith('.wav') || file.type === 'audio/wav' || file.type === 'audio/x-wav';
+  if (!isWav) return; // Niet-WAV gebruikt automatisch avgPower of live eqCymAnalyser
+
+  try {
+    const headerBuf = await file.slice(0, Math.min(file.size, 65536)).arrayBuffer();
+    const dv = new DataView(headerBuf);
+    if (headerBuf.byteLength < 44) return;
+    let offset = 12, audioFormat = 0, numCh = 0, sr = 0, bps = 0, dataOff = -1, dataSz = 0;
+    while (offset + 8 <= headerBuf.byteLength) {
+      const id = String.fromCharCode(dv.getUint8(offset), dv.getUint8(offset + 1), dv.getUint8(offset + 2), dv.getUint8(offset + 3));
+      const sz = dv.getUint32(offset + 4, true);
+      if (id === 'fmt ' && offset + 24 <= headerBuf.byteLength) {
+        audioFormat = dv.getUint16(offset + 8, true);
+        numCh = dv.getUint16(offset + 10, true);
+        sr = dv.getUint32(offset + 12, true);
+        bps = dv.getUint16(offset + 22, true);
+      } else if (id === 'data') {
+        dataOff = offset + 8;
+        dataSz = Math.min(sz, Math.max(0, file.size - dataOff));
+        break;
+      }
+      offset += 8 + sz + (sz % 2);
+    }
+    if (dataOff < 0 || !sr || !numCh || (audioFormat !== 1 && audioFormat !== 3)) return;
+    const bytesPerS = bps / 8;
+    const blockAlign = numCh * bytesPerS;
+    const totalFrames = Math.floor(dataSz / blockAlign);
+    const durSec = totalFrames / sr;
+    const winN = 2048;
+    if (totalFrames < winN) return;
+
+    const stepSec = Math.max(0.28, durSec / 65);
+    const slices = [];
+    const re = new Float32Array(winN), im = new Float32Array(winN);
+    const hann = new Float32Array(winN);
+    for (let i = 0; i < winN; i++) hann[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (winN - 1)));
+    const binHz = sr / winN;
+
+    for (let t = 0; t < Math.min(durSec - 0.05, 90); t += stepSec) {
+      const sf = Math.min(totalFrames - winN, Math.floor(t * sr));
+      const raw = await file.slice(dataOff + sf * blockAlign, dataOff + (sf + winN) * blockAlign).arrayBuffer();
+      const pv = new DataView(raw);
+      let sumSq = 0;
+      for (let i = 0; i < winN; i++) {
+        const pos = i * blockAlign;
+        let v = 0;
+        if (bps === 16) v = pv.getInt16(pos, true) / 32768.0;
+        else if (bps === 24) {
+          let s = (pv.getUint8(pos + 2) << 16) | (pv.getUint8(pos + 1) << 8) | pv.getUint8(pos);
+          if (s & 0x800000) s |= 0xFF000000;
+          v = s / 8388608.0;
+        } else if (bps === 32 && audioFormat === 3) v = pv.getFloat32(pos, true);
+        sumSq += v * v;
+        re[i] = v * hann[i];
+        im[i] = 0;
+      }
+      fftRadix2(re, im);
+      let maxP = 1e-14, maxB = 4;
+      let bassP = 0, midP = 0, highP = 0;
+      const halfN = winN >> 1;
+      for (let b = 2; b < halfN; b++) {
+        const p = re[b] * re[b] + im[b] * im[b];
+        const f = b * binHz;
+        if (f >= 60 && f <= 2000 && p > maxP) { maxP = p; maxB = b; }
+        if (f < 250) bassP += p;
+        else if (f < 1800) midP += p;
+        else if (f < 16000) highP += p;
+      }
+      const tot = Math.max(1e-12, bassP + midP + highP);
+      const rms = Math.sqrt(sumSq / winN);
+      slices.push({
+        t,
+        freq: maxB * binHz,
+        bass: Math.min(1, Math.pow(bassP / tot, 0.55)),
+        mid: Math.min(1, Math.pow(midP / tot, 0.55)),
+        high: Math.min(1, Math.pow(highP / tot, 0.55)),
+        energy: Math.min(1, rms * 3.2)
+      });
+    }
+    track.cymTimeline = slices;
+  } catch (e) {}
+}
+
+function extractCymaticsInput() {
+  // 1. Live microfoon
+  if (micAnalyser && micStream) {
+    const bins = new Float32Array(micAnalyser.frequencyBinCount);
+    micAnalyser.getFloatFrequencyData(bins);
+    const sr = micActualSampleRate || 48000;
+    const binHz = (sr / 2) / bins.length;
+    let bestDb = -90, bestF = 432;
+    let bSum = 0, mSum = 0, hSum = 0, bCnt = 0, mCnt = 0, hCnt = 0;
+    for (let i = 2; i < bins.length; i++) {
+      const f = i * binHz;
+      const db = isFinite(bins[i]) ? bins[i] : -120;
+      const lin = Math.max(0, (db + 85) / 70);
+      if (f >= 60 && f <= 2000 && db > bestDb) { bestDb = db; bestF = f; }
+      if (f < 250) { bSum += lin; bCnt++; }
+      else if (f < 1800) { mSum += lin; mCnt++; }
+      else if (f < 16000) { hSum += lin; hCnt++; }
+    }
+    const en = Math.max(0.08, Math.min(1, (bestDb + 72) / 52));
+    return {
+      active: true,
+      source: 'mic',
+      freq: bestDb > -65 ? bestF : cymState.freq,
+      bass: Math.min(1, bCnt ? (bSum / bCnt) * 1.4 : 0.2),
+      mid: Math.min(1, mCnt ? (mSum / mCnt) * 1.6 : 0.3),
+      high: Math.min(1, hCnt ? (hSum / hCnt) * 2.2 : 0.2),
+      energy: en
+    };
+  }
+
+  // 2. Ingebouwde 432/440 Hz Test-Generator
+  if (testOsc && testOsc._baseFreq) {
+    const f = activeRoute === 'convert' ? testOsc._baseFreq * RATIO_432 : testOsc._baseFreq;
+    return { active: true, source: 'live', freq: f, bass: 0.35, mid: 0.85, high: 0.25, energy: 0.85 };
+  }
+
+  // 3. Spelende muziek
+  const playing = player && !player.paused && !player.ended;
+  if (playing) {
+    const tr = currentTrackIndex >= 0 ? playlist[currentTrackIndex] : null;
+    const rateScale = activeRoute === 'convert' ? RATIO_432 : 1.0;
+
+    // 3-special: Exacte Chladni 20 Hz -> 2 kHz Zand-Sweep tijdlijn (milliseconde-nauwkeurig!)
+    if (tr && tr.demoId === 'chladniSweep') {
+      const curT = isFinite(player.currentTime) ? player.currentTime : 0;
+      const sw = chladniSweepStateAt(curT);
+      const effFreq = sw.freq * rateScale;
+      const hiNorm = Math.min(1, Math.max(0.12, (effFreq - 20) / 1800));
+      return {
+        active: true,
+        source: 'live',
+        isSweepTrack: true,
+        isHold: sw.isHold,
+        stability: sw.stability,
+        exactM: sw.m,
+        exactN: sw.n,
+        freq: effFreq,
+        bass: Math.max(0.15, 1.0 - hiNorm * 0.7),
+        mid: 0.75,
+        high: hiNorm,
+        energy: sw.isHold ? 0.92 : 0.80
+      };
+    }
+
+    // 3a. Live passive AnalyserNode wanneer EQ aan staat
+    if (window.eqCymAnalyser && eqAudioCtx) {
+      const bins = new Float32Array(window.eqCymAnalyser.frequencyBinCount);
+      window.eqCymAnalyser.getFloatFrequencyData(bins);
+      const sr = eqAudioCtx.sampleRate || 48000;
+      const binHz = (sr / 2) / bins.length;
+      let bestDb = -95, bestF = 432;
+      let bSum = 0, mSum = 0, hSum = 0, bCnt = 0, mCnt = 0, hCnt = 0;
+      for (let i = 2; i < bins.length; i++) {
+        const f = i * binHz;
+        const db = isFinite(bins[i]) ? bins[i] : -120;
+        const lin = Math.max(0, (db + 82) / 68);
+        if (f >= 60 && f <= 2000 && db > bestDb) { bestDb = db; bestF = f; }
+        if (f < 250) { bSum += lin; bCnt++; }
+        else if (f < 1800) { mSum += lin; mCnt++; }
+        else if (f < 16000) { hSum += lin; hCnt++; }
+      }
+      return {
+        active: true,
+        source: 'live',
+        freq: bestDb > -70 ? bestF : cymState.freq,
+        bass: Math.min(1, bCnt ? (bSum / bCnt) * 1.4 : 0.4),
+        mid: Math.min(1, mCnt ? (mSum / mCnt) * 1.5 : 0.5),
+        high: Math.min(1, hCnt ? (hSum / hCnt) * 2.1 : 0.4),
+        energy: Math.max(0.25, Math.min(1, (bestDb + 72) / 52))
+      };
+    }
+
+    // 3b. Direct 1:1 hardware-route: gebruik lichtgewicht tijd-gesynchroniseerde track-tijdlijn!
+    if (tr && tr.cymTimeline && tr.cymTimeline.length > 0) {
+      const curT = isFinite(player.currentTime) ? player.currentTime : 0;
+      const tl = tr.cymTimeline;
+      let s0 = tl[0], s1 = tl[0];
+      for (let i = 0; i < tl.length; i++) {
+        if (tl[i].t <= curT) { s0 = tl[i]; s1 = tl[Math.min(tl.length - 1, i + 1)]; }
+        else break;
+      }
+      const span = Math.max(0.01, s1.t - s0.t);
+      const alpha = Math.max(0, Math.min(1, (curT - s0.t) / span));
+      return {
+        active: true,
+        source: 'live',
+        freq: (s0.freq + (s1.freq - s0.freq) * alpha) * rateScale,
+        bass: s0.bass + (s1.bass - s0.bass) * alpha,
+        mid: s0.mid + (s1.mid - s0.mid) * alpha,
+        high: s0.high + (s1.high - s0.high) * alpha,
+        energy: Math.max(0.25, s0.energy + (s1.energy - s0.energy) * alpha)
+      };
+    }
+
+    // 3c. Fallback voor grote niet-WAV bestanden op Direct 1:1: gebruik opgeslagen spectrum
+    if (lastTrackHarmData && lastTrackHarmData.power) {
+      const info = analyzeHarmonicsFromSpectrum(lastTrackHarmData.power, lastTrackHarmData.sampleRate, false);
+      const f = ((info && info.fundamentalHz) ? info.fundamentalHz : 432) * rateScale;
+      const tNow = isFinite(player.currentTime) ? player.currentTime : 0;
+      const pulse = 0.65 + 0.30 * Math.sin(tNow * 2.2);
+      return {
+        active: true,
+        source: 'live',
+        freq: f,
+        bass: 0.45 + 0.25 * Math.sin(tNow * 1.1),
+        mid: 0.60,
+        high: (info && info.highestActiveHz > 14000) ? 0.68 : 0.38,
+        energy: pulse
+      };
+    }
+    return { active: true, source: 'live', freq: 432, bass: 0.5, mid: 0.6, high: 0.45, energy: 0.7 };
+  }
+
+  return { active: false, source: 'idle', freq: 432, bass: 0.4, mid: 0.5, high: 0.35, energy: 0.38 };
+}
+
+function drawCymaticsFrame(forceDraw) {
+  if (!cymCtx || !cymCanvas || !cymImgData) return;
+  const inp = extractCymaticsInput();
+  if (!inp.active && !forceDraw) return;
+
+  // Bereken stabiliteit (of gebruik de exacte sweep-stabiliteit van Track 01)
+  const prevF = cymState.freq;
+  const lerp = inp.isSweepTrack ? 0.45 : (inp.active ? 0.16 : 0.25);
+  cymState.freq += (inp.freq - cymState.freq) * lerp;
+  cymState.bass += (inp.bass - cymState.bass) * lerp;
+  cymState.mid += (inp.mid - cymState.mid) * lerp;
+  cymState.high += (inp.high - cymState.high) * lerp;
+  cymState.energy += (inp.energy - cymState.energy) * lerp;
+  cymState.isSweepTrack = Boolean(inp.isSweepTrack);
+  cymState.isHold = Boolean(inp.isHold);
+
+  if (typeof inp.stability === 'number') {
+    cymState.stability += (inp.stability - cymState.stability) * 0.25;
+  } else {
+    const relDelta = Math.abs(cymState.freq - prevF) / Math.max(40, cymState.freq);
+    const estStab = inp.active ? Math.max(0.2, Math.min(1.0, 1.0 - relDelta * 14)) : 1.0;
+    cymState.stability += (estStab - cymState.stability) * 0.18;
+  }
+
+  if (inp.active) {
+    cymState.phase += 0.045 + cymState.energy * 0.055;
+  }
+
+  // Symmetrie (m, n): klassieke vierkante/veelhoekige Chladni-modi gekoppeld aan frequentie
+  let targetM, targetN;
+  if (inp.isSweepTrack && typeof inp.exactM === 'number') {
+    targetM = inp.exactM;
+    targetN = inp.exactN;
+  } else {
+    const oct = Math.max(0.1, Math.min(5.2, Math.log2(Math.max(20, cymState.freq) / 54)));
+    targetM = Math.max(1, Math.min(6, Math.round(oct * 1.15 + 0.4)));
+    targetN = Math.max(2, Math.min(9, Math.round(oct * 1.7 + 1.4)));
+    if (targetM === targetN) targetN = targetM + 1;
+  }
+  const mnLerp = inp.isSweepTrack ? 0.30 : 0.14;
+  cymState.m += (targetM - cymState.m) * mnLerp;
+  cymState.n += (targetN - cymState.n) * mnLerp;
+
+  const m = Math.max(1, Math.round(cymState.m));
+  const n = Math.max(2, Math.round(cymState.n));
+  const isNatural = cymPalette === 'natural';
+  const stops = CYM_PALETTES[cymPalette] || CYM_PALETTES.natural;
+  const isSand = cymStyle === 'sand';
+  const data = cymImgData.data;
+  const S = CYM_SIZE;
+  const half = S * 0.5;
+  const total = S * S;
+
+  if (isSand) {
+    // Echte korrel-voor-korrel Chladni-zandsimulatie op donkere metalen trilplaat (4/6/8/12-kant of rond)
+    if (inp.active) {
+      stepChladniSand(m, n, cymState.stability, cymState.energy, cymState.isHold ? 3 : 2);
+    }
+    data.set(cymPlateBg);
+    sandDensity.fill(0);
+    sandColorSum.fill(0);
+
+    const hueBase = isNatural ? 0 : ((cymState.phase * 0.015) % 1);
+    for (let i = 0; i < SAND_COUNT; i++) {
+      const gx = sandX[i], gy = sandY[i];
+      const px = Math.floor(half + gx * half);
+      const py = Math.floor(half + gy * half);
+      if (px < 1 || px >= S - 1 || py < 1 || py >= S - 1) continue;
+      const idx = py * S + px;
+      if (!cymInside[idx]) continue;
+      const r = Math.sqrt(gx * gx + gy * gy);
+      const colPos = isNatural
+        ? Math.min(0.98, Math.max(0.02, (sandTint[i] - 0.72) * 2.1))
+        : ((0.18 + r * 0.65 + (Math.atan2(gy, gx) / (Math.PI * 2) + 0.5) * 0.22 + hueBase) % 1);
+      const w = sandTint[i];
+      sandDensity[idx] += w;
+      sandColorSum[idx] += colPos * w;
+      // Fijne korrelige textuur rondom de zandkorrel
+      sandDensity[idx + 1] += w * 0.14;
+      sandColorSum[idx + 1] += colPos * w * 0.14;
+      sandDensity[idx + S] += w * 0.14;
+      sandColorSum[idx + S] += colPos * w * 0.14;
+    }
+
+    for (let i = 0; i < total; i++) {
+      const d = sandDensity[i];
+      if (d <= 0.05 || !cymInside[i]) continue;
+      const pIdx = i << 2;
+      const avgColT = sandColorSum[i] / d;
+      const [cr, cg, cb] = sampleCymPalette(stops, avgColT);
+      // Korrelige zand-glans: dichter opgestapeld zand op knooplijnen licht helderder op
+      const norm = Math.min(1.0, Math.pow(d * 0.62, 0.72));
+      const sparkle = d > 1.7 ? Math.min(48, (d - 1.7) * 22) : 0;
+      const edge = cymEdge[i];
+      const gain = isNatural ? 1.0 : 1.12;
+      data[pIdx]     = Math.min(255, (data[pIdx]     * (1 - norm * 0.90) + (cr * gain + sparkle) * norm * edge) | 0);
+      data[pIdx + 1] = Math.min(255, (data[pIdx + 1] * (1 - norm * 0.90) + (cg * gain + sparkle) * norm * edge) | 0);
+      data[pIdx + 2] = Math.min(255, (data[pIdx + 2] * (1 - norm * 0.90) + (cb * gain + sparkle) * norm * edge) | 0);
+    }
+  } else {
+    // Water-Cymascoop in de exacte gekozen plaatvorm (4/6/8/12-kant of rond)
+    const ph = cymState.phase;
+    const energyGain = 0.55 + cymState.energy * 0.65;
+    const hueShift = isNatural ? 0 : ((ph * 0.03) % 1);
+    const sides = cymShape;
+
+    for (let y = 0; y < S; y++) {
+      const dy = (y - half + 0.5) / half;
+      for (let x = 0; x < S; x++) {
+        const dx = (x - half + 0.5) / half;
+        const i = y * S + x;
+        const pIdx = i << 2;
+        if (!cymInside[i]) {
+          data[pIdx] = 5; data[pIdx + 1] = 7; data[pIdx + 2] = 11; data[pIdx + 3] = 255;
+          continue;
+        }
+        const z = chladniPlateWave(dx, dy, m, n, sides);
+        const absZ = Math.abs(z);
+        const wave = 0.5 + 0.5 * Math.cos(z * 5.2 + ph * 0.7);
+        const ridge = Math.exp(-absZ * 5.0);
+        const lum = Math.min(1.0, (0.12 + wave * 0.48 + ridge * 0.55) * energyGain);
+        const colT = isNatural
+          ? (0.2 + ridge * 0.75)
+          : (cymR[i] * 0.55 + wave * 0.35 + cymState.high * 0.25 + hueShift);
+        const edge = cymEdge[i];
+        const [cr, cg, cb] = sampleCymPalette(stops, colT);
+        const boost = lum * edge;
+        data[pIdx]     = Math.min(255, (cr * boost + 6) | 0);
+        data[pIdx + 1] = Math.min(255, (cg * boost + 9) | 0);
+        data[pIdx + 2] = Math.min(255, (cb * boost + 14) | 0);
+        data[pIdx + 3] = 255;
+      }
+    }
+  }
+
+  cymCtx.putImageData(cymImgData, 0, 0);
+
+  // Update status-pill en uitleesregel onder de plaat
+  const pill = document.getElementById('cymStatusPill');
+  const rd = document.getElementById('cymReadout');
+  const fTxt = cymState.freq.toFixed(1);
+  const hiPct = Math.round(Math.min(100, cymState.high * 100));
+  const symLabel = cymShape === 0 ? `${m}` : `${cymShape}`;
+  if (pill) {
+    pill.classList.toggle('mic-live', inp.source === 'mic');
+    if (inp.source === 'mic') pill.textContent = T('cym_pill_mic', { f: fTxt });
+    else if (inp.active) pill.textContent = T('cym_pill_live', { f: fTxt });
+    else pill.textContent = T('cym_pill_ready');
+  }
+  if (rd) {
+    if (!inp.active) {
+      rd.textContent = T('cym_readout_ready');
+    } else if (inp.isSweepTrack) {
+      rd.textContent = inp.isHold
+        ? T('cym_readout_stable', { f: fTxt, m: symLabel })
+        : T('cym_readout_sweep', { f: fTxt });
+    } else {
+      rd.textContent = T('cym_readout_live', { f: fTxt, m: symLabel, hi: hiPct });
+    }
+  }
+}
+
+let cymLastTick = 0;
+function cymaticsTick(ts) {
+  const active = (player && !player.paused && !player.ended) || Boolean(micStream) || Boolean(testOsc);
+  if (!active) {
+    cymRafId = null;
+    drawCymaticsFrame(true);
+    return;
+  }
+  if (ts - cymLastTick >= 34) { // ~29 fps: zijdezacht én accu-vriendelijk
+    cymLastTick = ts;
+    drawCymaticsFrame(false);
+  }
+  cymRafId = requestAnimationFrame(cymaticsTick);
+}
+
+function ensureCymaticsLoopRunning() {
+  if (!cymRafId) {
+    cymRafId = requestAnimationFrame(cymaticsTick);
+  }
+}
+
+function refreshCymaticsLabels() {
+  drawCymaticsFrame(true);
+}
+
+// Start Cymatics automatisch zodra speler, microfoon of test-toon actief wordt
+setInterval(() => {
+  const active = (player && !player.paused && !player.ended) || Boolean(micStream) || Boolean(testOsc);
+  if (active && !cymRafId) ensureCymaticsLoopRunning();
+}, 400);
+
+// Herhalen-knop (Uit, 0 = onophoudelijk, 1 t/m 5 keer)
+const REPEAT_STORAGE_KEY = 'smart_dac_432_repeat';
+const REPEAT_CYCLE = ['off', 0, 1, 2, 3, 4, 5];
+let repeatMode = 'off';
+let repeatDoneForTrack = 0;
+try {
+  const savedRep = localStorage.getItem(REPEAT_STORAGE_KEY);
+  if (savedRep !== null && savedRep !== 'off') {
+    const num = Number(savedRep);
+    if (Number.isInteger(num) && num >= 0 && num <= 5) repeatMode = num;
+  }
+} catch (e) {}
+
+function updateRepeatBtnUI() {
+  const btn = document.getElementById('repeatBtn');
+  if (!btn) return;
+  btn.title = T('rep_title');
+  if (repeatMode === 'off') {
+    btn.textContent = T('rep_off');
+    btn.classList.remove('active');
+  } else if (repeatMode === 0) {
+    btn.textContent = T('rep_inf');
+    btn.classList.add('active');
+  } else {
+    btn.textContent = repeatDoneForTrack > 0
+      ? T('rep_prog', { done: repeatDoneForTrack, n: repeatMode })
+      : T('rep_n', { n: repeatMode });
+    btn.classList.add('active');
+  }
+}
+
+function cycleRepeatMode() {
+  const idx = REPEAT_CYCLE.indexOf(repeatMode);
+  repeatMode = REPEAT_CYCLE[(idx + 1) % REPEAT_CYCLE.length];
+  repeatDoneForTrack = 0;
+  try { localStorage.setItem(REPEAT_STORAGE_KEY, String(repeatMode)); } catch (e) {}
+  updateRepeatBtnUI();
+}
+
 // Initialisatie
+initCymaticsGrid();
 applyAppLanguage(currentLang);
 clearCanvas(T('canvas_ready'));
+drawEmptyHarmonicsCanvas();
+drawCymaticsFrame(true);
+updateRepeatBtnUI();
 applyEffectiveVolume();
 initDefaultTestPlaylist();
 refreshSavedPlaylists();

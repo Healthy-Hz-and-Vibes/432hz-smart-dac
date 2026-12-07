@@ -21,63 +21,51 @@
         'Een zuivere, rustige muziekspeler voor smartphone en computer. Herkent automatisch of muziek op 440 Hz of al op 432 Hz staat — stemt 440 Hz warm en nauwkeurig af op 432 Hz, en laat 432 Hz, helende klanken en spraak 100% onaangeroerd (Direct 1:1).',
 
       concise_title: '⚡ In het kort — wat maakt deze app bijzonder en uniek?',
-      c1_title: '🤖 Automatische 440 / 432 Hz herkenning',
-      c1_desc: 'Meet stil en grondig op de achtergrond over meerdere punten vanaf het begin van elk nummer en vergrendelt daarna.',
-      c2_title: '💎 Zuivere Hardware-Route (Direct 1:1)',
-      c2_desc: 'Geen overbodige software-kleuring: opnames die al op 432 Hz staan blijven 1-op-1 zuiver.',
-      c3_title: '🎚️ 5-Bands Equalizer & Fijne Volumeregeling',
-      c3_desc: 'Pas de klank subtiel aan met 6 voorkeuzestanden of schuiven — of zet hem uit voor pure hardware-weergave.',
-      c4_title: '🔒 100% Offline, Privé & Zonder Reclame',
-      c4_desc: 'Geen account, geen tracking, geen advertenties. Jouw muziek blijft altijd op je eigen apparaat.',
+      c1_title: '🤖 432 Hz Omvormer & Direct 1:1',
+      c1_desc: 'Meet stil en grondig of een opname op 440 Hz of al op 432 Hz staat. Muziek in 440 Hz wordt zuiver en zonder kunstmatige pitch-shift naar 432 Hz gestemd; 432 Hz, helende klanken en spraak blijven 100% onaangeroerd (Direct 1:1).',
+      c2_title: '💎 Warm, Analoog Karakter vanuit Digitaal',
+      c2_desc: 'Door overbodige software-omwegen te vermijden (Directe Hardware-Route bij EQ Uit) en de klank zuiver te houden, klinkt digitale muziek weer vloeiend, natuurlijk en levend — als een warme analoge opname.',
+      c3_title: '🌀 Chladni-Zand & Cymatics Weergave',
+      c3_desc: 'Zie geluidsgolven en resonanties live tot leven komen op een 4-, 6-, 8-, 12-kantige of ronde trilplaat — oorspronkelijk als natuurzand op een zwarte plaat of in kleur en water-cymascoop, inclusief 20 Hz → 2 kHz zand-sweep.',
+      c4_title: '🎼 Boventonen-Schermpje & Zuivere WAV-Recorder',
+      c4_desc: 'Bekijk het volledige boventonen-spectrum (20 Hz – 22+ kHz) van muziek of microfoon en neem 100% ongecomprimeerd op in 24-bit of 16-bit WAV zonder spraakfilters, zodat fijne boventonen zuiver behouden blijven.',
+      c5_title: '🎚️ 5-Bands Equalizer & Fijne Volumeregeling',
+      c5_desc: 'Verfijn de klank subtiel met 6 voorkeuzestanden of verticale schuiven — of zet de EQ met één tik uit voor de puurste 1-op-1 hardware-weergave.',
+      c6_title: '🔒 100% Offline, Privé & Zonder Reclame',
+      c6_desc: 'Geen account, geen tracking, geen advertenties en geen internet nodig. Jouw muziek, opnames en eigen afspeellijsten blijven altijd veilig op je eigen apparaat.',
 
       cta_open_app: '▶ Open & Installeer 432 Hz App (v10)',
       cta_read_guide: '📖 Uitgebreide uitleg, voorbeeld-afbeelding & DAC-info',
-      cta_downloads: '⬇️ Bekijk alle 4 download-vormen',
+      cta_downloads: '⬇️ Bekijk de 2 download-opties',
 
       teaser_title: '✨ Uitgelicht: Waarom standaard digitaal geluid vaak "kil en gevoelloos" klinkt',
       teaser_desc:
         'Veel gevoelige luisteraars merken dat moderne digitale muziek vermoeiend, scherp of levenloos aanvoelt — zelfs via goede apparatuur. Bekijk onze uitgebreide uitleg (inclusief duidelijke voorbeeld-afbeelding én antwoord op de vraag of je een DAC-dongle nodig hebt).',
       teaser_btn: 'Bekijk uitleg + voorbeeld-afbeelding →',
 
-      dl_heading: '⬇️ Kies jouw gewenste vorm (4 opties)',
+      dl_heading: '⬇️ Kies jouw gewenste vorm (2 opties)',
       dl_sub:
-        'Alle versies zijn volledig bijgewerkt naar de nieuwste v10.3 — inclusief stille meting vóór de start, 5 ingebouwde testtracks, eigen afspeellijsten opslaan, 5-bands Equalizer en 5 talen.',
+        'Beide opties bevatten exact dezelfde v10.7 geluidskwaliteit — inclusief stille meting, Meerkleurig Cymatics-scherm, Boventonen-schermpje (20 Hz–22+ kHz), Zuivere WAV-Recorder, 8 testtracks, eigen afspeellijsten, 5-bands Equalizer en 5 talen.',
 
-      card1_tag: 'Aanbevolen • Android & iPhone',
+      card1_tag: 'Aanbevolen • Android, iPhone & iPad',
       card1_title: '1. Direct als App installeren (Web-App)',
       card1_desc:
-        'De makkelijkste en veiligste manier voor Android en iPhone. Eén tik om toe te voegen aan je startscherm — daarna werkt hij 100% offline met eigen icoon en zonder veiligheidswaarschuwingen.',
+        'De makkelijkste en beste keuze voor smartphone en tablet (werkt ook op computer). Eén tik om toe te voegen aan je startscherm — daarna werkt hij 100% offline met eigen icoon.',
       card1_li1: 'Android (Firefox / Chrome): tik op ⋮ → App installeren',
       card1_li2: 'iPhone / iPad (Safari): tik op Delen → Zet op beginscherm',
-      card1_li3: 'Altijd de nieuwste v10.3 met 5 testtracks, eigen lijsten opslaan & 5 talen',
-      card1_btn: '🚀 Open & Installeer App (v10.3)',
+      card1_li3: 'Slaat eigen afspeellijsten betrouwbaar op, Cymatics, WAV-recorder & 100% offline',
+      card1_btn: '🚀 Open & Installeer App (v10.7)',
 
-      card2_tag: 'Universeel • Elk Apparaat',
+      card2_tag: 'Computer & Delen • Windows, Mac & Linux',
       card2_title: '2. Los Offline Bestand (.html)',
       card2_desc:
-        'De volledige v10.3 speler + ingebouwde uitleg in één enkel bestandje (~153 KB). Ideaal om door te sturen via WhatsApp, Telegram, Signal of e-mail.',
-      card2_li1: 'Werkt direct in elke browser op Android, iPhone, Windows, Mac en Linux',
-      card2_li2: '100% zelfstandig — geen internet en geen installatie nodig',
-      card2_li3: 'Inclusief 5 testtracks, eigen lijsten opslaan, 5-bands EQ & 5 talen',
+        'De volledige v10.7 speler + Meerkleurig Cymatics-scherm + Boventonen-schermpje + Zuivere WAV-Recorder in één klein bestandje (~262 KB) met 100% ongewijzigde geluidskwaliteit. Ideaal voor computer of om door te sturen.',
+      card2_li1: 'Windows, Mac & Linux: gewoon dubbelklikken — opent direct in je browser',
+      card2_li2: '100% zelfstandig — geen internet, geen uitpakken en geen installatie nodig',
+      card2_li3: 'Volledige geluidskwaliteit, 8 testtracks (incl. 3 Cymatics), 5-bands EQ & 5 talen',
       card2_btn: '⬇️ Download 432Hz_Smart_DAC_v10_Offline.html',
-
-      card3_tag: 'Computer • Windows, Mac & Linux',
-      card3_title: '3. Computer-Pakketten (.zip)',
-      card3_desc:
-        'Kant-en-klare v10.3 pakketten voor laptop of desktop — kies het Windows/Mac pakket of de speciale Linux Mint Desktop Editie (eigen venster, .m3u8 afspeellijsten + systeem-DAC).',
-      card3_li1: 'Windows / Mac: uitpakken en dubbelklikken — direct met 5 testtracks & eigen lijsten',
-      card3_li2: 'Linux Mint / Ubuntu: v10.3 desktop-app (1.0x 432 Hz MP3/FLAC/WAV + .m3u8 lijsten) + PipeWire DAC',
-      card3_btn_win: '💻 Download Windows & Mac Pakket (.zip)',
-      card3_btn_lin: '🐧 Download Linux PC Pakket (.zip)',
-
-      card4_tag: 'Android Extra • App & YouTube',
-      card4_title: '4. Android-App (.apk) & Firefox YouTube-Script',
-      card4_desc:
-        'Op Android installeer je de nieuwste v10.3 direct via Optie 1 (volledig scherm, eigen icoon, 100% offline — identiek aan een .apk zonder "onbekende bron"-melding).',
-      card4_li1: 'Geen enge "Onbekende bron"-waarschuwingen via Optie 1 (v10.3)',
-      card4_li2: 'Extra: 432 Hz script voor YouTube in Firefox Android (Violentmonkey)',
-      card4_btn_app: '📱 Installeer direct op Android (Optie 1)',
-      card4_btn_yt: '📺 Download YouTube 432 Hz Script (.user.js)',
+      dl_extras_hint: 'Op zoek naar extra opties (Linux PC-pakket of Firefox Android YouTube-script)?',
+      dl_extras_link: 'Bekijk ze onderaan 📖 Uitgebreide Uitleg →',
 
       bf_title: '🌐 Verschillen tussen browsers & samen verbeteren',
       bf_intro: 'Omdat elke browser en elk apparaat audio op zijn eigen manier verwerkt, kunnen er kleine verschillen in weergave zijn:',
@@ -109,7 +97,7 @@
         'Om bestanden klein te maken gooien compressieformaten zoals MP3 en streamingdiensten de allerzachtste boventonen, lucht en natuurlijke nagalm weg. Juist die fijne micro-details geven stemmen, snaren en klankschalen hun emotionele warmte en diepte.',
       hl_p2_title: '2. Platgewalste dynamiek & digitaal vastlopen (clipping)',
       hl_p2_desc:
-        'In moderne opnames wordt het volume vaak zó hard opgedraaid (de "Loudness War") dat de ademruimte tussen zacht en luid verdwijnt en de golftoppen letterlijk worden afgesneden. Dat veroorzaakt onnatuurlijke, scherpe bijtonen die knetteren en je zenuwstelsel ongemerkt vermoeien.',
+        'In moderne opnames wordt het volume vaak zó hard opgedraaid (de "Loudness War") dat de ademruimte tussen zacht en luid verdwijnt en de golftoppen letterlijk worden afgesneden. Dat veroorzaakt onnatuurlijke, scherpe bijtonen die je zenuwstelsel ongemerkt vermoeien.',
       hl_p3_title: '3. Ruwe software-mixers & slordige omzetting',
       hl_p3_desc:
         'Standaard apps en besturingssystemen persen muziek vaak door meerdere software-stappen en goedkope resamplers heen. Daardoor vervagen subtiele fase-relaties: de klank verliest zijn natuurlijke ronding en gaat vlak en "blikkerig" klinken.',
@@ -123,13 +111,11 @@
       sec1_p2:
         'Minstens zo belangrijk: heb je muziek die al op 432 Hz is opgenomen, of speciale helende frequenties (zoals solfeggio, klankschalen, binaural beats) of gesproken woord? Dan laat de automatische detector die 100% met rust (Direct 1:1), zodat een 432 Hz-opname nóóit per ongeluk omlaag wordt getrokken naar 424 Hz!',
 
-      sec2_title: '🛡️ 2. De techniek achter v10 (grondige meting & Anti-Knetter beveiliging)',
+      sec2_title: '🛡️ 2. De techniek achter v10 (grondige meting & zuivere route)',
       sec2_li1:
         '<strong>Grondige stille achtergrond-meting over meerdere punten:</strong> Zodra je een nummer kiest, analyseert v10 stil op de achtergrond een langer stuk én meerdere meetpunten vanaf het begin van het nummer (tot 18 krachtige 16.384-punts metingen met meerderheidsstemming). Daardoor wordt een kort zacht intro niet verkeerd ingeschat en klopt de keuze tussen 440 Hz en 432 Hz meteen — zonder het geluid ooit te onderbreken.',
       sec2_li2:
         '<strong>Directe Hardware-Route bij EQ Uit:</strong> Wanneer de 5-bands Equalizer uit staat, gaat het geluid op je telefoon rechtstreeks via het zuivere hardware-pad naar je DAC of koptelefoon — zonder overbodige software-omwegen.',
-      sec2_li3:
-        '<strong>Anti-Knetter Beveiliging (-2,5 dB headroom & zachte piekbegrenzing):</strong> Sommige MP3-bestanden bevatten pieken boven het digitale maximum (1,00). v10 geeft standaard ademruimte, berekent bij gebruik van de 5-bands Equalizer automatisch de exacte compensatie over alle 5 banden samen, en rondt extreme pieken onmerkbaar af met 4× overbemonstering.',
       sec2_li4:
         '<strong>Ingebouwde 432 Hz & 440 Hz Test-Generator:</strong> Met twee knoppen kun je direct horen én zien dat een zuivere 432 Hz-toon 1-op-1 op 432 Hz blijft, terwijl een 440 Hz-toon automatisch zakt naar 432 Hz.',
 
@@ -159,6 +145,12 @@
       sec4_p1:
         'De 432 Hz Smart DAC v10 draait 100% lokaal op jouw eigen apparaat. Er worden geen bestanden geüpload, er zijn geen accounts, geen advertenties en geen trackers. Na installatie werkt de app zelfs in vliegtuigstand.',
 
+      extras_title: '⚙️ Extra’s voor gevorderden (optioneel)',
+      extras_desc:
+        'Voor bijna iedereen zijn de 2 opties op de startpagina alles wat je nodig hebt. Gebruik je Linux Mint/Ubuntu of wil je YouTube in Firefox Android op 432 Hz luisteren? Dan vind je hieronder twee kleine extra’s:',
+      extras_btn_lin: '🐧 Linux PC Pakket (.zip) — Desktop-app & PipeWire DAC',
+      extras_btn_yt: '📺 YouTube 432 Hz Script (.user.js) — Firefox Android',
+
       guide_cta_app: '▶ Open de 432 Hz Smart DAC App (v10)',
       guide_cta_home: '← Terug naar Start & Downloads'
     },
@@ -181,63 +173,51 @@
         'A pure, serene music player for smartphone and computer. Automatically detects whether a recording is tuned to 440 Hz or already in 432 Hz — gently tuning 440 Hz music to A4 = 432 Hz while leaving 432 Hz music, healing frequencies, and spoken word 100% untouched (Direct 1:1).',
 
       concise_title: '⚡ At a glance — what makes this app special and unique?',
-      c1_title: '🤖 Automatic 440 / 432 Hz Detection',
-      c1_desc: 'Silently and thoroughly analyzes multiple segments from the start of each track, then locks accurately.',
-      c2_title: '💎 Pure Hardware Path (Direct 1:1)',
-      c2_desc: 'No unnecessary software coloration: recordings already in 432 Hz pass through 1-to-1 untouched.',
-      c3_title: '🎚️ 5-Band Equalizer & Smooth Volume',
-      c3_desc: 'Subtly shape tone with 6 presets or vertical faders — or switch EQ off for the purest hardware path.',
-      c4_title: '🔒 100% Offline, Private & Ad-Free',
-      c4_desc: 'No accounts, no tracking, no advertisements. Your audio files never leave your own device.',
+      c1_title: '🤖 432 Hz Converter & Direct 1:1',
+      c1_desc: 'Silently analyzes whether a recording is tuned to 440 Hz or already in 432 Hz. Tunes 440 Hz music cleanly to 432 Hz without artificial pitch-shifting, while leaving 432 Hz, healing frequencies, and speech 100% untouched (Direct 1:1).',
+      c2_title: '💎 Warm, Analog-Like Sound from Digital',
+      c2_desc: 'By bypassing unnecessary software stages (Direct Hardware Path with EQ Off) and keeping the signal pure, digital audio regains the smooth, spacious, and organic warmth of true analog playback.',
+      c3_title: '🌀 Chladni Sand & Cymatics Display',
+      c3_desc: 'Watch sound waves and resonances form live on a 4-, 6-, 8-, 12-sided, or round vibrating plate — starting with classic natural sand on a black metal plate, plus multi-color palettes, Water Cymascope, and a 20 Hz → 2 kHz sweep track.',
+      c4_title: '🎼 Harmonics Analyzer & Pure WAV Recorder',
+      c4_desc: 'Inspect the full overtone spectrum (20 Hz – 22+ kHz) from your music or microphone, and record 100% uncompressed 24-bit or 16-bit WAV with all voice filters disabled so delicate harmonics stay intact.',
+      c5_title: '🎚️ 5-Band Equalizer & Smooth Volume',
+      c5_desc: 'Gently shape tone with 6 presets or vertical faders — or switch EQ off with one tap for the purest 1:1 hardware route.',
+      c6_title: '🔒 100% Offline, Private & Ad-Free',
+      c6_desc: 'No accounts, no tracking, no advertisements, and no internet required. Your music, recordings, and custom playlists always remain strictly on your own device.',
 
       cta_open_app: '▶ Open & Install 432 Hz App (v10)',
       cta_read_guide: '📖 In-depth guide, visual example & DAC dongle info',
-      cta_downloads: '⬇️ See all 4 download formats',
+      cta_downloads: '⬇️ See the 2 download options',
 
       teaser_title: '✨ Highlight: Why standard digital audio often sounds "cold and lifeless"',
       teaser_desc:
         'Many sensitive listeners and musicians feel that everyday digital audio sounds harsh, flat, or fatiguing — even on good speakers or headphones. Explore our in-depth guide, including a clear visual waveform comparison and whether or not you need a DAC dongle.',
       teaser_btn: 'View guide + visual example →',
 
-      dl_heading: '⬇️ Choose your preferred format (4 options)',
+      dl_heading: '⬇️ Choose your preferred format (2 options)',
       dl_sub:
-        'Every format is updated to the latest v10.3 — with silent pre-play analysis, 5 built-in test tracks, custom saved playlists, 5-band Equalizer, and 5 built-in languages.',
+        'Both options deliver the exact same v10.7 audio quality — with silent analysis, Multi-Color Cymatics Screen, Harmonics Analyzer (20 Hz–22+ kHz), Pure WAV Recorder, 8 test tracks, custom playlists, 5-band EQ, and 5 languages.',
 
-      card1_tag: 'Recommended • Android & iPhone',
+      card1_tag: 'Recommended • Android, iPhone & iPad',
       card1_title: '1. Install directly as an App (Web App)',
       card1_desc:
-        'The easiest and cleanest way on Android and iPhone. One tap adds it to your home screen — after that it runs 100% offline with its own icon and zero security warnings.',
+        'The easiest and best choice for phones and tablets (works on computers too). One tap adds it to your home screen — after that it runs 100% offline with its own icon.',
       card1_li1: 'Android (Firefox / Chrome): tap ⋮ → Install App / Add to Home Screen',
       card1_li2: 'iPhone / iPad (Safari): tap Share → Add to Home Screen',
-      card1_li3: 'Always the latest v10.3 with 5 test tracks, saved playlists & 5 languages',
-      card1_btn: '🚀 Open & Install App (v10.3)',
+      card1_li3: 'Reliably saves playlists, Multi-Color Cymatics, Pure WAV Recorder & 100% offline',
+      card1_btn: '🚀 Open & Install App (v10.7)',
 
-      card2_tag: 'Universal • Every Device',
+      card2_tag: 'Desktop & Sharing • Windows, Mac & Linux',
       card2_title: '2. Single Offline File (.html)',
       card2_desc:
-        'The entire v10.3 player plus the built-in guide inside one tiny self-contained file (~153 KB). Easy to share over WhatsApp, Telegram, Signal, or email.',
-      card2_li1: 'Works directly in any browser on Android, iPhone, Windows, Mac, and Linux',
-      card2_li2: '100% standalone — no internet connection or installation required',
-      card2_li3: 'Includes 5 test tracks, custom saved playlists, 5-band EQ & 5 languages',
+        'The complete v10.7 player + Multi-Color Cymatics + Harmonics Analyzer + Pure WAV Recorder inside one tiny self-contained file (~262 KB) with 100% full audio quality. Ideal for computers or sharing.',
+      card2_li1: 'Windows, Mac & Linux: simply double-click — opens right in your browser',
+      card2_li2: '100% standalone — no internet, no unzipping, and no installation needed',
+      card2_li3: 'Full sound quality, 8 test tracks (incl. 3 Cymatics), 5-band EQ & 5 languages',
       card2_btn: '⬇️ Download 432Hz_Smart_DAC_v10_Offline.html',
-
-      card3_tag: 'Desktop • Windows, Mac & Linux',
-      card3_title: '3. Computer Packages (.zip)',
-      card3_desc:
-        'Ready-to-use v10.3 packages for laptop or desktop — Windows/Mac starter bundle or the Linux Mint Desktop Edition (native window, .m3u8 saved playlists + system High-Res DAC).',
-      card3_li1: 'Windows / Mac: unzip and double-click — includes 5 test tracks & saved playlists',
-      card3_li2: 'Linux Mint / Ubuntu: v10.3 desktop app (1.0x 432 Hz MP3/FLAC/WAV + .m3u8 lists) + PipeWire DAC',
-      card3_btn_win: '💻 Download Windows & Mac Package (.zip)',
-      card3_btn_lin: '🐧 Download Linux PC Package (.zip)',
-
-      card4_tag: 'Android Extra • App & YouTube',
-      card4_title: '4. Android App (.apk) & Firefox YouTube Script',
-      card4_desc:
-        'On Android you can install the latest v10.3 immediately via Option 1 (full-screen standalone app with its own icon, 100% offline — identical to an .apk without "unknown source" warnings).',
-      card4_li1: 'Zero "Unknown source" warnings when installed via Option 1 (v10.3)',
-      card4_li2: 'Bonus: 432 Hz script for YouTube in Firefox Android (Violentmonkey)',
-      card4_btn_app: '📱 Install directly on Android (Option 1)',
-      card4_btn_yt: '📺 Download YouTube 432 Hz Script (.user.js)',
+      dl_extras_hint: 'Looking for advanced extras (Linux PC package or Firefox Android YouTube script)?',
+      dl_extras_link: 'Find them at the bottom of 📖 In-Depth Guide →',
 
       bf_title: '🌐 Differences between browsers & improving together',
       bf_intro: 'Because every browser and device handles audio slightly differently, you may notice small differences in playback:',
@@ -268,7 +248,7 @@
         'To shrink file sizes, lossy formats like MP3 and streaming services discard delicate upper harmonics, air, and natural room decay. Yet those subtle micro-details are precisely what give voices, strings, and singing bowls their living warmth and emotional resonance.',
       hl_p2_title: '2. Crushed dynamics & digital clipping',
       hl_p2_desc:
-        'Many modern recordings are pushed so loud (the "Loudness War") that natural breathing room disappears and wave peaks are literally chopped flat at 0 dBFS. Those clipped edges generate unnatural, brittle high-frequency harmonics that crackle and quietly fatigue the ear and nervous system.',
+        'Many modern recordings are pushed so loud (the "Loudness War") that natural breathing room disappears and wave peaks are literally chopped flat at 0 dBFS. Those clipped edges generate unnatural, brittle high-frequency harmonics that quietly fatigue the ear and nervous system.',
       hl_p3_title: '3. Rough software mixers & sloppy resampling',
       hl_p3_desc:
         'Everyday operating systems and browser players routinely pass audio through multiple software mixers and low-precision resamplers. This smears subtle phase relationships between harmonics, leaving the sound flat, glassy, and emotionally distant.',
@@ -282,13 +262,11 @@
       sec1_p2:
         'Equally important: if you play music that is already tuned to 432 Hz, specialized sound-healing frequencies (solfeggio, crystal bowls, binaural tones), or spoken voice, the automatic detector leaves it 100% untouched (Direct 1:1) — so a true 432 Hz recording is never accidentally shifted down to 424 Hz.',
 
-      sec2_title: '🛡️ 2. Inside v10 (deeper multi-point analysis & Anti-Crackle protection)',
+      sec2_title: '🛡️ 2. Inside v10 (deeper multi-point analysis & pure hardware route)',
       sec2_li1:
         '<strong>Longer, multi-point silent background analysis:</strong> When you load a track, v10 silently analyzes a longer window across multiple points from the start of the file (up to 18 high-resolution 16,384-point FFT frames with consensus voting). That prevents a brief quiet intro from being misread and locks accurately between 440 Hz and 432 Hz — without ever interrupting playback.',
       sec2_li2:
         '<strong>Direct Hardware Route when EQ is Off:</strong> With the 5-band Equalizer turned off, mobile playback takes the clean direct hardware path to your phone DAC or headphones — zero unnecessary WebAudio processing.',
-      sec2_li3:
-        '<strong>Anti-Crackle Headroom (-2.5 dB) & Smooth Peak Protection:</strong> Many MP3s contain peaks exceeding digital full scale (1.00). Version 10 builds in clean headroom, calculates exact combined compensation across all 5 EQ bands when EQ is active, and applies an invisible 4× oversampled soft ceiling so harsh digital clipping cannot occur.',
       sec2_li4:
         '<strong>Built-in 432 Hz & 440 Hz Test Generator:</strong> Two buttons let you verify live by ear that a pure 432 Hz tone stays 1:1 at 432 Hz, while a 440 Hz tone automatically tunes down to 432 Hz.',
 
@@ -318,6 +296,12 @@
       sec4_p1:
         '432 Hz Smart DAC v10 runs 100% locally on your own device. No audio is ever uploaded, and there are no accounts, ads, or trackers. Once installed, it even works in airplane mode.',
 
+      extras_title: '⚙️ Advanced extras (optional)',
+      extras_desc:
+        'For almost everyone, the 2 options on the home page are all you need. If you run Linux Mint/Ubuntu or want 432 Hz for YouTube in Firefox Android (Violentmonkey), here are two small optional extras:',
+      extras_btn_lin: '🐧 Linux PC Package (.zip) — Desktop App & PipeWire DAC',
+      extras_btn_yt: '📺 YouTube 432 Hz Script (.user.js) — Firefox Android',
+
       guide_cta_app: '▶ Open the 432 Hz Smart DAC App (v10)',
       guide_cta_home: '← Back to Home & Downloads'
     },
@@ -340,59 +324,49 @@
         'Ein reiner, ruhiger Musikplayer für Smartphone und Computer. Erkennt automatisch, ob Musik in 440 Hz oder bereits in 432 Hz gestimmt ist — stimmt 440 Hz warm auf 432 Hz ab und lässt 432 Hz, Heilfrequenzen und Sprache 100% unverändert (Direct 1:1).',
 
       concise_title: '⚡ Auf einen Blick — was diese App besonders und einzigartig macht',
-      c1_title: '🤖 Automatische 440 / 432 Hz Erkennung',
-      c1_desc: 'Misst still und gründlich über mehrere Stellen ab Titelbeginn im Hintergrund und verriegelt zuverlässig.',
-      c2_title: '💎 Reiner Hardware-Pfad (Direct 1:1)',
-      c2_desc: 'Keine unnötige Software-Verfärbung: Aufnahmen in 432 Hz bleiben 1:1 unverändert.',
-      c3_title: '🎚️ 5-Band Equalizer & Feine Lautstärke',
-      c3_desc: 'Klang fein anpassen mit 6 Presets oder Reglern — oder ausschalten für den reinsten Hardware-Pfad.',
-      c4_title: '🔒 100% Offline, Privat & Werbefrei',
-      c4_desc: 'Kein Konto, kein Tracking, keine Werbung. Deine Musik verlässt niemals dein eigenes Gerät.',
+      c1_title: '🤖 432 Hz Umwandler & Direct 1:1',
+      c1_desc: 'Misst still und gründlich, ob Musik in 440 Hz oder bereits in 432 Hz gestimmt ist. Stimmt 440 Hz organisch ohne künstliches Pitch-Shifting auf 432 Hz ab und lässt 432 Hz, Heilfrequenzen und Sprache 100% unverändert (Direct 1:1).',
+      c2_title: '💎 Warmer, Analoger Klang aus Digital',
+      c2_desc: 'Durch den Verzicht auf unnötige Software-Umwege (direkter Hardware-Pfad bei EQ Aus) klingt digitale Musik wieder geschmeidig, räumlich und lebendig wie eine warme Analogaufnahme.',
+      c3_title: '🌀 Chladni-Sand & Cymatics-Anzeige',
+      c3_desc: 'Erlebe Klangresonanzen live auf einer 4-, 6-, 8-, 12-eckigen oder runden Platte — klassisch als Natursand auf schwarzer Metallplatte oder in Farbe und Wasser-Cymaskop, inklusive 20 Hz → 2 kHz Sand-Sweep.',
+      c4_title: '🎼 Oberton-Anzeige & Reiner WAV-Recorder',
+      c4_desc: 'Sieh das volle Obertonspektrum (20 Hz – 22+ kHz) von Musik oder Mikrofon und nimm 100% unkomprimiert als 24-bit oder 16-bit WAV ohne Sprachfilter auf, damit feinste Obertöne erhalten bleiben.',
+      c5_title: '🎚️ 5-Band Equalizer & Feine Lautstärke',
+      c5_desc: 'Verfeinere den Klang dezent mit 6 Presets oder vertikalen Reglern — oder schalte den EQ mit einem Tipp aus für den reinsten 1:1 Hardware-Pfad.',
+      c6_title: '🔒 100% Offline, Privat & Werbefrei',
+      c6_desc: 'Kein Konto, kein Tracking, keine Werbung und kein Internet nötig. Deine Musik, Aufnahmen und eigenen Playlists bleiben immer vollständig auf deinem Gerät.',
 
       cta_open_app: '▶ 432 Hz App öffnen & installieren (v10)',
       cta_read_guide: '📖 Ausführliche Erklärung, Beispielbild & DAC-Info',
-      cta_downloads: '⬇️ Alle 4 Download-Formate ansehen',
+      cta_downloads: '⬇️ Die 2 Download-Optionen ansehen',
 
       teaser_title: '✨ Highlight: Warum gewöhnlicher digitaler Klang oft „kühl und leblos“ wirkt',
       teaser_desc:
         'Viele feinhörige Menschen spüren, dass digitale Standardmusik ermüdend, hart oder emotionslos klingt. Lies unsere Erklärung inklusive anschaulichem Beispielbild und Infos zum Thema DAC-Dongle.',
       teaser_btn: 'Erklärung + Beispielbild ansehen →',
 
-      dl_heading: '⬇️ Wähle dein gewünschtes Format (4 Optionen)',
+      dl_heading: '⬇️ Wähle dein gewünschtes Format (2 Optionen)',
       dl_sub:
-        'Alle Versionen sind auf dem neuesten Stand v10.3 — mit stiller Messung vor dem Start, 5 eingebauten Testtracks, eigenen gespeicherten Playlists, 5-Band Equalizer und 5 Sprachen.',
+        'Beide Optionen bieten exakt dieselbe v10.7 Klangqualität — mit stiller Messung, mehrfarbigem Cymatics-Bildschirm, Oberton-Anzeige (20 Hz–22+ kHz), reinem WAV-Recorder, 8 Testtracks, Playlists, 5-Band EQ und 5 Sprachen.',
 
-      card1_tag: 'Empfohlen • Android & iPhone',
+      card1_tag: 'Empfohlen • Android, iPhone & iPad',
       card1_title: '1. Direkt als App installieren (Web-App)',
-      card1_desc: 'Der einfachste und sicherste Weg für Android und iPhone. Mit einem Tipp auf dem Startbildschirm — danach 100% offline mit eigenem Symbol.',
+      card1_desc: 'Der einfachste und beste Weg für Smartphone und Tablet (läuft auch am Computer). Mit einem Tipp auf dem Startbildschirm — danach 100% offline mit eigenem Symbol.',
       card1_li1: 'Android (Firefox / Chrome): tippe auf ⋮ → App installieren',
       card1_li2: 'iPhone / iPad (Safari): tippe auf Teilen → Zum Home-Bildschirm',
-      card1_li3: 'Immer die neueste v10.3 mit 5 Testtracks, eigenen Playlists & 5 Sprachen',
-      card1_btn: '🚀 App öffnen & installieren (v10.3)',
+      card1_li3: 'Speichert Playlists zuverlässig, Cymatics, WAV-Recorder & 100% offline',
+      card1_btn: '🚀 App öffnen & installieren (v10.7)',
 
-      card2_tag: 'Universell • Jedes Gerät',
+      card2_tag: 'Computer & Teilen • Windows, Mac & Linux',
       card2_title: '2. Einzelne Offline-Datei (.html)',
-      card2_desc: 'Der komplette v10.3 Player inklusive eingebauter Erklärung in einer einzigen kleinen Datei (~153 KB).',
-      card2_li1: 'Läuft direkt im Browser auf Android, iPhone, Windows, Mac und Linux',
-      card2_li2: '100% eigenständig — kein Internet und keine Installation nötig',
-      card2_li3: 'Enthält 5 Testtracks, eigene Playlists, 5-Band EQ & alle 5 Sprachen',
+      card2_desc: 'Der komplette v10.7 Player + mehrfarbiges Cymatics + Oberton-Anzeige + WAV-Recorder in einer einzigen kleinen Datei (~262 KB) mit 100% voller Klangqualität. Ideal für Computer oder zum Weitergeben.',
+      card2_li1: 'Windows, Mac & Linux: einfach doppelklicken — öffnet direkt im Browser',
+      card2_li2: '100% eigenständig — kein Internet, kein Entpacken und keine Installation nötig',
+      card2_li3: 'Volle Klangqualität, 8 Testtracks (inkl. 3 Cymatics), 5-Band EQ & 5 Sprachen',
       card2_btn: '⬇️ 432Hz_Smart_DAC_v10_Offline.html herunterladen',
-
-      card3_tag: 'Computer • Windows, Mac & Linux',
-      card3_title: '3. Computer-Pakete (.zip)',
-      card3_desc: 'Fertige v10.3 Pakete für Laptop oder Desktop — Windows/Mac Startpaket oder Linux Mint Desktop Edition (.m3u8 Playlists + System-DAC).',
-      card3_li1: 'Windows / Mac: entpacken und per Doppelklick starten (mit 5 Testtracks & Playlists)',
-      card3_li2: 'Linux Mint / Ubuntu: v10.3 Desktop-App (1.0x 432 Hz MP3/FLAC/WAV + .m3u8) + PipeWire DAC',
-      card3_btn_win: '💻 Windows & Mac Paket (.zip)',
-      card3_btn_lin: '🐧 Linux PC Paket (.zip)',
-
-      card4_tag: 'Android Extra • App & YouTube',
-      card4_title: '4. Android-App (.apk) & Firefox YouTube-Skript',
-      card4_desc: 'Auf Android installierst du die neueste v10.3 direkt über Option 1 (Vollbild-App, 100% offline, ohne Warnmeldung).',
-      card4_li1: 'Keine Sicherheitswarnungen bei Installation über Option 1 (v10.3)',
-      card4_li2: 'Extra: 432 Hz Skript für YouTube in Firefox Android (Violentmonkey)',
-      card4_btn_app: '📱 Direkt auf Android installieren (Option 1)',
-      card4_btn_yt: '📺 YouTube 432 Hz Skript (.user.js)',
+      dl_extras_hint: 'Suchst du weitere Optionen (Linux-PC-Paket oder Firefox Android YouTube-Skript)?',
+      dl_extras_link: 'Unten auf 📖 Ausführliche Erklärung ansehen →',
 
       bf_title: '🌐 Unterschiede zwischen Browsern & gemeinsam verbessern',
       bf_intro: 'Da jeder Browser und jedes Gerät Audio etwas anders verarbeitet, kann es kleine Unterschiede bei der Wiedergabe geben:',
@@ -419,7 +393,7 @@
       hl_p1_title: '1. Abgeschnittene Obertöne (MP3 & Streaming)',
       hl_p1_desc: 'Um Dateien klein zu halten, entfernen MP3 und Streamingdienste feinste Obertöne und natürlichen Raumklang.',
       hl_p2_title: '2. Plattgedrückte Dynamik & digitales Clipping',
-      hl_p2_desc: 'Viele moderne Aufnahmen sind so extrem laut gemastert („Loudness War“), dass Spitzen bei 0 dBFS hart abgeschnitten werden und Knistern erzeugen.',
+      hl_p2_desc: 'Viele moderne Aufnahmen sind so extrem laut gemastert („Loudness War“), dass Spitzen bei 0 dBFS hart abgeschnitten werden und das Gehör ermüden.',
       hl_p3_title: '3. Grobe Software-Mixer & ungenaues Resampling',
       hl_p3_desc: 'Standard-Betriebssysteme leiten Audio oft durch mehrere Software-Stufen, wodurch feine Phasenbeziehungen verschmieren.',
       hl_p4_title: '4. Die hellere 440 Hz Norm vs. die Ruhe von 432 Hz',
@@ -429,10 +403,9 @@
       sec1_p1: 'Musik in 440 Hz wird exakt im mathematischen Verhältnis 432 / 440 (-31,77 Cent) ohne künstliches Pitch-Shifting abgespielt — organisch und frei von digitalen Artefakten.',
       sec1_p2: 'Aufnahmen in 432 Hz, Klangschalen, Solfeggio-Frequenzen oder Sprache bleiben automatisch 100% unverändert (Direct 1:1).',
 
-      sec2_title: '🛡️ 2. Die Technik von v10 (tiefere Mehrfach-Messung & Anti-Knister Schutz)',
+      sec2_title: '🛡️ 2. Die Technik von v10 (tiefere Mehrfach-Messung & reiner Pfad)',
       sec2_li1: '<strong>Längere, mehrstufige stille Hintergrund-Messung:</strong> v10 analysiert ein längeres Zeitfenster über mehrere Stellen ab Titelbeginn (bis zu 18 16.384-Punkt-Messungen mit Mehrheitsentscheid), damit ein kurzes Intro nicht fehlgedeutet wird.',
       sec2_li2: '<strong>Direkter Hardware-Pfad bei EQ Aus:</strong> Keine unnötige Software-Zwischenstufe auf dem Smartphone.',
-      sec2_li3: '<strong>Anti-Knister Schutz (-2,5 dB Headroom & sanfte Begrenzung):</strong> Automatische exakte Kompensation über alle 5 EQ-Bänder plus 4× überabgetasteter Schutz gegen digitales Clipping.',
       sec2_li4: '<strong>Eingebauter 432 / 440 Hz Testgenerator:</strong> Überprüfe live mit eigenen Ohren, wie 432 Hz 1:1 bleibt und 440 Hz sauber auf 432 Hz abgestimmt wird.',
 
       dac_title: '🔌 3. Braucht man einen extra DAC-Dongle?',
@@ -450,6 +423,11 @@
 
       sec4_title: '🔒 5. Volle Freiheit & Privatsphäre',
       sec4_p1: '432 Hz Smart DAC v10 läuft 100% lokal auf deinem Gerät — ohne Konten, Werbung oder Tracker, sogar im Flugmodus.',
+
+      extras_title: '⚙️ Extras für Fortgeschrittene (optional)',
+      extras_desc: 'Für fast alle reichen die 2 Optionen auf der Startseite völlig aus. Für Linux Mint/Ubuntu oder YouTube in Firefox Android (Violentmonkey) gibt es hier zwei kleine Extras:',
+      extras_btn_lin: '🐧 Linux PC Paket (.zip) — Desktop-App & PipeWire DAC',
+      extras_btn_yt: '📺 YouTube 432 Hz Skript (.user.js) — Firefox Android',
 
       guide_cta_app: '▶ 432 Hz Smart DAC App (v10) öffnen',
       guide_cta_home: '← Zurück zu Start & Downloads'
@@ -473,58 +451,48 @@
         'Un lecteur musical pur et apaisant pour smartphone et ordinateur. Détecte automatiquement si un morceau est en 440 Hz ou déjà en 432 Hz — accorde chaleureusement le 440 Hz en 432 Hz tout en laissant le 432 Hz, les fréquences harmoniques et la voix 100% intacts (Direct 1:1).',
 
       concise_title: '⚡ En un coup d’œil — ce qui rend cette app spéciale et unique',
-      c1_title: '🤖 Détection Automatique 440 / 432 Hz',
-      c1_desc: 'Analyse silencieusement et en profondeur sur plusieurs points dès le début de chaque piste puis verrouille.',
-      c2_title: '💎 Chemin Matériel Pur (Direct 1:1)',
-      c2_desc: 'Aucune coloration logicielle inutile : les enregistrements déjà en 432 Hz restent parfaitement intacts.',
-      c3_title: '🎚️ Égaliseur 5 Bandes & Volume Fin',
-      c3_desc: 'Ajustez subtilement le timbre avec 6 préréglages ou curseurs — ou coupez l’EQ pour le chemin matériel le plus pur.',
-      c4_title: '🔒 100% Hors-ligne, Privé & Sans Publicité',
-      c4_desc: 'Aucun compte, aucun pistage, aucune publicité. Votre musique reste toujours sur votre appareil.',
+      c1_title: '🤖 Convertisseur 432 Hz & Direct 1:1',
+      c1_desc: 'Analyse silencieusement si un morceau est en 440 Hz ou déjà en 432 Hz. Accorde le 440 Hz en 432 Hz sans pitch-shift artificiel et laisse le 432 Hz, les fréquences harmoniques et la voix 100% intacts (Direct 1:1).',
+      c2_title: '💎 Chaleur Analogique à partir du Numérique',
+      c2_desc: 'En évitant les étapes logicielles superflues (chemin matériel direct EQ coupé), la musique numérique retrouve la fluidité et la chaleur vivante de l’analogique.',
+      c3_title: '🌀 Sable Chladni & Écran Cymatique',
+      c3_desc: 'Observez les résonances en direct sur une plaque à 4, 6, 8, 12 côtés ou ronde — en sable naturel classique sur plaque noire, en palettes multicolores ou Cymascope Eau, avec piste de balayage 20 Hz → 2 kHz.',
+      c4_title: '🎼 Écran Harmoniques & Enregistreur WAV Pur',
+      c4_desc: 'Visualisez tout le spectre harmonique (20 Hz – 22+ kHz) de vos pistes ou du micro, et enregistrez en WAV 24-bit ou 16-bit 100% non compressé sans filtres vocaux pour préserver chaque harmonique.',
+      c5_title: '🎚️ Égaliseur 5 Bandes & Volume Fin',
+      c5_desc: 'Affinez subtilement le timbre avec 6 préréglages ou curseurs verticaux — ou coupez l’EQ en un clic pour le chemin matériel 1:1 le plus pur.',
+      c6_title: '🔒 100% Hors-ligne, Privé & Sans Publicité',
+      c6_desc: 'Aucun compte, aucun pistage, aucune publicité et aucun internet requis. Votre musique, vos enregistrements et vos listes restent toujours sur votre propre appareil.',
 
       cta_open_app: '▶ Ouvrir & Installer l’App 432 Hz (v10)',
       cta_read_guide: '📖 Guide complet, image d’exemple & info dongle DAC',
-      cta_downloads: '⬇️ Voir les 4 formats de téléchargement',
+      cta_downloads: '⬇️ Voir les 2 options de téléchargement',
 
       teaser_title: '✨ À la une : Pourquoi l’audio numérique standard paraît souvent « froid et sans âme »',
       teaser_desc:
         'De nombreux musiciens et auditeurs sensibles trouvent le son numérique courant fatigant, dur ou plat. Découvrez notre guide complet avec une image comparative claire et tout savoir sur l’utilité d’un dongle DAC.',
       teaser_btn: 'Voir le guide + l’image d’exemple →',
 
-      dl_heading: '⬇️ Choisissez votre format (4 options)',
-      dl_sub: 'Toutes les versions sont à jour en v10.3 : analyse silencieuse avant lecture, 5 pistes de test intégrées, listes enregistrées, égaliseur 5 bandes et 5 langues.',
+      dl_heading: '⬇️ Choisissez votre format (2 options)',
+      dl_sub: 'Les deux options offrent exactement la même qualité audio v10.7 : analyse silencieuse, Écran Cymatique multicolore, Harmoniques (20 Hz–22+ kHz), Enregistreur WAV pur, 8 pistes de test, listes, EQ 5 bandes et 5 langues.',
 
-      card1_tag: 'Recommandé • Android & iPhone',
+      card1_tag: 'Recommandé • Android, iPhone & iPad',
       card1_title: '1. Installer directement en tant qu’App (Web-App)',
-      card1_desc: 'La solution la plus simple et la plus sûre sur Android et iPhone. Un seul clic l’ajoute à votre écran d’accueil — fonctionne ensuite 100% hors-ligne.',
+      card1_desc: 'Le choix le plus simple et le plus fiable sur smartphone et tablette (fonctionne aussi sur ordinateur). Un clic l’ajoute à votre écran d’accueil — ensuite 100% hors-ligne avec sa propre icône.',
       card1_li1: 'Android (Firefox / Chrome) : appuyez sur ⋮ → Installer l’application',
       card1_li2: 'iPhone / iPad (Safari) : appuyez sur Partager → Sur l’écran d’accueil',
-      card1_li3: 'Toujours la dernière v10.3 avec 5 pistes de test, listes enregistrées & 5 langues',
-      card1_btn: '🚀 Ouvrir & Installer l’App (v10.3)',
+      card1_li3: 'Sauvegarde fiable des listes, Cymatique multicolore, WAV pur & 100% hors-ligne',
+      card1_btn: '🚀 Ouvrir & Installer l’App (v10.7)',
 
-      card2_tag: 'Universel • Tout Appareil',
+      card2_tag: 'Ordinateur & Partage • Windows, Mac & Linux',
       card2_title: '2. Fichier Unique Hors-ligne (.html)',
-      card2_desc: 'Tout le lecteur v10.3 + le guide intégré dans un seul petit fichier autonome (~153 Ko).',
-      card2_li1: 'Fonctionne dans tout navigateur sur Android, iPhone, Windows, Mac et Linux',
-      card2_li2: '100% autonome — sans internet ni installation',
-      card2_li3: 'Inclut 5 pistes de test, listes enregistrées, EQ 5 bandes & 5 langues',
+      card2_desc: 'Tout le lecteur v10.7 + Cymatique multicolore + Harmoniques + Enregistreur WAV pur dans un seul petit fichier autonome (~262 Ko) avec 100% de la qualité audio. Idéal sur ordinateur ou à partager.',
+      card2_li1: 'Windows, Mac & Linux : double-cliquez simplement — s’ouvre dans votre navigateur',
+      card2_li2: '100% autonome — sans internet, sans décompression ni installation',
+      card2_li3: 'Qualité sonore intégrale, 8 pistes de test (dont 3 Cymatiques), EQ 5 bandes & 5 langues',
       card2_btn: '⬇️ Télécharger 432Hz_Smart_DAC_v10_Offline.html',
-
-      card3_tag: 'Ordinateur • Windows, Mac & Linux',
-      card3_title: '3. Packs Ordinateur (.zip)',
-      card3_desc: 'Packs v10.3 prêts à l’emploi — pack Windows/Mac ou édition Bureau Linux Mint (listes .m3u8 + DAC système).',
-      card3_li1: 'Windows / Mac : décompressez et double-cliquez (avec 5 pistes de test & listes)',
-      card3_li2: 'Linux Mint / Ubuntu : app bureau v10.3 (MP3/FLAC/WAV 1.0x 432 Hz + .m3u8) + DAC PipeWire',
-      card3_btn_win: '💻 Pack Windows & Mac (.zip)',
-      card3_btn_lin: '🐧 Pack PC Linux (.zip)',
-
-      card4_tag: 'Android Extra • App & YouTube',
-      card4_title: '4. App Android (.apk) & Script YouTube Firefox',
-      card4_desc: 'Sur Android, l’Option 1 installe directement la dernière v10.3 plein écran 100% hors-ligne sans alerte « source inconnue ».',
-      card4_li1: 'Aucun avertissement de sécurité via l’Option 1 (v10.3)',
-      card4_li2: 'Bonus : script 432 Hz pour YouTube sur Firefox Android (Violentmonkey)',
-      card4_btn_app: '📱 Installer directement sur Android (Option 1)',
-      card4_btn_yt: '📺 Script YouTube 432 Hz (.user.js)',
+      dl_extras_hint: 'Besoin d’options avancées (pack PC Linux ou script YouTube Firefox Android) ?',
+      dl_extras_link: 'Voir en bas du 📖 Guide Complet →',
 
       bf_title: '🌐 Différences entre navigateurs & amélioration ensemble',
       bf_intro: 'Chaque navigateur et appareil traitant le son légèrement différemment, de petites nuances de lecture peuvent apparaître :',
@@ -551,7 +519,7 @@
       hl_p1_title: '1. Harmoniques supprimées (MP3 & streaming)',
       hl_p1_desc: 'Pour réduire la taille des fichiers, le MP3 et le streaming éliminent les harmoniques les plus fines et la réverbération naturelle.',
       hl_p2_title: '2. Dynamique écrasée & écrêtage numérique (clipping)',
-      hl_p2_desc: 'De nombreux enregistrements modernes sont poussés si fort que les crêtes sont coupées à 0 dBFS, produisant des crépitements qui fatiguent l’oreille.',
+      hl_p2_desc: 'De nombreux enregistrements modernes sont poussés si fort que les crêtes sont coupées à 0 dBFS, produisant une dureté qui fatigue l’oreille.',
       hl_p3_title: '3. Mixeurs logiciels grossiers & rééchantillonnage',
       hl_p3_desc: 'Les systèmes et navigateurs font souvent passer le son par plusieurs couches peu précises, brouillant les relations de phase.',
       hl_p4_title: '4. La norme 440 Hz plus tendue face au naturel du 432 Hz',
@@ -561,10 +529,9 @@
       sec1_p1: 'La musique en 440 Hz est ajustée selon le rapport mathématique exact 432 / 440 (-31,77 cents), de manière fluide et organique.',
       sec1_p2: 'Les enregistrements déjà en 432 Hz, bols chantants, fréquences solfeggio ou voix parlées restent automatiquement 100% intacts (Direct 1:1).',
 
-      sec2_title: '🛡️ 2. Au cœur de la v10 (analyse multi-points & protection Anti-Crépitement)',
+      sec2_title: '🛡️ 2. Au cœur de la v10 (analyse multi-points & chemin matériel pur)',
       sec2_li1: '<strong>Analyse silencieuse approfondie sur plusieurs points :</strong> v10 examine une fenêtre plus longue sur plusieurs segments dès le début du morceau (jusqu’à 18 mesures FFT 16 384 points par consensus) pour éviter toute erreur sur une intro douce.',
       sec2_li2: '<strong>Chemin matériel direct quand l’EQ est coupé :</strong> Aucun traitement superflu sur smartphone.',
-      sec2_li3: '<strong>Protection Anti-Crépitement (-2,5 dB & plafond doux) :</strong> Compensation exacte des 5 bandes EQ et écrêteur doux suréchantillonné 4×.',
       sec2_li4: '<strong>Générateur de test 432 / 440 Hz intégré :</strong> Vérifiez en direct à l’oreille que le 432 Hz reste 1:1 et que le 440 Hz descend à 432 Hz.',
 
       dac_title: '🔌 3. Faut-il un dongle DAC externe ?',
@@ -582,6 +549,11 @@
 
       sec4_title: '🔒 5. Liberté totale & vie privée',
       sec4_p1: '432 Hz Smart DAC v10 fonctionne 100% localement sur votre appareil — sans compte, publicité ni pistage, même en mode avion.',
+
+      extras_title: '⚙️ Extras avancés (optionnel)',
+      extras_desc: 'Pour la grande majorité, les 2 options de la page d’accueil suffisent. Pour Linux Mint/Ubuntu ou YouTube sur Firefox Android (Violentmonkey), voici deux petits compléments :',
+      extras_btn_lin: '🐧 Pack PC Linux (.zip) — App Bureau & DAC PipeWire',
+      extras_btn_yt: '📺 Script YouTube 432 Hz (.user.js) — Firefox Android',
 
       guide_cta_app: '▶ Ouvrir l’App 432 Hz Smart DAC (v10)',
       guide_cta_home: '← Retour à l’Accueil & Téléchargements'
@@ -605,58 +577,48 @@
         'Un reproductor musical puro y sereno para teléfono y ordenador. Detecta automáticamente si una grabación está en 440 Hz o ya en 432 Hz — afina cálidamente el 440 Hz a 432 Hz y deja el 432 Hz, frecuencias sanadoras y voz 100% intactos (Directo 1:1).',
 
       concise_title: '⚡ De un vistazo — qué hace a esta app especial y única',
-      c1_title: '🤖 Detección Automática 440 / 432 Hz',
-      c1_desc: 'Analiza en silencio y en profundidad varios puntos desde el inicio de cada pista y bloquea el ajuste con precisión.',
-      c2_title: '💎 Ruta de Hardware Pura (Directo 1:1)',
-      c2_desc: 'Sin coloración innecesaria: las grabaciones ya afinadas en 432 Hz pasan 1 a 1 sin alteración.',
-      c3_title: '🎚️ Ecualizador de 5 Bandas y Volumen Fino',
-      c3_desc: 'Ajusta el tono sutilmente con 6 perfiles o deslizadores — o apágalo para la ruta de hardware más pura.',
-      c4_title: '🔒 100% Sin Conexión, Privado y Sin Anuncios',
-      c4_desc: 'Sin cuentas, sin rastreo, sin publicidad. Tu música nunca sale de tu propio dispositivo.',
+      c1_title: '🤖 Conversor 432 Hz y Directo 1:1',
+      c1_desc: 'Analiza en silencio si una grabación está en 440 Hz o ya en 432 Hz. Afina el 440 Hz a 432 Hz sin pitch-shift artificial y deja el 432 Hz, frecuencias sanadoras y voz 100% intactos (Directo 1:1).',
+      c2_title: '💎 Calidez Analógica desde lo Digital',
+      c2_desc: 'Al evitar procesos de software innecesarios (ruta directa de hardware con EQ apagado), el audio digital recupera la fluidez y calidez viva del sonido analógico.',
+      c3_title: '🌀 Arena Chladni y Pantalla Cimática',
+      c3_desc: 'Observa las resonancias en vivo sobre una placa de 4, 6, 8, 12 lados o redonda — como arena natural clásica en placa negra, en color o Cimascopio Agua, con pista de barrido 20 Hz → 2 kHz.',
+      c4_title: '🎼 Visor de Armónicos y Grabadora WAV Pura',
+      c4_desc: 'Inspecciona el espectro completo de armónicos (20 Hz – 22+ kHz) de tu música o micrófono, y graba en WAV de 24 o 16 bits 100% sin compresión ni filtros de voz para conservar cada armónico.',
+      c5_title: '🎚️ Ecualizador de 5 Bandas y Volumen Fino',
+      c5_desc: 'Ajusta el timbre con suavidad mediante 6 perfiles o deslizadores verticales — o apaga el EQ con un toque para la ruta 1:1 más pura.',
+      c6_title: '🔒 100% Sin Conexión, Privado y Sin Anuncios',
+      c6_desc: 'Sin cuentas, sin rastreo, sin publicidad y sin internet. Tu música, grabaciones y listas personalizadas permanecen siempre en tu propio dispositivo.',
 
       cta_open_app: '▶ Abrir e Instalar App 432 Hz (v10)',
       cta_read_guide: '📖 Guía completa, imagen de ejemplo e info sobre dongle DAC',
-      cta_downloads: '⬇️ Ver los 4 formatos de descarga',
+      cta_downloads: '⬇️ Ver las 2 opciones de descarga',
 
       teaser_title: '✨ Destacado: Por qué el audio digital común suele sonar «frío y sin vida»',
       teaser_desc:
         'Muchos músicos y oyentes sensibles notan que el sonido digital cotidiano resulta áspero, plano o agotador. Consulta nuestra guía completa con una clara imagen de ejemplo y explicación sobre si necesitas o no un dongle DAC.',
       teaser_btn: 'Ver guía + imagen de ejemplo →',
 
-      dl_heading: '⬇️ Elige tu formato preferido (4 opciones)',
-      dl_sub: 'Todas las versiones están actualizadas a v10.3: análisis silencioso antes de empezar, 5 pistas de prueba integradas, listas guardadas, EQ de 5 bandas y 5 idiomas.',
+      dl_heading: '⬇️ Elige tu formato preferido (2 opciones)',
+      dl_sub: 'Ambas opciones ofrecen exactamente la misma calidad de sonido v10.7: análisis silencioso, Pantalla Cimática multicolor, Visor de Armónicos (20 Hz–22+ kHz), Grabadora WAV pura, 8 pistas de prueba, listas, EQ 5 bandas y 5 idiomas.',
 
-      card1_tag: 'Recomendado • Android e iPhone',
+      card1_tag: 'Recomendado • Android, iPhone y iPad',
       card1_title: '1. Instalar directamente como App (Web-App)',
-      card1_desc: 'La forma más sencilla y segura en Android e iPhone. Con un toque se añade a tu pantalla de inicio y funciona 100% sin conexión.',
+      card1_desc: 'La opción más sencilla y fiable para móvil y tablet (también funciona en ordenador). Con un toque se añade a tu pantalla de inicio y funciona 100% sin conexión con su propio icono.',
       card1_li1: 'Android (Firefox / Chrome): toca ⋮ → Instalar aplicación',
       card1_li2: 'iPhone / iPad (Safari): toca Compartir → Añadir a pantalla de inicio',
-      card1_li3: 'Siempre la última v10.3 con 5 pistas de prueba, listas guardadas y 5 idiomas',
-      card1_btn: '🚀 Abrir e Instalar App (v10.3)',
+      card1_li3: 'Guarda listas de forma fiable, Cimática multicolor, WAV pura y 100% sin conexión',
+      card1_btn: '🚀 Abrir e Instalar App (v10.7)',
 
-      card2_tag: 'Universal • Cualquier Dispositivo',
+      card2_tag: 'Ordenador y Compartir • Windows, Mac y Linux',
       card2_title: '2. Archivo Único Sin Conexión (.html)',
-      card2_desc: 'El reproductor v10.3 completo más la guía integrada en un solo archivo ligero (~153 KB).',
-      card2_li1: 'Funciona en cualquier navegador en Android, iPhone, Windows, Mac y Linux',
-      card2_li2: '100% independiente — sin internet ni instalación',
-      card2_li3: 'Incluye 5 pistas de prueba, listas guardadas, EQ de 5 bandas y 5 idiomas',
+      card2_desc: 'El reproductor v10.7 completo + Cimática multicolor + Armónicos + Grabadora WAV pura en un solo archivo ligero (~262 KB) con 100% de calidad de sonido. Ideal para ordenador o para compartir.',
+      card2_li1: 'Windows, Mac y Linux: haz doble clic — se abre al instante en tu navegador',
+      card2_li2: '100% independiente — sin internet, sin descomprimir ni instalar nada',
+      card2_li3: 'Máxima calidad de sonido, 8 pistas de prueba (3 Cimáticas), EQ 5 bandas y 5 idiomas',
       card2_btn: '⬇️ Descargar 432Hz_Smart_DAC_v10_Offline.html',
-
-      card3_tag: 'Ordenador • Windows, Mac y Linux',
-      card3_title: '3. Paquetes para Ordenador (.zip)',
-      card3_desc: 'Paquetes v10.3 listos para portátil o escritorio — paquete Windows/Mac o Edición Escritorio Linux Mint (listas .m3u8 + DAC sistema).',
-      card3_li1: 'Windows / Mac: descomprimir y hacer doble clic (con 5 pistas de prueba y listas)',
-      card3_li2: 'Linux Mint / Ubuntu: app escritorio v10.3 (MP3/FLAC/WAV 1.0x 432 Hz + .m3u8) + DAC PipeWire',
-      card3_btn_win: '💻 Paquete Windows y Mac (.zip)',
-      card3_btn_lin: '🐧 Paquete PC Linux (.zip)',
-
-      card4_tag: 'Extra Android • App y YouTube',
-      card4_title: '4. App Android (.apk) y Script YouTube para Firefox',
-      card4_desc: 'En Android puedes instalar la última v10.3 al instante con la Opción 1 (app a pantalla completa, 100% sin conexión y sin avisos).',
-      card4_li1: 'Sin advertencias de seguridad mediante la Opción 1 (v10.3)',
-      card4_li2: 'Extra: script 432 Hz para YouTube en Firefox Android (Violentmonkey)',
-      card4_btn_app: '📱 Instalar directamente en Android (Opción 1)',
-      card4_btn_yt: '📺 Script YouTube 432 Hz (.user.js)',
+      dl_extras_hint: '¿Buscas opciones avanzadas (paquete PC Linux o script YouTube para Firefox Android)?',
+      dl_extras_link: 'Ver al final de 📖 Guía Completa →',
 
       bf_title: '🌐 Diferencias entre navegadores y mejora continua',
       bf_intro: 'Como cada navegador y dispositivo procesa el audio de forma ligeramente distinta, puede haber pequeñas diferencias en la reproducción:',
@@ -683,7 +645,7 @@
       hl_p1_title: '1. Armónicos recortados (MP3 y streaming)',
       hl_p1_desc: 'Para reducir el tamaño, el MP3 y el streaming eliminan los armónicos más sutiles y la reverberación natural.',
       hl_p2_title: '2. Dinámica aplastada y recorte digital (clipping)',
-      hl_p2_desc: 'Muchas grabaciones modernas se masterizan tan fuerte que las crestas se cortan en 0 dBFS, creando chasquidos que fatigan el oído.',
+      hl_p2_desc: 'Muchas grabaciones modernas se masterizan tan fuerte que las crestas se cortan en 0 dBFS, generando dureza y fatiga auditiva.',
       hl_p3_title: '3. Mezcladores de software bruscos y remuestreo',
       hl_p3_desc: 'Los sistemas y navegadores pasan el audio por múltiples etapas de baja precisión que apagan la calidez natural.',
       hl_p4_title: '4. La norma 440 Hz más tensa frente a la calma de 432 Hz',
@@ -693,10 +655,9 @@
       sec1_p1: 'La música en 440 Hz se ajusta con la proporción exacta 432 / 440 (-31,77 cents), de forma fluida y orgánica.',
       sec1_p2: 'Las grabaciones que ya están en 432 Hz, cuencos, frecuencias solfeggio o voz hablada se mantienen 100% intactas (Directo 1:1).',
 
-      sec2_title: '🛡️ 2. Por dentro de la v10 (análisis multipunto y protección Anti-Chasquidos)',
+      sec2_title: '🛡️ 2. Por dentro de la v10 (análisis multipunto y ruta pura)',
       sec2_li1: '<strong>Análisis silencioso más largo en varios puntos:</strong> v10 analiza una ventana más amplia desde el inicio en hasta 18 segmentos FFT de 16.384 puntos con votación por consenso, evitando errores en intros suaves.',
       sec2_li2: '<strong>Ruta de hardware directa con EQ apagado:</strong> Sin procesamiento innecesario en el teléfono.',
-      sec2_li3: '<strong>Protección Anti-Chasquidos (-2,5 dB y limitador suave):</strong> Compensación exacta de las 5 bandas EQ y techo suave sobremuestreado 4×.',
       sec2_li4: '<strong>Generador de prueba 432 / 440 Hz integrado:</strong> Comprueba en vivo que 432 Hz sigue 1:1 y 440 Hz baja a 432 Hz.',
 
       dac_title: '🔌 3. ¿Necesitas un dongle DAC externo?',
@@ -714,6 +675,11 @@
 
       sec4_title: '🔒 5. Libertad total y privacidad',
       sec4_p1: '432 Hz Smart DAC v10 funciona 100% en tu propio dispositivo — sin cuentas, anuncios ni rastreadores, incluso en modo avión.',
+
+      extras_title: '⚙️ Extras avanzados (opcional)',
+      extras_desc: 'Para casi todos, las 2 opciones de la página principal son más que suficientes. Si usas Linux Mint/Ubuntu o quieres 432 Hz para YouTube en Firefox Android (Violentmonkey), aquí tienes dos pequeños extras:',
+      extras_btn_lin: '🐧 Paquete PC Linux (.zip) — App de Escritorio y DAC PipeWire',
+      extras_btn_yt: '📺 Script YouTube 432 Hz (.user.js) — Firefox Android',
 
       guide_cta_app: '▶ Abrir la App 432 Hz Smart DAC (v10)',
       guide_cta_home: '← Volver a Inicio y Descargas'
