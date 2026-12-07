@@ -1,11 +1,11 @@
 {
   "name": "432 Hz Smart DAC Speler v10",
   "short_name": "432 Hz DAC",
-  "description": "Offline 432 Hz Smart DAC music player with automatic 440/432 Hz detection, anti-crackle headroom, and 5-band equalizer",
+  "description": "Offline 432 Hz Smart DAC music player with automatic 440/432 Hz detection, Chladni cymatics, harmonics analyzer, pure WAV recorder, and 5-band equalizer",
   "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#0b1120",
   "theme_color": "#0b1120",
   "icons": [
