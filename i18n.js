@@ -18,7 +18,7 @@
       hero_badge: '✨ Versie 10 • Zuivere 432 Hz Editie • 100% Offline & Gratis',
       hero_title: '432 Hz Smart DAC Speler',
       hero_lead:
-        'Een zuivere, rustige muziekspeler voor smartphone en computer. Herkent automatisch of muziek op 440 Hz of al op 432 Hz staat — stemt 440 Hz warm en nauwkeurig af op 432 Hz, en laat 432 Hz, helende klanken en spraak 100% onaangeroerd (Direct 1:1).',
+        'Stem 440Hz af naar 432Hz en laat 432Hz-opnames onaangeroerd — met slimme frequentiedetectie! Verander kille, levenloze digitale audio in warm, levend ANALOOG geluid voor muziek, helende frequenties en gesproken woord. Zelfs de meest gevoelige oren horen het verschil met het echte werk niet. Inclusief Boventonen-Schermpje, Zuivere WAV-Recorder en Cymatics-Weergave.',
 
       concise_title: '⚡ In het kort — wat maakt deze app bijzonder en uniek?',
       c1_title: '🤖 432 Hz Omvormer & Direct 1:1',
@@ -170,7 +170,7 @@
       hero_badge: '✨ Version 10 • Pure 432 Hz Edition • 100% Offline & Free',
       hero_title: '432 Hz Smart DAC Player',
       hero_lead:
-        'A pure, serene music player for smartphone and computer. Automatically detects whether a recording is tuned to 440 Hz or already in 432 Hz — gently tuning 440 Hz music to A4 = 432 Hz while leaving 432 Hz music, healing frequencies, and spoken word 100% untouched (Direct 1:1).',
+        'Drop 440Hz to 432Hz, leave 432Hz tracks untouched — with smart frequency detection! Turn cold, lifeless digital audio into warm, living ANALOG sound for music, healing frequencies, and spoken word. Even the most sensitive ears won\'t hear the difference from the real thing. Includes a Harmonics Analyzer, Pure WAV Recorder, and Cymatics Display.',
 
       concise_title: '⚡ At a glance — what makes this app special and unique?',
       c1_title: '🤖 432 Hz Converter & Direct 1:1',
@@ -321,7 +321,7 @@
       hero_badge: '✨ Version 10 • Reine 432 Hz Edition • 100% Offline & Kostenlos',
       hero_title: '432 Hz Smart DAC Player',
       hero_lead:
-        'Ein reiner, ruhiger Musikplayer für Smartphone und Computer. Erkennt automatisch, ob Musik in 440 Hz oder bereits in 432 Hz gestimmt ist — stimmt 440 Hz warm auf 432 Hz ab und lässt 432 Hz, Heilfrequenzen und Sprache 100% unverändert (Direct 1:1).',
+        'Stimme 440Hz auf 432Hz ab und lasse 432Hz-Aufnahmen unangetastet — mit smarter Frequenzerkennung! Verwandle kaltes, lebloses digitales Audio in warmen, lebendigen ANALOGEN Klang für Musik, Heilfrequenzen und gesprochenes Wort. Selbst die empfindlichsten Ohren hören keinen Unterschied zum Original. Inklusive Oberton-Analyzer, reinem WAV-Recorder und Cymatics-Anzeige.',
 
       concise_title: '⚡ Auf einen Blick — was diese App besonders und einzigartig macht',
       c1_title: '🤖 432 Hz Umwandler & Direct 1:1',
@@ -448,7 +448,7 @@
       hero_badge: '✨ Version 10 • Édition 432 Hz Pure • 100% Hors-ligne & Gratuit',
       hero_title: 'Lecteur 432 Hz Smart DAC',
       hero_lead:
-        'Un lecteur musical pur et apaisant pour smartphone et ordinateur. Détecte automatiquement si un morceau est en 440 Hz ou déjà en 432 Hz — accorde chaleureusement le 440 Hz en 432 Hz tout en laissant le 432 Hz, les fréquences harmoniques et la voix 100% intacts (Direct 1:1).',
+        'Accordez le 440Hz en 432Hz tout en laissant les pistes déjà en 432Hz intactes — grâce à la détection intelligente de fréquence ! Transformez l’audio numérique froid et sans vie en un son ANALOGIQUE chaud et vivant pour la musique, les fréquences harmoniques et la voix parlée. Même les oreilles les plus sensibles ne feront pas la différence avec l’original. Inclut un Analyseur d’Harmoniques, un Enregistreur WAV Pur et un Écran Cymatique.',
 
       concise_title: '⚡ En un coup d’œil — ce qui rend cette app spéciale et unique',
       c1_title: '🤖 Convertisseur 432 Hz & Direct 1:1',
@@ -574,7 +574,7 @@
       hero_badge: '✨ Versión 10 • Edición 432 Hz Pura • 100% Sin Conexión y Gratis',
       hero_title: 'Reproductor 432 Hz Smart DAC',
       hero_lead:
-        'Un reproductor musical puro y sereno para teléfono y ordenador. Detecta automáticamente si una grabación está en 440 Hz o ya en 432 Hz — afina cálidamente el 440 Hz a 432 Hz y deja el 432 Hz, frecuencias sanadoras y voz 100% intactos (Directo 1:1).',
+        'Baja 440Hz a 432Hz y deja intactas las pistas que ya están en 432Hz — ¡con detección inteligente de frecuencia! Convierte el audio digital frío y sin vida en un sonido ANALÓGICO cálido y vivo para música, frecuencias sanadoras y palabra hablada. Ni los oídos más sensibles notarán la diferencia con lo real. Incluye Analizador de Armónicos, Grabadora WAV Pura y Pantalla Cimática.',
 
       concise_title: '⚡ De un vistazo — qué hace a esta app especial y única',
       c1_title: '🤖 Conversor 432 Hz y Directo 1:1',
