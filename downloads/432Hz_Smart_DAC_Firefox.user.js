@@ -1,15 +1,20 @@
 // ==UserScript==
-// @name         Walter's Superieure 432 Hz Smart DAC (YouTube & Web)
-// @namespace    walter.smartdac.432hz
-// @version      1.1.0
-// @description  Stemt YouTube en online muziek in Firefox (Pixel 6, LG & PC) automatisch af van 440 Hz naar 432 Hz, en laat 432 Hz-muziek 1-op-1 op 432 Hz staan.
-// @author       Walter
+// @name         432 Hz Smart DAC (YouTube, SoundCloud, Bandcamp & Vimeo)
+// @namespace    https://healthy-hz-and-vibes.github.io/432hz-smart-dac/
+// @version      1.2.0
+// @description  Drop 440Hz to 432Hz, leave 432Hz tracks untouched — with smart frequency detection! Works live on YouTube, SoundCloud, Bandcamp & Vimeo (Firefox PC & Android, Chrome, Edge, Brave, Opera, Vivaldi).
+// @author       Healthy Hz and Vibes
 // @match        *://youtube.com/*
 // @match        *://*.youtube.com/*
 // @match        *://music.youtube.com/*
+// @match        *://m.youtube.com/*
+// @match        *://soundcloud.com/*
 // @match        *://*.soundcloud.com/*
+// @match        *://bandcamp.com/*
 // @match        *://*.bandcamp.com/*
+// @match        *://mixcloud.com/*
 // @match        *://*.mixcloud.com/*
+// @match        *://vimeo.com/*
 // @match        *://*.vimeo.com/*
 // @grant        none
 // @run-at       document-idle
@@ -18,28 +23,140 @@
 (function () {
   'use strict';
 
-  const RATIO_432 = 432.0 / 440.0; // 0.98181818... (-31.77 cents)
-  const STORAGE_KEY = 'walter_432hz_smart_dac_mode';
+  if (window.__smartDac432ExtensionLoaded) return;
+  window.__smartDac432ExtensionLoaded = true;
 
-  let userMode = 'auto'; // 'auto' | 'direct' | 'convert'
+  const RATIO_432 = 432.0 / 440.0; // 0.98181818... (-31.77 cents)
+  const STORAGE_KEY_MODE = 'smart_dac_432_mode';
+  const LANG = (navigator.language || 'en').toLowerCase().slice(0, 2);
+
+  const TEXTS = {
+    nl: {
+      title: '🎵 432 Hz Smart DAC',
+      ready: 'Gereed',
+      waiting: 'Wacht op video of audio...',
+      ad_wait: 'Reclame gedetecteerd — wacht op de echte video...',
+      measuring: 'Éénmalige frequentiemeting bij start...',
+      auto_btn: '🤖 Automatisch (Slimme detectie)',
+      convert_btn: '🔄 Altijd 440 → 432 Hz',
+      direct_btn: '💎 Direct 1:1 (432 = 432)',
+      remeasure_btn: '🔍 Meet nu opnieuw',
+      status_convert: '🔄 Actief: 440 Hz → 432 Hz (-31,77c)',
+      status_direct: '✅ Actief: Direct 1:1 (432 Hz = 432 Hz)',
+      r_manual_direct: 'Handmatig: Direct 1:1 (432 Hz blijft 432 Hz)',
+      r_manual_convert: 'Handmatig: Altijd 440 Hz → 432 Hz (-31,77 cents)',
+      r_auto_wait: 'Automatisch: meet zodra afspelen start',
+      r_fft_432: (f) => `432 Hz herkend (${f} Hz) → Blijft 1:1 op 432 Hz`,
+      r_fft_440: (f) => `440 Hz herkend (${f} Hz) → Omgezet naar 432 Hz`,
+      r_title_432: 'Titel bevat 432 Hz / helende frequentie → Blijft 1:1 onaangeroerd',
+      r_fallback_440: 'Standaard 440 Hz aangenomen → Afgestemd op 432 Hz'
+    },
+    en: {
+      title: '🎵 432 Hz Smart DAC',
+      ready: 'Ready',
+      waiting: 'Waiting for video or audio...',
+      ad_wait: 'Ad playing — waiting for main video...',
+      measuring: 'One-time frequency check on start...',
+      auto_btn: '🤖 Auto (Smart detection)',
+      convert_btn: '🔄 Always 440 → 432 Hz',
+      direct_btn: '💎 Direct 1:1 (432 = 432)',
+      remeasure_btn: '🔍 Re-measure now',
+      status_convert: '🔄 Active: 440 Hz → 432 Hz (-31.77c)',
+      status_direct: '✅ Active: Direct 1:1 (432 Hz = 432 Hz)',
+      r_manual_direct: 'Manual: Direct 1:1 (432 Hz stays 432 Hz)',
+      r_manual_convert: 'Manual: Always 440 Hz → 432 Hz (-31.77 cents)',
+      r_auto_wait: 'Auto: measures once playback starts',
+      r_fft_432: (f) => `432 Hz detected (${f} Hz) → Left 1:1 untouched`,
+      r_fft_440: (f) => `440 Hz detected (${f} Hz) → Tuned to 432 Hz`,
+      r_title_432: 'Title indicates 432 Hz / healing frequency → Left 1:1 untouched',
+      r_fallback_440: 'Standard 440 Hz assumed → Tuned to 432 Hz'
+    },
+    de: {
+      title: '🎵 432 Hz Smart DAC',
+      ready: 'Bereit',
+      waiting: 'Warte auf Video oder Audio...',
+      ad_wait: 'Werbung erkannt — warte auf das Hauptvideo...',
+      measuring: 'Einmalige Frequenzmessung beim Start...',
+      auto_btn: '🤖 Automatisch (Smarte Erkennung)',
+      convert_btn: '🔄 Immer 440 → 432 Hz',
+      direct_btn: '💎 Direkt 1:1 (432 = 432)',
+      remeasure_btn: '🔍 Jetzt neu messen',
+      status_convert: '🔄 Aktiv: 440 Hz → 432 Hz (-31,77c)',
+      status_direct: '✅ Aktiv: Direkt 1:1 (432 Hz = 432 Hz)',
+      r_manual_direct: 'Manuell: Direkt 1:1 (432 Hz bleibt 432 Hz)',
+      r_manual_convert: 'Manuell: Immer 440 Hz → 432 Hz (-31,77 Cents)',
+      r_auto_wait: 'Automatisch: misst sobald Wiedergabe startet',
+      r_fft_432: (f) => `432 Hz erkannt (${f} Hz) → Bleibt 1:1 unverändert`,
+      r_fft_440: (f) => `440 Hz erkannt (${f} Hz) → Auf 432 Hz abgestimmt`,
+      r_title_432: 'Titel nennt 432 Hz / Heilfrequenz → Bleibt 1:1 unverändert',
+      r_fallback_440: 'Standard 440 Hz angenommen → Auf 432 Hz abgestimmt'
+    },
+    fr: {
+      title: '🎵 432 Hz Smart DAC',
+      ready: 'Prêt',
+      waiting: 'En attente de vidéo ou d’audio...',
+      ad_wait: 'Publicité détectée — en attente de la vidéo...',
+      measuring: 'Analyse unique de fréquence au démarrage...',
+      auto_btn: '🤖 Auto (Détection intelligente)',
+      convert_btn: '🔄 Toujours 440 → 432 Hz',
+      direct_btn: '💎 Direct 1:1 (432 = 432)',
+      remeasure_btn: '🔍 Remesurer maintenant',
+      status_convert: '🔄 Actif : 440 Hz → 432 Hz (-31,77c)',
+      status_direct: '✅ Actif : Direct 1:1 (432 Hz = 432 Hz)',
+      r_manual_direct: 'Manuel : Direct 1:1 (432 Hz reste 432 Hz)',
+      r_manual_convert: 'Manuel : Toujours 440 Hz → 432 Hz (-31,77 cents)',
+      r_auto_wait: 'Auto : mesure dès le début de la lecture',
+      r_fft_432: (f) => `432 Hz détecté (${f} Hz) → Laissé 1:1 intact`,
+      r_fft_440: (f) => `440 Hz détecté (${f} Hz) → Accordé en 432 Hz`,
+      r_title_432: 'Le titre indique 432 Hz / fréquence harmonique → Laissé 1:1 intact',
+      r_fallback_440: 'Standard 440 Hz supposé → Accordé en 432 Hz'
+    },
+    es: {
+      title: '🎵 432 Hz Smart DAC',
+      ready: 'Listo',
+      waiting: 'Esperando vídeo o audio...',
+      ad_wait: 'Anuncio detectado — esperando el vídeo principal...',
+      measuring: 'Medición única de frecuencia al iniciar...',
+      auto_btn: '🤖 Automático (Detección inteligente)',
+      convert_btn: '🔄 Siempre 440 → 432 Hz',
+      direct_btn: '💎 Directo 1:1 (432 = 432)',
+      remeasure_btn: '🔍 Volver a medir ahora',
+      status_convert: '🔄 Activo: 440 Hz → 432 Hz (-31,77c)',
+      status_direct: '✅ Activo: Directo 1:1 (432 Hz = 432 Hz)',
+      r_manual_direct: 'Manual: Directo 1:1 (432 Hz sigue en 432 Hz)',
+      r_manual_convert: 'Manual: Siempre 440 Hz → 432 Hz (-31,77 cents)',
+      r_auto_wait: 'Auto: mide al comenzar la reproducción',
+      r_fft_432: (f) => `432 Hz detectado (${f} Hz) → Intacto 1:1`,
+      r_fft_440: (f) => `440 Hz detectado (${f} Hz) → Afinado a 432 Hz`,
+      r_title_432: 'El título indica 432 Hz / frecuencia sanadora → Intacto 1:1',
+      r_fallback_440: 'Estándar 440 Hz asumido → Afinado a 432 Hz'
+    }
+  };
+
+  const T = TEXTS[LANG] || TEXTS.en;
+
+  let userMode = 'auto';
   let activeRoute = 'direct';
   let isLocked = false;
-  let lastReason = 'Wacht op video of audio...';
+  let lastReason = T.waiting;
   let lastTrackSignature = '';
   let isApplyingRate = false;
   let measureTimer = null;
 
-  // Web Audio analyse (wordt alleen veilig gekoppeld bij same-origin / blob streams)
   let audioCtx = null;
   let analyser = null;
-  const hookedElements = new WeakMap(); // mediaEl -> { connected: bool }
+  const hookedElements = new WeakMap();
 
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = localStorage.getItem(STORAGE_KEY_MODE);
     if (saved === 'auto' || saved === 'direct' || saved === 'convert') {
       userMode = saved;
     }
   } catch (e) {}
+
+  function isYouTubeAdPlaying() {
+    return Boolean(document.querySelector('.ad-showing, .ad-interrupting, .ytp-ad-player-overlay'));
+  }
 
   function findActiveMedia() {
     const mediaList = Array.from(document.querySelectorAll('video, audio'));
@@ -98,9 +215,14 @@
     }
   }
 
-  function pageTitleMentions432() {
+  function pageTitleIndicatesKeepDirect() {
     const title = (document.title || '').toLowerCase();
-    return /\b432\s*hz\b/.test(title) || title.includes('432hz');
+    return (
+      /\b432\s*hz\b/.test(title) ||
+      title.includes('432hz') ||
+      /\b(174|285|396|417|528|639|741|852|963)\s*hz\b/.test(title) ||
+      /\bsolfeggio\b/.test(title)
+    );
   }
 
   function analyzeSpectrumOnce() {
@@ -201,21 +323,25 @@
     if (userMode !== 'auto' || !el) return;
     cancelMeasure();
 
-    // 1. Controleer eerst of live FFT-meting veilig mogelijk is (bijv. YouTube MSE blob-stream)
+    if (isYouTubeAdPlaying()) {
+      lastReason = T.ad_wait;
+      updateWidgetUI();
+      return;
+    }
+
     const canMeasureLive = ensureAnalyserForElement(el);
 
     if (!canMeasureLive) {
-      // Veilige fallback zonder ooit het geluid te dempen
       isLocked = true;
-      if (pageTitleMentions432()) {
-        applyRouteToMedia('direct', 'Titel bevat 432 Hz → Blijft 1:1 op 432 Hz [Vergrendeld]');
+      if (pageTitleIndicatesKeepDirect()) {
+        applyRouteToMedia('direct', T.r_title_432);
       } else {
-        applyRouteToMedia('convert', 'Standaard 440 Hz aangenomen → Afgestemd op 432 Hz [Vergrendeld]');
+        applyRouteToMedia('convert', T.r_fallback_440);
       }
       return;
     }
 
-    lastReason = 'Éénmalige meting bij start...';
+    lastReason = T.measuring;
     updateWidgetUI();
     let attempts = 0;
 
@@ -225,22 +351,28 @@
         cancelMeasure();
         return;
       }
+      if (isYouTubeAdPlaying()) {
+        cancelMeasure();
+        lastReason = T.ad_wait;
+        updateWidgetUI();
+        return;
+      }
       const res = analyzeSpectrumOnce();
       if (res && !res.silent) {
         cancelMeasure();
         isLocked = true;
         if (res.tuning === '432') {
-          applyRouteToMedia('direct', `432 Hz herkend (${res.freq.toFixed(1)} Hz) → Blijft 1:1 op 432 Hz`);
+          applyRouteToMedia('direct', T.r_fft_432(res.freq.toFixed(1)));
         } else {
-          applyRouteToMedia('convert', `440 Hz herkend (${res.freq.toFixed(1)} Hz) → Omgezet naar 432 Hz`);
+          applyRouteToMedia('convert', T.r_fft_440(res.freq.toFixed(1)));
         }
-      } else if (attempts >= 5) {
+      } else if (attempts >= 6) {
         cancelMeasure();
         isLocked = true;
-        if (pageTitleMentions432()) {
-          applyRouteToMedia('direct', 'Titel geeft 432 Hz aan → Blijft 1:1 op 432 Hz');
+        if (pageTitleIndicatesKeepDirect()) {
+          applyRouteToMedia('direct', T.r_title_432);
         } else {
-          applyRouteToMedia('convert', 'Standaard 440 Hz → Afgestemd op 432 Hz');
+          applyRouteToMedia('convert', T.r_fallback_440);
         }
       }
     }, 400);
@@ -248,31 +380,32 @@
 
   function setMode(mode) {
     userMode = mode;
-    try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEY_MODE, mode); } catch (e) {}
     cancelMeasure();
 
     const el = findActiveMedia();
     if (mode === 'direct') {
       isLocked = true;
-      applyRouteToMedia('direct', 'Handmatig: Direct 1:1 (432 Hz blijft 432 Hz)');
+      applyRouteToMedia('direct', T.r_manual_direct);
     } else if (mode === 'convert') {
       isLocked = true;
-      applyRouteToMedia('convert', 'Handmatig: Altijd 440 Hz → 432 Hz (-31,77 cents)');
+      applyRouteToMedia('convert', T.r_manual_convert);
     } else {
       isLocked = false;
       if (el && !el.paused) {
         startAutoCheck(el);
       } else {
-        applyRouteToMedia('direct', 'Automatisch: meet zodra afspelen start');
+        applyRouteToMedia('direct', T.r_auto_wait);
       }
     }
   }
 
   function bindMediaElement(el) {
-    if (!el || el.__walter432Bound) return;
-    el.__walter432Bound = true;
+    if (!el || el.__smartDac432Bound) return;
+    el.__smartDac432Bound = true;
 
     el.addEventListener('play', () => {
+      if (isYouTubeAdPlaying()) return;
       disablePitchPreservation(el);
       const sig = window.location.href + '|' + (el.currentSrc || '');
       if (sig !== lastTrackSignature) {
@@ -280,9 +413,9 @@
         isLocked = false;
       }
       if (userMode === 'convert') {
-        applyRouteToMedia('convert', 'Handmatig: Altijd 440 Hz → 432 Hz');
+        applyRouteToMedia('convert', T.r_manual_convert);
       } else if (userMode === 'direct') {
-        applyRouteToMedia('direct', 'Handmatig: Direct 1:1');
+        applyRouteToMedia('direct', T.r_manual_direct);
       } else if (!isLocked) {
         setTimeout(() => startAutoCheck(el), 350);
       } else {
@@ -291,7 +424,7 @@
     });
 
     el.addEventListener('ratechange', () => {
-      if (isApplyingRate) return;
+      if (isApplyingRate || isYouTubeAdPlaying()) return;
       const expected = activeRoute === 'convert' ? RATIO_432 : 1.0;
       if (activeRoute === 'convert' && Math.abs(el.playbackRate - expected) > 0.002 && Math.abs(el.playbackRate - 1.0) < 0.01) {
         disablePitchPreservation(el);
@@ -302,7 +435,6 @@
     });
   }
 
-  // --- Subtiel zwevend 432 Hz knopje & mini-paneel ---
   let pillBtn = null;
   let panelEl = null;
   let statusEl = null;
@@ -310,48 +442,25 @@
   let modeBtns = {};
 
   function buildWidget() {
-    if (document.getElementById('walter-432-root')) return;
+    if (document.getElementById('smart-dac-432-root') || !document.body) return;
 
     const root = document.createElement('div');
-    root.id = 'walter-432-root';
-    root.style.cssText = 'position:fixed;right:12px;bottom:72px;z-index:2147483647;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;';
+    root.id = 'smart-dac-432-root';
+    root.style.cssText = 'position:fixed;right:14px;bottom:72px;z-index:2147483647;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;';
 
     pillBtn = document.createElement('button');
     pillBtn.type = 'button';
     pillBtn.textContent = '🎵 432 Hz';
-    pillBtn.style.cssText = [
-      'background:rgba(15,23,42,0.92)',
-      'color:#34d399',
-      'border:1.5px solid #10b981',
-      'border-radius:999px',
-      'padding:8px 13px',
-      'font-size:13px',
-      'font-weight:700',
-      'box-shadow:0 4px 14px rgba(0,0,0,0.45)',
-      'cursor:pointer',
-      'touch-action:manipulation'
-    ].join(';');
+    pillBtn.style.cssText = 'background:rgba(15,23,42,0.92);color:#34d399;border:1.5px solid #10b981;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,0.45);cursor:pointer;touch-action:manipulation;';
 
     panelEl = document.createElement('div');
-    panelEl.style.cssText = [
-      'display:none',
-      'width:270px',
-      'background:#0f172a',
-      'color:#f8fafc',
-      'border:1px solid #334155',
-      'border-radius:14px',
-      'padding:13px',
-      'margin-bottom:8px',
-      'box-shadow:0 12px 30px rgba(0,0,0,0.55)',
-      'font-size:13px'
-    ].join(';');
+    panelEl.style.cssText = 'display:none;width:276px;max-width:calc(100vw - 28px);background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:14px;padding:13px;margin-bottom:8px;box-shadow:0 12px 30px rgba(0,0,0,0.55);font-size:13px;';
 
-    // Bouw UI zonder innerHTML (100% compatibel met YouTube Trusted Types in Firefox 160+)
     const header = document.createElement('div');
     header.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;';
     const titleEl = document.createElement('strong');
     titleEl.style.fontSize = '14px';
-    titleEl.textContent = '🎵 432 Hz Smart DAC';
+    titleEl.textContent = T.title;
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.textContent = '✕';
@@ -361,11 +470,11 @@
 
     statusEl = document.createElement('div');
     statusEl.style.cssText = 'font-weight:700;color:#34d399;margin-bottom:4px;';
-    statusEl.textContent = 'Gereed';
+    statusEl.textContent = T.ready;
 
     reasonEl = document.createElement('div');
     reasonEl.style.cssText = 'font-size:12px;color:#94a3b8;margin-bottom:10px;line-height:1.35;';
-    reasonEl.textContent = 'Wacht op audio...';
+    reasonEl.textContent = T.waiting;
 
     const btnCol = document.createElement('div');
     btnCol.style.cssText = 'display:flex;flex-direction:column;gap:6px;';
@@ -378,12 +487,12 @@
       return b;
     }
 
-    const btnAuto = makeModeBtn('🤖 Automatisch (Meet bij start)');
-    const btnConvert = makeModeBtn('🔄 Altijd 440 → 432 Hz');
-    const btnDirect = makeModeBtn('💎 Direct 1:1 (432 = 432)');
+    const btnAuto = makeModeBtn(T.auto_btn);
+    const btnConvert = makeModeBtn(T.convert_btn);
+    const btnDirect = makeModeBtn(T.direct_btn);
     const btnRemeasure = document.createElement('button');
     btnRemeasure.type = 'button';
-    btnRemeasure.textContent = '🔍 Meet nu éénmalig opnieuw';
+    btnRemeasure.textContent = T.remeasure_btn;
     btnRemeasure.style.cssText = 'padding:7px;border-radius:8px;border:1px solid #334155;background:#0b1220;color:#cbd5e1;font-size:12px;cursor:pointer;';
 
     btnCol.appendChild(btnAuto);
@@ -400,11 +509,7 @@
     root.appendChild(pillBtn);
     document.body.appendChild(root);
 
-    modeBtns = {
-      auto: btnAuto,
-      convert: btnConvert,
-      direct: btnDirect
-    };
+    modeBtns = { auto: btnAuto, convert: btnConvert, direct: btnDirect };
 
     pillBtn.addEventListener('click', () => {
       panelEl.style.display = panelEl.style.display === 'none' ? 'block' : 'none';
@@ -418,9 +523,10 @@
     btnDirect.addEventListener('click', () => setMode('direct'));
     btnRemeasure.addEventListener('click', () => {
       userMode = 'auto';
+      try { localStorage.setItem(STORAGE_KEY_MODE, 'auto'); } catch (e) {}
       isLocked = false;
       const el = findActiveMedia();
-      if (el) startAutoCheck(el);
+      if (el && !el.paused) startAutoCheck(el);
     });
 
     updateWidgetUI();
@@ -433,7 +539,7 @@
       pillBtn.style.color = '#60a5fa';
       pillBtn.style.borderColor = '#3b82f6';
       if (statusEl) {
-        statusEl.textContent = '🔄 Actief: 440 Hz → 432 Hz (-31,77c)';
+        statusEl.textContent = T.status_convert;
         statusEl.style.color = '#60a5fa';
       }
     } else {
@@ -441,7 +547,7 @@
       pillBtn.style.color = '#34d399';
       pillBtn.style.borderColor = '#10b981';
       if (statusEl) {
-        statusEl.textContent = '✅ Actief: Direct 1:1 (432 Hz = 432 Hz)';
+        statusEl.textContent = T.status_direct;
         statusEl.style.color = '#34d399';
       }
     }
@@ -459,10 +565,22 @@
     });
   }
 
-  // Observeer nieuwe video/audio elementen en navigatie op YouTube (SPA)
+  let wasAdPlaying = false;
+
   function scanMedia() {
     if (document.body) buildWidget();
     document.querySelectorAll('video, audio').forEach(bindMediaElement);
+
+    const adNow = isYouTubeAdPlaying();
+    if (adNow) {
+      wasAdPlaying = true;
+      return;
+    }
+    if (wasAdPlaying && !adNow) {
+      wasAdPlaying = false;
+      isLocked = false;
+    }
+
     const active = findActiveMedia();
     if (active && !active.paused) {
       const sig = window.location.href + '|' + (active.currentSrc || '');
@@ -472,16 +590,22 @@
         if (userMode === 'auto') {
           startAutoCheck(active);
         } else {
-          applyRouteToMedia(userMode === 'convert' ? 'convert' : 'direct', lastReason);
+          applyRouteToMedia(userMode === 'convert' ? 'convert' : 'direct', userMode === 'convert' ? T.r_manual_convert : T.r_manual_direct);
         }
+      } else if (!isLocked && userMode === 'auto' && !measureTimer) {
+        startAutoCheck(active);
       }
     }
   }
 
-  setInterval(scanMedia, 1200);
-  window.addEventListener('yt-navigate-finish', () => {
+  function onRouteChange() {
     isLocked = false;
+    lastTrackSignature = '';
     setTimeout(scanMedia, 500);
-  });
+  }
+
+  setInterval(scanMedia, 1200);
+  window.addEventListener('yt-navigate-finish', onRouteChange);
+  window.addEventListener('popstate', onRouteChange);
   scanMedia();
 })();
