@@ -145,6 +145,48 @@
       sec4_p1:
         'De 432 Hz Smart DAC v10 draait 100% lokaal op jouw eigen apparaat. Er worden geen bestanden geüpload, er zijn geen accounts, geen advertenties en geen trackers. Na installatie werkt de app zelfs in vliegtuigstand.',
 
+      yt_title: '📺 Live 432 Hz op YouTube, SoundCloud, Bandcamp & Vimeo (Browser-extensie & Uitbreidingsscript)',
+      yt_intro:
+        'De <strong>online web-app</strong> (en het losse offline <code>.html</code>-bestand) is gemaakt voor je <strong>eigen audiobestanden</strong> op je telefoon of computer. Wil je daarnaast muziek rechtstreeks op <strong>YouTube, SoundCloud, Bandcamp en Vimeo</strong> op 432 Hz beluisteren zonder iets te hoeven downloaden? Gebruik dan het <strong>kleine uitbreidingsscript</strong> of onze <strong>browser-extensie</strong>:',
+      yt_feat2:
+        '<strong>Reclame-slim &amp; eenvoudig bedienen:</strong> wacht bij YouTube-reclames netjes tot de echte video begint. Via het subtiele zwevende knopje <strong>🎵 432 Hz</strong> (of het werkbalk-icoontje) kies je altijd tussen <em>Automatisch</em>, <em>Altijd 440 → 432 Hz</em> of <em>Direct 1:1</em>.',
+      yt_compat_ok_title: '✅ Ondersteunde browsers',
+      yt_compat_ok_1:
+        '<strong>PC / Laptop (Windows, Mac &amp; Linux):</strong> Chrome, Edge, Brave, Opera, Vivaldi én Firefox.',
+      yt_compat_ok_2:
+        '<strong>Telefoon / Tablet (Android):</strong> <strong>Firefox voor Android</strong> (gratis in de Play Store).',
+      yt_compat_warn_title: '⚠️ Uitzonderingen',
+      yt_compat_warn_1:
+        '<strong>Chrome op telefoon (Android &amp; iPhone):</strong> mobiele Chrome blokkeert browser-extensies en scripts. <em>Oplossing op Android:</em> installeer de gratis <strong>Firefox</strong>-browser en open YouTube daar.',
+      yt_compat_warn_2:
+        '<strong>Safari (Mac, iPhone &amp; iPad):</strong> Apple ondersteunt deze standaard browser-extensies en scripts niet in Safari. <em>(De 432 Hz Smart DAC Web-App voor eigen audiobestanden werkt uiteraard wél op Safari!)</em>',
+      yt_opt_a_title: '📜 Optie A — Klein uitbreidingsscript (.user.js) — Ideaal voor Firefox (PC & Android)',
+      yt_opt_a_desc:
+        'De makkelijkste blijvende manier op Firefox Android (en werkt ook op Firefox, Chrome, Edge, Brave, Opera en Vivaldi op PC):',
+      yt_opt_a_s1:
+        'Installeer éénmalig de gratis add-on <strong>Violentmonkey</strong> (of <strong>Tampermonkey</strong>) in Firefox (PC of Android) of in je pc-browser.',
+      yt_opt_a_s2:
+        'Klik hieronder op <strong>Download Uitbreidingsscript (.user.js)</strong>.',
+      yt_opt_a_s3:
+        'Open het gedownloade bestand met Violentmonkey/Tampermonkey (of klik in Violentmonkey op <strong>+ → Nieuw script / Importeren</strong>) en bevestig met <strong>Installeren</strong>.',
+      yt_opt_a_s4:
+        'Open YouTube, SoundCloud, Bandcamp of Vimeo — rechtsonder verschijnt direct het <strong>🎵 432 Hz</strong>-knopje en de slimme detectie werkt automatisch!',
+      yt_btn_script: '⬇️ Download Uitbreidingsscript (.user.js)',
+      yt_opt_b_title: '🧩 Optie B — Browser-extensie (Chrome, Edge, Brave, Opera, Vivaldi op PC & Firefox PC)',
+      yt_opt_b_desc:
+        'Met werkbalk-icoontje én zwevend 432 Hz-knopje. Werkt direct op YouTube, SoundCloud, Bandcamp en Vimeo:',
+      yt_opt_b_s1:
+        'Download het zip-bestand hieronder en <strong>pak het uit</strong> naar een vaste map op je computer.',
+      yt_opt_b_s2:
+        '<strong>Chrome / Brave / Opera / Vivaldi:</strong> open <code>chrome://extensions</code> (in <strong>Edge</strong>: <code>edge://extensions</code>) en zet rechtsboven <strong>Ontwikkelaarsmodus</strong> aan.',
+      yt_opt_b_s3:
+        'Klik op <strong>Uitgepakte extensie laden</strong> en kies de uitgepakte map. <em>(In Firefox PC: open <code>about:debugging#/runtime/this-firefox</code> → <strong>Tijdelijke add-on laden</strong> → kies <code>manifest.json</code>.)</em>',
+      yt_opt_b_s4:
+        'Open YouTube, SoundCloud, Bandcamp of Vimeo en start een nummer — je ziet direct het <strong>🎵 432 Hz</strong>-knopje werken!',
+      yt_btn_ext: '⬇️ Download Browser-Extensie (.zip)',
+      yt_store_note:
+        '🚀 <strong>Binnenkort met één klik "Toevoegen aan browser":</strong> het extensiepakket is al volledig klaar voor de officiële Firefox Add-ons winkel (PC + Android) en Chrome Web Store / Edge Add-ons. Tot die winkelknop live staat kun je het uitbreidingsscript en de extensie hierboven al direct gebruiken.',
+
       extras_title: '⚙️ Extra’s voor gevorderden (optioneel)',
       extras_desc:
         'Voor bijna iedereen zijn de 2 opties op de startpagina alles wat je nodig hebt. Gebruik je Linux Mint/Ubuntu of wil je YouTube in Firefox Android op 432 Hz luisteren? Dan vind je hieronder twee kleine extra’s:',
@@ -296,6 +338,48 @@
       sec4_p1:
         '432 Hz Smart DAC v10 runs 100% locally on your own device. No audio is ever uploaded, and there are no accounts, ads, or trackers. Once installed, it even works in airplane mode.',
 
+      yt_title: '📺 Live 432 Hz on YouTube, SoundCloud, Bandcamp & Vimeo (Browser Extension & Userscript)',
+      yt_intro:
+        'The <strong>online web app</strong> (and standalone offline <code>.html</code> file) is built for your <strong>own audio files</strong> on your phone or computer. Want to listen in 432 Hz directly on <strong>YouTube, SoundCloud, Bandcamp, and Vimeo</strong> without downloading tracks? Use our lightweight <strong>userscript</strong> or <strong>browser extension</strong>:',
+      yt_feat2:
+        '<strong>Ad-smart &amp; effortless control:</strong> waits politely during YouTube ads until the actual video begins. Use the subtle floating <strong>🎵 432 Hz</strong> button (or toolbar icon) to switch between <em>Auto</em>, <em>Always 440 → 432 Hz</em>, or <em>Direct 1:1</em>.',
+      yt_compat_ok_title: '✅ Supported browsers',
+      yt_compat_ok_1:
+        '<strong>PC / Laptop (Windows, Mac &amp; Linux):</strong> Chrome, Edge, Brave, Opera, Vivaldi, and Firefox.',
+      yt_compat_ok_2:
+        '<strong>Phone / Tablet (Android):</strong> <strong>Firefox for Android</strong> (free on Google Play).',
+      yt_compat_warn_title: '⚠️ Exceptions',
+      yt_compat_warn_1:
+        '<strong>Chrome on mobile phones (Android &amp; iPhone):</strong> mobile Chrome blocks browser extensions and userscripts. <em>Android tip:</em> install the free <strong>Firefox</strong> app and open YouTube there.',
+      yt_compat_warn_2:
+        '<strong>Safari (Mac, iPhone &amp; iPad):</strong> Apple does not support standard Chrome/Firefox extensions or userscripts in Safari. <em>(The 432 Hz Smart DAC Web App for your own audio files works great on Safari!)</em>',
+      yt_opt_a_title: '📜 Option A — Lightweight Userscript (.user.js) — Best for Firefox (PC & Android)',
+      yt_opt_a_desc:
+        'The easiest permanent method on Firefox Android (and also works on Firefox, Chrome, Edge, Brave, Opera, and Vivaldi on PC):',
+      yt_opt_a_s1:
+        'Install the free <strong>Violentmonkey</strong> (or <strong>Tampermonkey</strong>) add-on once in Firefox (PC or Android) or your desktop browser.',
+      yt_opt_a_s2:
+        'Click <strong>Download Userscript (.user.js)</strong> below.',
+      yt_opt_a_s3:
+        'Open the file with Violentmonkey/Tampermonkey (or import it in Violentmonkey via <strong>+ → New / Import</strong>) and click <strong>Install</strong>.',
+      yt_opt_a_s4:
+        'Open YouTube, SoundCloud, Bandcamp, or Vimeo — the floating <strong>🎵 432 Hz</strong> button appears automatically with smart frequency detection!',
+      yt_btn_script: '⬇️ Download Userscript (.user.js)',
+      yt_opt_b_title: '🧩 Option B — Browser Extension (Chrome, Edge, Brave, Opera, Vivaldi on PC & Firefox PC)',
+      yt_opt_b_desc:
+        'Includes toolbar popup + floating 432 Hz button. Works live on YouTube, SoundCloud, Bandcamp, and Vimeo:',
+      yt_opt_b_s1:
+        'Download the zip package below and <strong>unzip it</strong> into a permanent folder on your computer.',
+      yt_opt_b_s2:
+        '<strong>Chrome / Brave / Opera / Vivaldi:</strong> open <code>chrome://extensions</code> (in <strong>Edge</strong>: <code>edge://extensions</code>) and enable <strong>Developer mode</strong> in the top-right corner.',
+      yt_opt_b_s3:
+        'Click <strong>Load unpacked</strong> and select the unzipped folder. <em>(In Firefox PC: open <code>about:debugging#/runtime/this-firefox</code> → <strong>Load Temporary Add-on</strong> → select <code>manifest.json</code>.)</em>',
+      yt_opt_b_s4:
+        'Open YouTube, SoundCloud, Bandcamp, or Vimeo and play a track — the <strong>🎵 432 Hz</strong> button activates automatically!',
+      yt_btn_ext: '⬇️ Download Browser Extension (.zip)',
+      yt_store_note:
+        '🚀 <strong>One-click "Add to browser" coming soon:</strong> the extension packages are ready for the official Firefox Add-ons store (PC + Android) and Chrome Web Store / Edge Add-ons. Until the store listings go live, you can already use both options above right away.',
+
       extras_title: '⚙️ Advanced extras (optional)',
       extras_desc:
         'For almost everyone, the 2 options on the home page are all you need. If you run Linux Mint/Ubuntu or want 432 Hz for YouTube in Firefox Android (Violentmonkey), here are two small optional extras:',
@@ -424,6 +508,48 @@
       sec4_title: '🔒 5. Volle Freiheit & Privatsphäre',
       sec4_p1: '432 Hz Smart DAC v10 läuft 100% lokal auf deinem Gerät — ohne Konten, Werbung oder Tracker, sogar im Flugmodus.',
 
+      yt_title: '📺 Live 432 Hz auf YouTube, SoundCloud, Bandcamp & Vimeo (Browser-Erweiterung & Skript)',
+      yt_intro:
+        'Die <strong>Online-Web-App</strong> (und die einzelne Offline-<code>.html</code>-Datei) ist für deine <strong>eigenen Audiodateien</strong> gedacht. Möchtest du Musik direkt auf <strong>YouTube, SoundCloud, Bandcamp und Vimeo</strong> in 432 Hz hören, ohne etwas herunterzuladen? Nutze unser <strong>kleines Erweiterungsskript</strong> oder unsere <strong>Browser-Erweiterung</strong>:',
+      yt_feat2:
+        '<strong>Werbe-smart &amp; einfach bedienbar:</strong> wartet bei YouTube-Werbung ab, bis das eigentliche Video startet. Über den schwebenden Knopf <strong>🎵 432 Hz</strong> (oder das Symbolleisten-Icon) wählst du jederzeit <em>Automatisch</em>, <em>Immer 440 → 432 Hz</em> oder <em>Direkt 1:1</em>.',
+      yt_compat_ok_title: '✅ Unterstützte Browser',
+      yt_compat_ok_1:
+        '<strong>PC / Laptop (Windows, Mac &amp; Linux):</strong> Chrome, Edge, Brave, Opera, Vivaldi und Firefox.',
+      yt_compat_ok_2:
+        '<strong>Smartphone / Tablet (Android):</strong> <strong>Firefox für Android</strong> (kostenlos im Play Store).',
+      yt_compat_warn_title: '⚠️ Ausnahmen',
+      yt_compat_warn_1:
+        '<strong>Chrome auf dem Smartphone (Android &amp; iPhone):</strong> mobiles Chrome blockiert Browser-Erweiterungen. <em>Android-Tipp:</em> Installiere die kostenlose <strong>Firefox</strong>-App und öffne YouTube dort.',
+      yt_compat_warn_2:
+        '<strong>Safari (Mac, iPhone &amp; iPad):</strong> Apple unterstützt diese Standard-Erweiterungen und Skripte nicht in Safari. <em>(Die 432 Hz Smart DAC Web-App für eigene Audiodateien funktioniert natürlich in Safari!)</em>',
+      yt_opt_a_title: '📜 Option A — Kleines Erweiterungsskript (.user.js) — Ideal für Firefox (PC & Android)',
+      yt_opt_a_desc:
+        'Der einfachste dauerhafte Weg auf Firefox Android (funktioniert auch in Firefox, Chrome, Edge, Brave, Opera und Vivaldi am PC):',
+      yt_opt_a_s1:
+        'Installiere einmalig das kostenlose Add-on <strong>Violentmonkey</strong> (oder <strong>Tampermonkey</strong>) in Firefox (PC oder Android) oder deinem PC-Browser.',
+      yt_opt_a_s2:
+        'Klicke unten auf <strong>Erweiterungsskript herunterladen (.user.js)</strong>.',
+      yt_opt_a_s3:
+        'Öffne die Datei mit Violentmonkey/Tampermonkey (oder importiere sie in Violentmonkey über <strong>+ → Neu / Importieren</strong>) und bestätige mit <strong>Installieren</strong>.',
+      yt_opt_a_s4:
+        'Öffne YouTube, SoundCloud, Bandcamp oder Vimeo — unten rechts erscheint sofort der <strong>🎵 432 Hz</strong>-Knopf!',
+      yt_btn_script: '⬇️ Erweiterungsskript herunterladen (.user.js)',
+      yt_opt_b_title: '🧩 Option B — Browser-Erweiterung (Chrome, Edge, Brave, Opera, Vivaldi am PC & Firefox PC)',
+      yt_opt_b_desc:
+        'Mit Symbolleisten-Menü und schwebendem 432 Hz-Knopf. Funktioniert direkt auf YouTube, SoundCloud, Bandcamp und Vimeo:',
+      yt_opt_b_s1:
+        'Lade die Zip-Datei unten herunter und <strong>entpacke sie</strong> in einen festen Ordner auf deinem Computer.',
+      yt_opt_b_s2:
+        '<strong>Chrome / Brave / Opera / Vivaldi:</strong> öffne <code>chrome://extensions</code> (in <strong>Edge</strong>: <code>edge://extensions</code>) und aktiviere oben rechts den <strong>Entwicklermodus</strong>.',
+      yt_opt_b_s3:
+        'Klicke auf <strong>Entpackte Erweiterung laden</strong> und wähle den entpackten Ordner. <em>(In Firefox PC: öffne <code>about:debugging#/runtime/this-firefox</code> → <strong>Temporäres Add-on laden</strong> → wähle <code>manifest.json</code>.)</em>',
+      yt_opt_b_s4:
+        'Öffne YouTube, SoundCloud, Bandcamp oder Vimeo und starte ein Lied — der <strong>🎵 432 Hz</strong>-Knopf ist sofort aktiv!',
+      yt_btn_ext: '⬇️ Browser-Erweiterung herunterladen (.zip)',
+      yt_store_note:
+        '🚀 <strong>Bald mit 1 Klick „Zum Browser hinzufügen“:</strong> die Erweiterungspakete sind bereits fertig für Firefox Add-ons (PC + Android) und den Chrome Web Store / Edge Add-ons. Bis zur Store-Freigabe kannst du beide Optionen oben sofort nutzen.',
+
       extras_title: '⚙️ Extras für Fortgeschrittene (optional)',
       extras_desc: 'Für fast alle reichen die 2 Optionen auf der Startseite völlig aus. Für Linux Mint/Ubuntu oder YouTube in Firefox Android (Violentmonkey) gibt es hier zwei kleine Extras:',
       extras_btn_lin: '🐧 Linux PC Paket (.zip) — Desktop-App & PipeWire DAC',
@@ -550,6 +676,48 @@
       sec4_title: '🔒 5. Liberté totale & vie privée',
       sec4_p1: '432 Hz Smart DAC v10 fonctionne 100% localement sur votre appareil — sans compte, publicité ni pistage, même en mode avion.',
 
+      yt_title: '📺 432 Hz en direct sur YouTube, SoundCloud, Bandcamp & Vimeo (Extension & Script)',
+      yt_intro:
+        'La <strong>web-app en ligne</strong> (et le fichier autonome hors-ligne <code>.html</code>) est conçue pour vos <strong>propres fichiers audio</strong>. Vous souhaitez aussi écouter directement <strong>YouTube, SoundCloud, Bandcamp et Vimeo</strong> en 432 Hz sans rien télécharger ? Utilisez notre <strong>petit script d’extension</strong> ou notre <strong>extension navigateur</strong> :',
+      yt_feat2:
+        '<strong>Intelligent face aux pubs &amp; simple à contrôler :</strong> attend la fin des publicités YouTube avant d’analyser la vraie vidéo. Le discret bouton flottant <strong>🎵 432 Hz</strong> (ou l’icône de barre d’outils) permet de choisir <em>Auto</em>, <em>Toujours 440 → 432 Hz</em> ou <em>Direct 1:1</em>.',
+      yt_compat_ok_title: '✅ Navigateurs pris en charge',
+      yt_compat_ok_1:
+        '<strong>PC / Ordinateur (Windows, Mac &amp; Linux) :</strong> Chrome, Edge, Brave, Opera, Vivaldi et Firefox.',
+      yt_compat_ok_2:
+        '<strong>Téléphone / Tablette (Android) :</strong> <strong>Firefox pour Android</strong> (gratuit sur le Play Store).',
+      yt_compat_warn_title: '⚠️ Exceptions',
+      yt_compat_warn_1:
+        '<strong>Chrome sur téléphone (Android &amp; iPhone) :</strong> Chrome mobile bloque les extensions. <em>Astuce Android :</em> installez l’application gratuite <strong>Firefox</strong> et ouvrez YouTube dedans.',
+      yt_compat_warn_2:
+        '<strong>Safari (Mac, iPhone &amp; iPad) :</strong> Apple ne prend pas en charge ces extensions et scripts standard dans Safari. <em>(La Web-App 432 Hz Smart DAC pour vos propres fichiers audio fonctionne bien sûr sur Safari !)</em>',
+      yt_opt_a_title: '📜 Option A — Petit script d’extension (.user.js) — Idéal pour Firefox (PC & Android)',
+      yt_opt_a_desc:
+        'La solution permanente la plus simple sur Firefox Android (fonctionne aussi sur Firefox, Chrome, Edge, Brave, Opera et Vivaldi sur PC) :',
+      yt_opt_a_s1:
+        'Installez une fois l’extension gratuite <strong>Violentmonkey</strong> (ou <strong>Tampermonkey</strong>) dans Firefox (PC ou Android) ou votre navigateur PC.',
+      yt_opt_a_s2:
+        'Cliquez ci-dessous sur <strong>Télécharger le script d’extension (.user.js)</strong>.',
+      yt_opt_a_s3:
+        'Ouvrez le fichier avec Violentmonkey/Tampermonkey (ou importez-le via <strong>+ → Nouveau / Importer</strong>) puis confirmez <strong>Installer</strong>.',
+      yt_opt_a_s4:
+        'Ouvrez YouTube, SoundCloud, Bandcamp ou Vimeo — le bouton flottant <strong>🎵 432 Hz</strong> apparaît automatiquement !',
+      yt_btn_script: '⬇️ Télécharger le script d’extension (.user.js)',
+      yt_opt_b_title: '🧩 Option B — Extension navigateur (Chrome, Edge, Brave, Opera, Vivaldi sur PC & Firefox PC)',
+      yt_opt_b_desc:
+        'Avec icône dans la barre d’outils et bouton flottant 432 Hz. Fonctionne en direct sur YouTube, SoundCloud, Bandcamp et Vimeo :',
+      yt_opt_b_s1:
+        'Téléchargez le fichier zip ci-dessous et <strong>décompressez-le</strong> dans un dossier fixe sur votre ordinateur.',
+      yt_opt_b_s2:
+        '<strong>Chrome / Brave / Opera / Vivaldi :</strong> ouvrez <code>chrome://extensions</code> (sur <strong>Edge</strong> : <code>edge://extensions</code>) et activez le <strong>Mode développeur</strong> en haut à droite.',
+      yt_opt_b_s3:
+        'Cliquez sur <strong>Charger l’extension non empaquetée</strong> et choisissez le dossier décompressé. <em>(Sur Firefox PC : ouvrez <code>about:debugging#/runtime/this-firefox</code> → <strong>Charger un module temporaire</strong> → choisissez <code>manifest.json</code>.)</em>',
+      yt_opt_b_s4:
+        'Ouvrez YouTube, SoundCloud, Bandcamp ou Vimeo et lancez un morceau — le bouton <strong>🎵 432 Hz</strong> fonctionne aussitôt !',
+      yt_btn_ext: '⬇️ Télécharger l’Extension Navigateur (.zip)',
+      yt_store_note:
+        '🚀 <strong>Bientôt en 1 clic « Ajouter au navigateur » :</strong> les paquets d’extension sont déjà prêts pour Firefox Add-ons (PC + Android) et Chrome Web Store / Edge Add-ons. En attendant la mise en ligne en boutique, les deux options ci-dessus fonctionnent déjà immédiatement.',
+
       extras_title: '⚙️ Extras avancés (optionnel)',
       extras_desc: 'Pour la grande majorité, les 2 options de la page d’accueil suffisent. Pour Linux Mint/Ubuntu ou YouTube sur Firefox Android (Violentmonkey), voici deux petits compléments :',
       extras_btn_lin: '🐧 Pack PC Linux (.zip) — App Bureau & DAC PipeWire',
@@ -675,6 +843,48 @@
 
       sec4_title: '🔒 5. Libertad total y privacidad',
       sec4_p1: '432 Hz Smart DAC v10 funciona 100% en tu propio dispositivo — sin cuentas, anuncios ni rastreadores, incluso en modo avión.',
+
+      yt_title: '📺 432 Hz en vivo en YouTube, SoundCloud, Bandcamp y Vimeo (Extensión y Script)',
+      yt_intro:
+        'La <strong>web-app en línea</strong> (y el archivo único sin conexión <code>.html</code>) está pensada para tus <strong>propios archivos de audio</strong>. ¿Quieres escuchar también <strong>YouTube, SoundCloud, Bandcamp y Vimeo</strong> directamente en 432 Hz sin descargar nada? Utiliza nuestro <strong>pequeño script de extensión</strong> o nuestra <strong>extensión de navegador</strong>:',
+      yt_feat2:
+        '<strong>Inteligente ante anuncios y control sencillo:</strong> espera en los anuncios de YouTube hasta que empieza el vídeo real. Con el botón flotante <strong>🎵 432 Hz</strong> (o el icono de la barra) eliges siempre entre <em>Automático</em>, <em>Siempre 440 → 432 Hz</em> o <em>Directo 1:1</em>.',
+      yt_compat_ok_title: '✅ Navegadores compatibles',
+      yt_compat_ok_1:
+        '<strong>PC / Portátil (Windows, Mac y Linux):</strong> Chrome, Edge, Brave, Opera, Vivaldi y Firefox.',
+      yt_compat_ok_2:
+        '<strong>Móvil / Tablet (Android):</strong> <strong>Firefox para Android</strong> (gratis en Play Store).',
+      yt_compat_warn_title: '⚠️ Excepciones',
+      yt_compat_warn_1:
+        '<strong>Chrome en móvil (Android y iPhone):</strong> Chrome móvil bloquea las extensiones. <em>Consejo Android:</em> instala la app gratuita <strong>Firefox</strong> y abre YouTube allí.',
+      yt_compat_warn_2:
+        '<strong>Safari (Mac, iPhone y iPad):</strong> Apple no admite estas extensiones y scripts estándar en Safari. <em>(¡La Web-App 432 Hz Smart DAC para tus propios archivos de audio sí funciona en Safari!)</em>',
+      yt_opt_a_title: '📜 Opción A — Pequeño script (.user.js) — Ideal para Firefox (PC y Android)',
+      yt_opt_a_desc:
+        'La forma permanente más sencilla en Firefox Android (también funciona en Firefox, Chrome, Edge, Brave, Opera y Vivaldi en PC):',
+      yt_opt_a_s1:
+        'Instala una sola vez el complemento gratuito <strong>Violentmonkey</strong> (o <strong>Tampermonkey</strong>) en Firefox (PC o Android) o en tu navegador de PC.',
+      yt_opt_a_s2:
+        'Haz clic abajo en <strong>Descargar script (.user.js)</strong>.',
+      yt_opt_a_s3:
+        'Abre el archivo con Violentmonkey/Tampermonkey (o impórtalo en Violentmonkey en <strong>+ → Nuevo / Importar</strong>) y pulsa <strong>Instalar</strong>.',
+      yt_opt_a_s4:
+        'Abre YouTube, SoundCloud, Bandcamp o Vimeo — ¡el botón flotante <strong>🎵 432 Hz</strong> aparece automáticamente!',
+      yt_btn_script: '⬇️ Descargar Script (.user.js)',
+      yt_opt_b_title: '🧩 Opción B — Extensión de navegador (Chrome, Edge, Brave, Opera, Vivaldi en PC y Firefox PC)',
+      yt_opt_b_desc:
+        'Con icono en la barra de herramientas y botón flotante 432 Hz. Funciona en directo en YouTube, SoundCloud, Bandcamp y Vimeo:',
+      yt_opt_b_s1:
+        'Descarga el archivo zip de abajo y <strong>descomprímelo</strong> en una carpeta fija de tu ordenador.',
+      yt_opt_b_s2:
+        '<strong>Chrome / Brave / Opera / Vivaldi:</strong> abre <code>chrome://extensions</code> (en <strong>Edge</strong>: <code>edge://extensions</code>) y activa el <strong>Modo de desarrollador</strong> arriba a la derecha.',
+      yt_opt_b_s3:
+        'Haz clic en <strong>Cargar descomprimida</strong> y elige la carpeta descomprimida. <em>(En Firefox PC: abre <code>about:debugging#/runtime/this-firefox</code> → <strong>Cargar complemento temporal</strong> → elige <code>manifest.json</code>.)</em>',
+      yt_opt_b_s4:
+        'Abre YouTube, SoundCloud, Bandcamp o Vimeo y reproduce un tema — ¡el botón <strong>🎵 432 Hz</strong> funciona al instante!',
+      yt_btn_ext: '⬇️ Descargar Extensión de Navegador (.zip)',
+      yt_store_note:
+        '🚀 <strong>Pronto con 1 clic «Añadir al navegador»:</strong> los paquetes de extensión ya están listos para Firefox Add-ons (PC + Android) y Chrome Web Store / Edge Add-ons. Hasta que las tiendas los publiquen, ya puedes usar ambas opciones de arriba hoy mismo.',
 
       extras_title: '⚙️ Extras avanzados (opcional)',
       extras_desc: 'Para casi todos, las 2 opciones de la página principal son más que suficientes. Si usas Linux Mint/Ubuntu o quieres 432 Hz para YouTube en Firefox Android (Violentmonkey), aquí tienes dos pequeños extras:',
