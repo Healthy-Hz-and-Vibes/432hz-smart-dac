@@ -1101,10 +1101,40 @@
     .cym-controls-bar {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: stretch;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 10px;
+    }
+    .cym-controls-bar .harm-tabs {
+      align-items: stretch;
+    }
+    .cym-controls-bar .harm-tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cym-shape-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 86px;
+      justify-content: center;
+    }
+    .cym-shape-stack .cym-shape-btn {
+      flex: 1;
+      min-width: 0;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .cym-full-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 11px;
+      white-space: nowrap;
     }
     .cym-palette-row {
       display: flex;
@@ -1175,6 +1205,388 @@
       border-color: rgba(52, 211, 153, 0.75);
       background: rgba(16, 185, 129, 0.14);
     }
+    /* Zang- & Toonhoogtemeter (432 / 440 Hz) in Harmonics-kaart */
+    .pitch-tuner-box {
+      background: rgba(11, 18, 32, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.92);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .pitch-tuner-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .pitch-tuner-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pitch-ref-group {
+      display: inline-flex;
+      background: #060a12;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .pitch-ref-btn {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+    }
+    .pitch-ref-btn.active {
+      background: rgba(16, 185, 129, 0.28);
+      color: #ecfdf5;
+      box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.65);
+    }
+    .pitch-readout-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+    .pitch-note-big {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: 0.02em;
+      min-width: 48px;
+    }
+    .pitch-note-big.in-tune { color: #34d399; }
+    .pitch-note-big.near-tune { color: #fbbf24; }
+    .pitch-hz-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+    .pitch-cents-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      min-width: 64px;
+      text-align: center;
+    }
+    .pitch-cents-badge.in-tune {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.7);
+      color: #6ee7b7;
+    }
+    .pitch-cents-badge.near-tune {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #fde68a;
+    }
+    .pitch-bar-track {
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(59,130,246,0.22) 0%, rgba(16,185,129,0.28) 44%, rgba(16,185,129,0.42) 50%, rgba(16,185,129,0.28) 56%, rgba(239,68,68,0.22) 100%);
+      border: 1px solid #334155;
+      overflow: hidden;
+    }
+    .pitch-bar-center {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      transform: translateX(-50%);
+      background: rgba(248, 250, 252, 0.75);
+      pointer-events: none;
+    }
+    .pitch-bar-sweet {
+      position: absolute;
+      left: 45%;
+      width: 10%;
+      top: 0;
+      bottom: 0;
+      background: rgba(52, 211, 153, 0.22);
+      pointer-events: none;
+    }
+    .pitch-bar-needle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: #94a3b8;
+      box-shadow: 0 0 8px rgba(148, 163, 184, 0.7);
+      transition: left 0.06s linear, background-color 0.12s ease;
+    }
+    .pitch-bar-needle.in-tune {
+      background: #34d399;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.95);
+    }
+    .pitch-bar-needle.near-tune {
+      background: #fbbf24;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.9);
+    }
+    .pitch-bar-needle.off-tune {
+      background: #60a5fa;
+      box-shadow: 0 0 10px rgba(96, 165, 250, 0.9);
+    }
+    .pitch-scale-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.67rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Live Spectrogram (Watervaldiagram) */
+    #spectrogramCanvas {
+      width: 100%;
+      height: 185px;
+      display: block;
+      background: #060a12;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      margin-bottom: 9px;
+    }
+    .spec-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .spec-pal-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .spec-mini-btn {
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .spec-mini-btn.active {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: rgba(96, 165, 250, 0.8);
+      color: #ffffff;
+    }
+
+    /* Aparte visualisatie-kaarten: Stereoscoop & Zang-formanten (met Fullscreen) */
+    .viz-header-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .viz-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(11, 18, 32, 0.82);
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .viz-stage:fullscreen {
+      background: #02040a;
+      border: none;
+      border-radius: 0;
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .viz-fs-exit {
+      display: none;
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      z-index: 5;
+    }
+    .viz-stage:fullscreen .viz-fs-exit {
+      display: inline-flex;
+    }
+    #stereoCanvas {
+      width: 100%;
+      height: 215px;
+      display: block;
+      background: #060a12;
+      border: 1px solid #334155;
+      border-radius: 9px;
+    }
+    #formantCanvas {
+      width: 100%;
+      height: 205px;
+      display: block;
+      background: #060a12;
+      border: 1px solid #334155;
+      border-radius: 9px;
+    }
+    .viz-stage:fullscreen #stereoCanvas {
+      width: min(92vw, calc(72vh * 520 / 240));
+      height: auto;
+      aspect-ratio: 520 / 240;
+    }
+    .viz-stage:fullscreen #formantCanvas {
+      width: min(92vw, calc(68vh * 640 / 210));
+      height: auto;
+      aspect-ratio: 640 / 210;
+    }
+    .viz-stage:fullscreen .corr-bar-wrap,
+    .viz-stage:fullscreen .formant-badges {
+      width: min(90vw, 760px);
+    }
+    .corr-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .corr-bar {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(239,68,68,0.45) 0%, rgba(245,158,11,0.35) 50%, rgba(16,185,129,0.55) 100%);
+      border: 1px solid #334155;
+    }
+    .corr-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: #f8fafc;
+      box-shadow: 0 0 8px rgba(248, 250, 252, 0.9);
+      transition: left 0.08s linear;
+    }
+    .viz-meta-line {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .formant-badges {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .formant-pill {
+      background: #060a12;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 4px 6px;
+      text-align: center;
+      font-size: 0.71rem;
+      color: #cbd5e1;
+    }
+    .formant-pill strong {
+      display: block;
+      font-size: 0.77rem;
+      color: #6ee7b7;
+    }
+    .vowel-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+    }
+
+    /* Interactieve Boventoon-Synthesizer */
+    .synth-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .synth-freq-bar {
+      background: rgba(11, 18, 32, 0.82);
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      border-radius: 11px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+    }
+    .synth-freq-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .synth-sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      background: rgba(11, 18, 32, 0.82);
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      border-radius: 12px;
+      padding: 10px 8px;
+      margin-bottom: 9px;
+    }
+    @media (max-width: 520px) {
+      .synth-sliders-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .synth-harm-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .synth-harm-pct {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+    .synth-harm-range {
+      writing-mode: vertical-lr;
+      direction: rtl;
+      width: 24px;
+      height: 86px;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+    .synth-harm-lbl {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .synth-harm-hz {
+      font-size: 0.64rem;
+      color: var(--muted);
+    }
+    .synth-presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
     .footer-note {
       text-align: center;
       font-size: 0.77rem;
@@ -1235,8 +1647,17 @@
   </div>
 
   <div class="app-columns">
-    <!-- KOLOM 1 (LINKS): Afstemmings-Modus, Speel Muziek, 5-Bands EQ, Test-Generator -->
+    <!-- KOLOM 1 (LINKS): Actieve Stand, Afstemmings-Modus, Speel Muziek, Afspeellijst, Harmonics + Zangmeter, 5-Bands EQ, Test-Generator -->
     <div class="app-col">
+      <div class="card" id="statusCard">
+        <div class="status-box" style="margin:0;">
+          <div id="modeBadge" class="badge badge-direct">✅ DIRECT 1:1 • 🛡️ v10.7</div>
+          <div id="statusTitle" class="status-line" data-t="status_ready"></div>
+          <div id="statusReason" class="reason-line" data-t="status_reason_ready"></div>
+          <canvas id="specCanvas" width="480" height="66"></canvas>
+        </div>
+      </div>
+
       <div class="card" id="modeCard">
         <div class="section-title" data-t="mode_section"></div>
         <div class="radio-list">
@@ -1374,6 +1795,32 @@
           </div>
         </div>
 
+        <!-- Zang- & Toonhoogtemeter (432 / 440 Hz) -->
+        <div class="pitch-tuner-box" id="pitchTunerBox">
+          <div class="pitch-tuner-head">
+            <div class="pitch-tuner-title" data-t="pitch_title">🎤 Zang- &amp; Toonhoogtemeter</div>
+            <div class="pitch-ref-group" role="group" aria-label="Pitch reference">
+              <button type="button" id="pitchRef432" class="pitch-ref-btn active" onclick="setPitchRef(432)">432 Hz</button>
+              <button type="button" id="pitchRef440" class="pitch-ref-btn" onclick="setPitchRef(440)">440 Hz</button>
+            </div>
+          </div>
+          <div class="pitch-readout-row">
+            <span id="pitchNoteVal" class="pitch-note-big">—</span>
+            <span id="pitchHzVal" class="pitch-hz-label" data-t="pitch_idle">Wacht op toon / zang...</span>
+            <span id="pitchCentsVal" class="pitch-cents-badge">0¢</span>
+          </div>
+          <div class="pitch-bar-track">
+            <div class="pitch-bar-sweet"></div>
+            <div class="pitch-bar-center"></div>
+            <div id="pitchBarNeedle" class="pitch-bar-needle"></div>
+          </div>
+          <div class="pitch-scale-row">
+            <span>-50¢ (♭)</span>
+            <span id="pitchCenterLbl">0¢ • A4 = 432 Hz</span>
+            <span>+50¢ (♯)</span>
+          </div>
+        </div>
+
         <div class="rec-panel">
           <div class="rec-meter-row">
             <span data-t="rec_meter_label"></span>
@@ -1405,97 +1852,6 @@
         </div>
 
         <div class="eq-note" data-t-html="harm_honest_tip"></div>
-      </div>
-
-      <div class="card" id="testCard">
-        <div class="section-title" data-t="test_title"></div>
-        <div class="subtitle" style="margin-bottom:10px;" data-t="test_desc"></div>
-        <div class="btn-group">
-          <button class="primary" onclick="playTestTone(432)" data-t-html="btn_test_432"></button>
-          <button class="blue" onclick="playTestTone(440)" data-t-html="btn_test_440"></button>
-          <button class="small-btn" onclick="stopTestTone()" data-t="btn_stop"></button>
-        </div>
-      </div>
-    </div>
-
-    <!-- KOLOM 2 (RECHTS): Actieve Stand, Chladni/Cymatics-Scherm, 5-Bands Equalizer -->
-    <div class="app-col">
-      <div class="card" id="statusCard">
-        <div class="status-box" style="margin:0;">
-          <div id="modeBadge" class="badge badge-direct">✅ DIRECT 1:1 • 🛡️ v10.7</div>
-          <div id="statusTitle" class="status-line" data-t="status_ready"></div>
-          <div id="statusReason" class="reason-line" data-t="status_reason_ready"></div>
-          <canvas id="specCanvas" width="480" height="66"></canvas>
-        </div>
-      </div>
-
-      <div class="card" id="cymaticsCard">
-        <div class="harm-header">
-          <div class="section-title" style="margin-bottom:0;" data-t="cym_title"></div>
-          <span id="cymStatusPill" class="harm-status-pill" data-t="cym_pill_ready"></span>
-        </div>
-        <div class="subtitle" style="margin-bottom:10px;" data-t="cym_desc"></div>
-
-        <div id="cymStage" class="cym-stage">
-          <div id="cymDishWrap" class="cym-dish-wrap">
-            <canvas id="cymaticsCanvas" width="260" height="260"></canvas>
-          </div>
-          <div id="cymReadout" class="cym-readout" data-t="cym_readout_ready"></div>
-        </div>
-
-        <div class="cym-controls-bar">
-          <div class="harm-tabs" style="margin-bottom:0;flex:1;min-width:220px;">
-            <button type="button" id="cymStyleSand" class="harm-tab-btn active" onclick="setCymaticsStyle('sand')" data-t="cym_style_sand"></button>
-            <button type="button" id="cymStyleWater" class="harm-tab-btn" onclick="setCymaticsStyle('water')" data-t="cym_style_water"></button>
-          </div>
-          <button type="button" class="mini-btn" style="padding:8px 11px;" onclick="toggleCymaticsFullscreen()" data-t="cym_btn_full"></button>
-        </div>
-
-        <div class="cym-shape-row" id="cymShapeRow">
-          <button type="button" class="cym-shape-btn active" data-shape="4" onclick="setCymaticsShape(4)" data-t="cym_sh_4"></button>
-          <button type="button" class="cym-shape-btn" data-shape="6" onclick="setCymaticsShape(6)" data-t="cym_sh_6"></button>
-          <button type="button" class="cym-shape-btn" data-shape="8" onclick="setCymaticsShape(8)" data-t="cym_sh_8"></button>
-          <button type="button" class="cym-shape-btn" data-shape="12" onclick="setCymaticsShape(12)" data-t="cym_sh_12"></button>
-          <button type="button" class="cym-shape-btn" data-shape="0" onclick="setCymaticsShape(0)" data-t="cym_sh_0"></button>
-        </div>
-
-        <div class="cym-palette-row" id="cymPaletteRow">
-          <button type="button" class="cym-pal-btn active" data-pal="natural" onclick="setCymaticsPalette('natural')">
-            <span class="cym-swatch" style="background:linear-gradient(135deg,#f8f5ec,#d6cdb8);"></span>
-            <span data-t="cym_pal_natural"></span>
-          </button>
-          <button type="button" class="cym-pal-btn" data-pal="prism" onclick="setCymaticsPalette('prism')">
-            <span class="cym-swatch" style="background:linear-gradient(135deg,#06b6d4,#10b981,#f59e0b,#ec4899);"></span>
-            <span data-t="cym_pal_prism"></span>
-          </button>
-          <button type="button" class="cym-pal-btn" data-pal="gold" onclick="setCymaticsPalette('gold')">
-            <span class="cym-swatch" style="background:linear-gradient(135deg,#059669,#14b8a6,#fbbf24);"></span>
-            <span data-t="cym_pal_gold"></span>
-          </button>
-          <button type="button" class="cym-pal-btn" data-pal="aurora" onclick="setCymaticsPalette('aurora')">
-            <span class="cym-swatch" style="background:linear-gradient(135deg,#7c3aed,#06b6d4,#f472b6);"></span>
-            <span data-t="cym_pal_aurora"></span>
-          </button>
-          <button type="button" class="cym-pal-btn" data-pal="solar" onclick="setCymaticsPalette('solar')">
-            <span class="cym-swatch" style="background:linear-gradient(135deg,#dc2626,#f97316,#fde047);"></span>
-            <span data-t="cym_pal_solar"></span>
-          </button>
-          <button type="button" class="cym-pal-btn" data-pal="ocean" onclick="setCymaticsPalette('ocean')">
-            <span class="cym-swatch" style="background:linear-gradient(135deg,#1d4ed8,#06b6d4,#e0f2fe);"></span>
-            <span data-t="cym_pal_ocean"></span>
-          </button>
-        </div>
-
-        <div class="cym-tracks-box">
-          <div class="cym-tracks-title" data-t="cym_tracks_title"></div>
-          <div class="cym-tracks-row">
-            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('chladniSweep')" data-t="cym_btn_t1"></button>
-            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('cym440')" data-t="cym_btn_t2"></button>
-            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('cym528')" data-t="cym_btn_t3"></button>
-          </div>
-        </div>
-
-        <div class="eq-note" data-t-html="cym_tip"></div>
       </div>
 
       <div class="card" id="eqCard">
@@ -1601,6 +1957,231 @@
         </div>
 
         <div class="eq-note" data-t-html="eq_note"></div>
+      </div>
+
+      <div class="card" id="testCard">
+        <div class="section-title" data-t="test_title"></div>
+        <div class="subtitle" style="margin-bottom:10px;" data-t="test_desc"></div>
+        <div class="btn-group">
+          <button class="primary" onclick="playTestTone(432)" data-t-html="btn_test_432"></button>
+          <button class="blue" onclick="playTestTone(440)" data-t-html="btn_test_440"></button>
+          <button class="small-btn" onclick="stopTestTone()" data-t="btn_stop"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- KOLOM 2 (RECHTS): Live Spectrogram, Chladni/Cymatics-Scherm, Extra Visualisaties (Stereoscoop & Zang-formanten), Interactieve Boventoon-Synthesizer -->
+    <div class="app-col">
+      <div class="card" id="spectrogramCard">
+        <div class="harm-header">
+          <div class="section-title" style="margin-bottom:0;" data-t="spec_title">🌈 Live Spectrogram</div>
+          <span id="specWatPill" class="harm-status-pill" data-t="spec_pill_idle">Klaar</span>
+        </div>
+        <canvas id="spectrogramCanvas" width="640" height="190"></canvas>
+        <div class="spec-toolbar">
+          <div class="spec-pal-group" id="specPalGroup">
+            <button type="button" class="spec-mini-btn active" data-spal="aurora" onclick="setSpecPalette('aurora')" data-t="spec_pal_aurora">Aurora</button>
+            <button type="button" class="spec-mini-btn" data-spal="magma" onclick="setSpecPalette('magma')" data-t="spec_pal_magma">Magma</button>
+            <button type="button" class="spec-mini-btn" data-spal="gold" onclick="setSpecPalette('gold')" data-t="spec_pal_gold">432 Goud</button>
+          </div>
+          <div class="spec-pal-group">
+            <button type="button" id="specPauseBtn" class="spec-mini-btn" onclick="toggleSpecPause()" data-t="spec_btn_pause">⏸ Pauze</button>
+            <button type="button" class="spec-mini-btn" onclick="clearSpectrogram()" data-t="spec_btn_clear">🧹 Wis</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="cymaticsCard">
+        <div class="harm-header">
+          <div class="section-title" style="margin-bottom:0;" data-t="cym_title"></div>
+          <span id="cymStatusPill" class="harm-status-pill" data-t="cym_pill_ready"></span>
+        </div>
+
+        <div id="cymStage" class="cym-stage">
+          <div id="cymDishWrap" class="cym-dish-wrap">
+            <canvas id="cymaticsCanvas" width="260" height="260"></canvas>
+          </div>
+          <div id="cymReadout" class="cym-readout" data-t="cym_readout_ready"></div>
+        </div>
+
+        <div class="cym-controls-bar">
+          <div class="harm-tabs" style="margin-bottom:0;flex:1;min-width:190px;">
+            <button type="button" id="cymStyleSand" class="harm-tab-btn active" onclick="setCymaticsStyle('sand')" data-t="cym_style_sand"></button>
+            <button type="button" id="cymStyleWater" class="harm-tab-btn" onclick="setCymaticsStyle('water')" data-t="cym_style_water"></button>
+          </div>
+          <div class="cym-shape-stack" id="cymShapeRow">
+            <button type="button" class="cym-shape-btn active" data-shape="4" onclick="setCymaticsShape(4)" data-t="cym_sh_4"></button>
+            <button type="button" class="cym-shape-btn" data-shape="0" onclick="setCymaticsShape(0)" data-t="cym_sh_0"></button>
+          </div>
+          <button type="button" class="mini-btn cym-full-btn" onclick="toggleCymaticsFullscreen()" data-t="cym_btn_full"></button>
+        </div>
+
+        <div class="cym-palette-row" id="cymPaletteRow">
+          <button type="button" class="cym-pal-btn active" data-pal="natural" onclick="setCymaticsPalette('natural')">
+            <span class="cym-swatch" style="background:linear-gradient(135deg,#f8f5ec,#d6cdb8);"></span>
+            <span data-t="cym_pal_natural"></span>
+          </button>
+          <button type="button" class="cym-pal-btn" data-pal="prism" onclick="setCymaticsPalette('prism')">
+            <span class="cym-swatch" style="background:linear-gradient(135deg,#06b6d4,#10b981,#f59e0b,#ec4899);"></span>
+            <span data-t="cym_pal_prism"></span>
+          </button>
+          <button type="button" class="cym-pal-btn" data-pal="gold" onclick="setCymaticsPalette('gold')">
+            <span class="cym-swatch" style="background:linear-gradient(135deg,#059669,#14b8a6,#fbbf24);"></span>
+            <span data-t="cym_pal_gold"></span>
+          </button>
+          <button type="button" class="cym-pal-btn" data-pal="aurora" onclick="setCymaticsPalette('aurora')">
+            <span class="cym-swatch" style="background:linear-gradient(135deg,#7c3aed,#06b6d4,#f472b6);"></span>
+            <span data-t="cym_pal_aurora"></span>
+          </button>
+          <button type="button" class="cym-pal-btn" data-pal="solar" onclick="setCymaticsPalette('solar')">
+            <span class="cym-swatch" style="background:linear-gradient(135deg,#dc2626,#f97316,#fde047);"></span>
+            <span data-t="cym_pal_solar"></span>
+          </button>
+          <button type="button" class="cym-pal-btn" data-pal="ocean" onclick="setCymaticsPalette('ocean')">
+            <span class="cym-swatch" style="background:linear-gradient(135deg,#1d4ed8,#06b6d4,#e0f2fe);"></span>
+            <span data-t="cym_pal_ocean"></span>
+          </button>
+        </div>
+
+        <div class="cym-tracks-box">
+          <div class="cym-tracks-title" data-t="cym_tracks_title"></div>
+          <div class="cym-tracks-row">
+            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('chladniSweep')" data-t="cym_btn_t1"></button>
+            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('cym440')" data-t="cym_btn_t2"></button>
+            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('cym528')" data-t="cym_btn_t3"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="stereoCard">
+        <div class="harm-header">
+          <div class="section-title" style="margin-bottom:0;" data-t="stereo_title">📡 Stereoscoop / Fasescoop</div>
+          <div class="viz-header-right">
+            <span id="stereoModeLbl" class="harm-status-pill">—</span>
+            <button type="button" class="mini-btn" style="padding:6px 10px;" onclick="toggleElementFullscreen('stereoStage')" data-t="cym_btn_full"></button>
+          </div>
+        </div>
+        <div id="stereoStage" class="viz-stage">
+          <button type="button" class="mini-btn viz-fs-exit" onclick="toggleElementFullscreen('stereoStage')" data-t="cym_btn_full"></button>
+          <canvas id="stereoCanvas" width="520" height="240"></canvas>
+          <div class="corr-bar-wrap">
+            <div class="corr-bar">
+              <div id="stereoCorrDot" class="corr-dot"></div>
+            </div>
+            <div class="viz-meta-line">
+              <span>-1</span>
+              <span id="stereoCorrVal" data-t="stereo_corr_idle">Fase: 0.00</span>
+              <span>+1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="formantCard">
+        <div class="harm-header">
+          <div class="section-title" style="margin-bottom:0;" data-t="formant_title">🗣️ Zang-formanten</div>
+          <div class="viz-header-right">
+            <span id="vowelBadge" class="vowel-pill">—</span>
+            <button type="button" class="mini-btn" style="padding:6px 10px;" onclick="toggleElementFullscreen('formantStage')" data-t="cym_btn_full"></button>
+          </div>
+        </div>
+        <div id="formantStage" class="viz-stage">
+          <button type="button" class="mini-btn viz-fs-exit" onclick="toggleElementFullscreen('formantStage')" data-t="cym_btn_full"></button>
+          <canvas id="formantCanvas" width="640" height="210"></canvas>
+          <div class="formant-badges">
+            <div class="formant-pill">F1<strong id="formantF1">—</strong></div>
+            <div class="formant-pill">F2<strong id="formantF2">—</strong></div>
+            <div class="formant-pill">F3<strong id="formantF3">—</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="synthCard">
+        <div class="harm-header">
+          <div class="section-title" style="margin-bottom:0;" data-t="synth_title">🎹 Interactieve Boventoon-Synthesizer</div>
+          <span id="synthStatusPill" class="harm-status-pill" data-t="synth_pill_off">Uit</span>
+        </div>
+
+        <div class="synth-top-row">
+          <button type="button" id="synthToggleBtn" class="primary" style="flex:1;min-width:130px;padding:9px 12px;font-size:0.84rem;" onclick="toggleHarmonicSynth()" data-t="synth_btn_start">▶ Start Synth</button>
+          <button type="button" id="synthStereoBtn" class="spec-mini-btn" style="padding:9px 11px;" onclick="toggleSynthStereo()" data-t="synth_stereo_mono">Stereo: Mono</button>
+          <div style="display:flex;align-items:center;gap:6px;flex:1;min-width:125px;">
+            <span style="font-size:0.75rem;color:#cbd5e1;" data-t="synth_vol">Vol</span>
+            <input type="range" id="synthVolSlider" class="seek-slider" min="0" max="100" step="1" value="55" oninput="setSynthVolume(this.value)" style="flex:1;" />
+            <span id="synthVolLbl" style="font-size:0.74rem;font-weight:700;color:#93c5fd;min-width:34px;text-align:right;">55%</span>
+          </div>
+        </div>
+
+        <div class="synth-freq-bar">
+          <div class="synth-freq-presets">
+            <button type="button" class="spec-mini-btn" onclick="setSynthFreq(108)">108 Hz</button>
+            <button type="button" class="spec-mini-btn" onclick="setSynthFreq(216)">216 Hz</button>
+            <button type="button" class="spec-mini-btn active" data-sfreq="432" onclick="setSynthFreq(432)">432 Hz</button>
+            <button type="button" class="spec-mini-btn" onclick="setSynthFreq(440)">440 Hz</button>
+            <button type="button" class="spec-mini-btn" onclick="setSynthFreq(528)">528 Hz</button>
+            <span id="synthFreqReadout" style="margin-left:auto;font-size:0.82rem;font-weight:800;color:#6ee7b7;align-self:center;">432.0 Hz</span>
+          </div>
+          <input type="range" id="synthFreqSlider" class="seek-slider" min="55" max="880" step="0.5" value="432" oninput="setSynthFreq(this.value)" />
+        </div>
+
+        <div class="synth-sliders-grid" id="synthHarmGrid">
+          <div class="synth-harm-col">
+            <span class="synth-harm-pct" id="shPct0">100%</span>
+            <input type="range" class="synth-harm-range" id="shRng0" min="0" max="100" value="100" oninput="setSynthHarmonic(0, this.value)" />
+            <span class="synth-harm-lbl">f1</span>
+            <span class="synth-harm-hz" id="shHz0">432</span>
+          </div>
+          <div class="synth-harm-col">
+            <span class="synth-harm-pct" id="shPct1">35%</span>
+            <input type="range" class="synth-harm-range" id="shRng1" min="0" max="100" value="35" oninput="setSynthHarmonic(1, this.value)" />
+            <span class="synth-harm-lbl">2f</span>
+            <span class="synth-harm-hz" id="shHz1">864</span>
+          </div>
+          <div class="synth-harm-col">
+            <span class="synth-harm-pct" id="shPct2">20%</span>
+            <input type="range" class="synth-harm-range" id="shRng2" min="0" max="100" value="20" oninput="setSynthHarmonic(2, this.value)" />
+            <span class="synth-harm-lbl">3f</span>
+            <span class="synth-harm-hz" id="shHz2">1.3k</span>
+          </div>
+          <div class="synth-harm-col">
+            <span class="synth-harm-pct" id="shPct3">10%</span>
+            <input type="range" class="synth-harm-range" id="shRng3" min="0" max="100" value="10" oninput="setSynthHarmonic(3, this.value)" />
+            <span class="synth-harm-lbl">4f</span>
+            <span class="synth-harm-hz" id="shHz3">1.7k</span>
+          </div>
+          <div class="synth-harm-col">
+            <span class="synth-harm-pct" id="shPct4">5%</span>
+            <input type="range" class="synth-harm-range" id="shRng4" min="0" max="100" value="5" oninput="setSynthHarmonic(4, this.value)" />
+            <span class="synth-harm-lbl">5f</span>
+            <span class="synth-harm-hz" id="shHz4">2.2k</span>
+          </div>
+          <div class="synth-harm-col">
+            <span class="synth-harm-pct" id="shPct5">0%</span>
+            <input type="range" class="synth-harm-range" id="shRng5" min="0" max="100" value="0" oninput="setSynthHarmonic(5, this.value)" />
+            <span class="synth-harm-lbl">6f</span>
+            <span class="synth-harm-hz" id="shHz5">2.6k</span>
+          </div>
+          <div class="synth-harm-col">
+            <span class="synth-harm-pct" id="shPct6">0%</span>
+            <input type="range" class="synth-harm-range" id="shRng6" min="0" max="100" value="0" oninput="setSynthHarmonic(6, this.value)" />
+            <span class="synth-harm-lbl">7f</span>
+            <span class="synth-harm-hz" id="shHz6">3.0k</span>
+          </div>
+          <div class="synth-harm-col">
+            <span class="synth-harm-pct" id="shPct7">0%</span>
+            <input type="range" class="synth-harm-range" id="shRng7" min="0" max="100" value="0" oninput="setSynthHarmonic(7, this.value)" />
+            <span class="synth-harm-lbl">8f</span>
+            <span class="synth-harm-hz" id="shHz7">3.5k</span>
+          </div>
+        </div>
+
+        <div class="synth-presets-row">
+          <button type="button" class="spec-mini-btn" onclick="applySynthPreset('pure')" data-t="synth_pre_pure">Zuivere Sinus</button>
+          <button type="button" class="spec-mini-btn" onclick="applySynthPreset('warm')" data-t="synth_pre_warm">Warm / Fluit</button>
+          <button type="button" class="spec-mini-btn" onclick="applySynthPreset('choir')" data-t="synth_pre_choir">Koor / Stem</button>
+          <button type="button" class="spec-mini-btn" onclick="applySynthPreset('bowl')" data-t="synth_pre_bowl">Klankschaal</button>
+          <button type="button" class="spec-mini-btn" onclick="applySynthPreset('organ')" data-t="synth_pre_organ">Rijk / Orgel</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1799,7 +2380,50 @@ const I18N = {
     rep_inf: '🔁 0 (∞)',
     rep_n: '🔁 {n}×',
     rep_prog: '🔁 {done}/{n}×',
-    rep_title: 'Herhalen: Uit, 0 (= onophoudelijk) of 1 t/m 5 keer'
+    rep_title: 'Herhalen: Uit, 0 (= onophoudelijk) of 1 t/m 5 keer',
+    pitch_title: '🎤 Zang- & Toonhoogtemeter',
+    pitch_idle: 'Wacht op toon / zang...',
+    pitch_in_tune: 'Zuiver',
+    pitch_low: 'Laag',
+    pitch_high: 'Hoog',
+    spec_title: '🌈 Live Spectrogram',
+    spec_pill_idle: 'Klaar',
+    spec_pill_live: '🌈 Live • {src}',
+    spec_pill_paused: '⏸ Gepauzeerd',
+    spec_pal_aurora: 'Aurora',
+    spec_pal_magma: 'Magma',
+    spec_pal_gold: '432 Goud',
+    spec_btn_pause: '⏸ Pauze',
+    spec_btn_resume: '▶ Hervat',
+    spec_btn_clear: '🧹 Wis',
+    eviz_title: '👁️ Extra Visualisaties',
+    eviz_pill_idle: 'Klaar',
+    eviz_pill_live: '✨ Live • {src}',
+    stereo_title: '📡 Stereoscoop / Fasescoop',
+    stereo_corr_idle: 'Fase: 0.00',
+    stereo_corr: 'Fase: {v}',
+    stereo_mono: 'Mono',
+    stereo_wide: 'Breed Stereo',
+    stereo_bal: 'Stereo',
+    stereo_phase: 'Tegenfase!',
+    formant_title: '🗣️ Zang-formanten',
+    synth_title: '🎹 Interactieve Boventoon-Synthesizer',
+    synth_pill_off: 'Uit',
+    synth_pill_on: '🎹 Live • {f} Hz',
+    synth_btn_start: '▶ Start Synth',
+    synth_btn_stop: '⏹ Stop Synth',
+    synth_stereo_mono: 'Stereo: Mono',
+    synth_stereo_wide: 'Stereo: Breed',
+    synth_vol: 'Vol',
+    synth_pre_pure: 'Zuivere Sinus',
+    synth_pre_warm: 'Warm / Fluit',
+    synth_pre_choir: 'Koor / Stem',
+    synth_pre_bowl: 'Klankschaal',
+    synth_pre_organ: 'Rijk / Orgel',
+    src_mic: 'Microfoon',
+    src_synth: 'Synth',
+    src_track: 'Muziek',
+    src_test: 'Testtoon'
   },
   en: {
     page_title: '432 Hz Smart DAC Player v10',
@@ -1985,7 +2609,50 @@ const I18N = {
     rep_inf: '🔁 0 (∞)',
     rep_n: '🔁 {n}×',
     rep_prog: '🔁 {done}/{n}×',
-    rep_title: 'Repeat: Off, 0 (= continuous loop), or 1 to 5 times'
+    rep_title: 'Repeat: Off, 0 (= continuous loop), or 1 to 5 times',
+    pitch_title: '🎤 Vocal & Pitch Tuner',
+    pitch_idle: 'Waiting for tone / voice...',
+    pitch_in_tune: 'In Tune',
+    pitch_low: 'Flat',
+    pitch_high: 'Sharp',
+    spec_title: '🌈 Live Spectrogram',
+    spec_pill_idle: 'Ready',
+    spec_pill_live: '🌈 Live • {src}',
+    spec_pill_paused: '⏸ Paused',
+    spec_pal_aurora: 'Aurora',
+    spec_pal_magma: 'Magma',
+    spec_pal_gold: '432 Gold',
+    spec_btn_pause: '⏸ Pause',
+    spec_btn_resume: '▶ Resume',
+    spec_btn_clear: '🧹 Clear',
+    eviz_title: '👁️ Extra Visualizations',
+    eviz_pill_idle: 'Ready',
+    eviz_pill_live: '✨ Live • {src}',
+    stereo_title: '📡 Stereoscope / Phase Scope',
+    stereo_corr_idle: 'Phase: 0.00',
+    stereo_corr: 'Phase: {v}',
+    stereo_mono: 'Mono',
+    stereo_wide: 'Wide Stereo',
+    stereo_bal: 'Stereo',
+    stereo_phase: 'Out of Phase!',
+    formant_title: '🗣️ Vocal Formants',
+    synth_title: '🎹 Interactive Harmonic Synthesizer',
+    synth_pill_off: 'Off',
+    synth_pill_on: '🎹 Live • {f} Hz',
+    synth_btn_start: '▶ Start Synth',
+    synth_btn_stop: '⏹ Stop Synth',
+    synth_stereo_mono: 'Stereo: Mono',
+    synth_stereo_wide: 'Stereo: Wide',
+    synth_vol: 'Vol',
+    synth_pre_pure: 'Pure Sine',
+    synth_pre_warm: 'Warm / Flute',
+    synth_pre_choir: 'Choir / Voice',
+    synth_pre_bowl: 'Singing Bowl',
+    synth_pre_organ: 'Rich / Organ',
+    src_mic: 'Microphone',
+    src_synth: 'Synth',
+    src_track: 'Music',
+    src_test: 'Test Tone'
   },
   de: {
     page_title: '432 Hz Smart DAC Player v10',
@@ -2165,7 +2832,50 @@ const I18N = {
     rep_inf: '🔁 0 (∞)',
     rep_n: '🔁 {n}×',
     rep_prog: '🔁 {done}/{n}×',
-    rep_title: 'Wiederholen: Aus, 0 (= endlos) oder 1 bis 5 Mal'
+    rep_title: 'Wiederholen: Aus, 0 (= endlos) oder 1 bis 5 Mal',
+    pitch_title: '🎤 Gesangs- & Stimmgerät',
+    pitch_idle: 'Warte auf Ton / Stimme...',
+    pitch_in_tune: 'Rein',
+    pitch_low: 'Tief',
+    pitch_high: 'Hoch',
+    spec_title: '🌈 Live-Spektrogramm',
+    spec_pill_idle: 'Bereit',
+    spec_pill_live: '🌈 Live • {src}',
+    spec_pill_paused: '⏸ Pausiert',
+    spec_pal_aurora: 'Aurora',
+    spec_pal_magma: 'Magma',
+    spec_pal_gold: '432 Gold',
+    spec_btn_pause: '⏸ Pause',
+    spec_btn_resume: '▶ Weiter',
+    spec_btn_clear: '🧹 Leeren',
+    eviz_title: '👁️ Extra-Visualisierungen',
+    eviz_pill_idle: 'Bereit',
+    eviz_pill_live: '✨ Live • {src}',
+    stereo_title: '📡 Stereoskop / Phasenskop',
+    stereo_corr_idle: 'Phase: 0.00',
+    stereo_corr: 'Phase: {v}',
+    stereo_mono: 'Mono',
+    stereo_wide: 'Breit Stereo',
+    stereo_bal: 'Stereo',
+    stereo_phase: 'Gegenphase!',
+    formant_title: '🗣️ Gesangsformanten',
+    synth_title: '🎹 Interaktiver Oberton-Synthesizer',
+    synth_pill_off: 'Aus',
+    synth_pill_on: '🎹 Live • {f} Hz',
+    synth_btn_start: '▶ Synth starten',
+    synth_btn_stop: '⏹ Synth stoppen',
+    synth_stereo_mono: 'Stereo: Mono',
+    synth_stereo_wide: 'Stereo: Breit',
+    synth_vol: 'Vol',
+    synth_pre_pure: 'Reiner Sinus',
+    synth_pre_warm: 'Warm / Flöte',
+    synth_pre_choir: 'Chor / Stimme',
+    synth_pre_bowl: 'Klangschale',
+    synth_pre_organ: 'Reich / Orgel',
+    src_mic: 'Mikrofon',
+    src_synth: 'Synth',
+    src_track: 'Musik',
+    src_test: 'Testton'
   },
   fr: {
     page_title: 'Lecteur 432 Hz Smart DAC v10',
@@ -2345,7 +3055,50 @@ const I18N = {
     rep_inf: '🔁 0 (∞)',
     rep_n: '🔁 {n}×',
     rep_prog: '🔁 {done}/{n}×',
-    rep_title: 'Répéter : Non, 0 (= en boucle infinie) ou 1 à 5 fois'
+    rep_title: 'Répéter : Non, 0 (= en boucle infinie) ou 1 à 5 fois',
+    pitch_title: '🎤 Accordeur Vocal & Hauteur',
+    pitch_idle: 'En attente de note / voix...',
+    pitch_in_tune: 'Juste',
+    pitch_low: 'Bas',
+    pitch_high: 'Haut',
+    spec_title: '🌈 Spectrogramme Live',
+    spec_pill_idle: 'Prêt',
+    spec_pill_live: '🌈 Live • {src}',
+    spec_pill_paused: '⏸ En pause',
+    spec_pal_aurora: 'Aurore',
+    spec_pal_magma: 'Magma',
+    spec_pal_gold: '432 Or',
+    spec_btn_pause: '⏸ Pause',
+    spec_btn_resume: '▶ Reprendre',
+    spec_btn_clear: '🧹 Effacer',
+    eviz_title: '👁️ Visualisations Supplémentaires',
+    eviz_pill_idle: 'Prêt',
+    eviz_pill_live: '✨ Live • {src}',
+    stereo_title: '📡 Stéréoscope / Phase',
+    stereo_corr_idle: 'Phase : 0.00',
+    stereo_corr: 'Phase : {v}',
+    stereo_mono: 'Mono',
+    stereo_wide: 'Stéréo Large',
+    stereo_bal: 'Stéréo',
+    stereo_phase: 'Hors phase !',
+    formant_title: '🗣️ Formants Vocaux',
+    synth_title: '🎹 Synthétiseur d’Harmoniques',
+    synth_pill_off: 'Arrêt',
+    synth_pill_on: '🎹 Live • {f} Hz',
+    synth_btn_start: '▶ Lancer Synth',
+    synth_btn_stop: '⏹ Arrêter Synth',
+    synth_stereo_mono: 'Stéréo : Mono',
+    synth_stereo_wide: 'Stéréo : Large',
+    synth_vol: 'Vol',
+    synth_pre_pure: 'Sinus Pur',
+    synth_pre_warm: 'Doux / Flûte',
+    synth_pre_choir: 'Chœur / Voix',
+    synth_pre_bowl: 'Bol Chantant',
+    synth_pre_organ: 'Riche / Orgue',
+    src_mic: 'Micro',
+    src_synth: 'Synth',
+    src_track: 'Musique',
+    src_test: 'Son Test'
   },
   es: {
     page_title: 'Reproductor 432 Hz Smart DAC v10',
@@ -2525,7 +3278,50 @@ const I18N = {
     rep_inf: '🔁 0 (∞)',
     rep_n: '🔁 {n}×',
     rep_prog: '🔁 {done}/{n}×',
-    rep_title: 'Repetir: No, 0 (= bucle infinito) o de 1 a 5 veces'
+    rep_title: 'Repetir: No, 0 (= bucle infinito) o de 1 a 5 veces',
+    pitch_title: '🎤 Afinador Vocal y Tono',
+    pitch_idle: 'Esperando tono / voz...',
+    pitch_in_tune: 'Afinado',
+    pitch_low: 'Bajo',
+    pitch_high: 'Alto',
+    spec_title: '🌈 Espectrograma en Vivo',
+    spec_pill_idle: 'Listo',
+    spec_pill_live: '🌈 Vivo • {src}',
+    spec_pill_paused: '⏸ Pausado',
+    spec_pal_aurora: 'Aurora',
+    spec_pal_magma: 'Magma',
+    spec_pal_gold: '432 Oro',
+    spec_btn_pause: '⏸ Pausa',
+    spec_btn_resume: '▶ Seguir',
+    spec_btn_clear: '🧹 Limpiar',
+    eviz_title: '👁️ Visualizaciones Extra',
+    eviz_pill_idle: 'Listo',
+    eviz_pill_live: '✨ Vivo • {src}',
+    stereo_title: '📡 Estereoscopio / Fase',
+    stereo_corr_idle: 'Fase: 0.00',
+    stereo_corr: 'Fase: {v}',
+    stereo_mono: 'Mono',
+    stereo_wide: 'Estéreo Amplio',
+    stereo_bal: 'Estéreo',
+    stereo_phase: '¡Fuera de fase!',
+    formant_title: '🗣️ Formantes Vocales',
+    synth_title: '🎹 Sintetizador de Armónicos',
+    synth_pill_off: 'Apagado',
+    synth_pill_on: '🎹 Vivo • {f} Hz',
+    synth_btn_start: '▶ Iniciar Synth',
+    synth_btn_stop: '⏹ Detener Synth',
+    synth_stereo_mono: 'Estéreo: Mono',
+    synth_stereo_wide: 'Estéreo: Amplio',
+    synth_vol: 'Vol',
+    synth_pre_pure: 'Seno Puro',
+    synth_pre_warm: 'Cálido / Flauta',
+    synth_pre_choir: 'Coro / Voz',
+    synth_pre_bowl: 'Cuenco Tibetano',
+    synth_pre_organ: 'Rico / Órgano',
+    src_mic: 'Micrófono',
+    src_synth: 'Synth',
+    src_track: 'Música',
+    src_test: 'Tono Test'
   }
 };
 
@@ -2692,6 +3488,7 @@ function applyAppLanguage(lang) {
   if (typeof renderSavedPlaylistsCache === 'function') renderSavedPlaylistsCache();
   if (typeof refreshHarmonicsLabels === 'function') refreshHarmonicsLabels();
   if (typeof refreshCymaticsLabels === 'function') refreshCymaticsLabels();
+  if (typeof refreshExtraVisualsLabels === 'function') refreshExtraVisualsLabels();
   if (typeof updateRepeatBtnUI === 'function') updateRepeatBtnUI();
   updateEqUI();
   updateUI(null, null, false);
@@ -4282,6 +5079,7 @@ function loadAllTestTracks() {
 async function loadTrack(index, autoPlay) {
   if (index < 0 || index >= playlist.length) return;
   stopTestTone();
+  if (typeof stopHarmonicSynth === 'function') stopHarmonicSynth();
   cancelMeasurement();
   player.pause();
 
@@ -4334,6 +5132,7 @@ async function togglePlayPause() {
   }
   if (player.paused) {
     stopTestTone();
+    if (typeof stopHarmonicSynth === 'function') stopHarmonicSynth();
     ensureEqReady();
     player.play().catch(() => {});
   } else {
@@ -4588,10 +5387,16 @@ function ensureEqReady() {
       eqMaster = eqAudioCtx.createGain();
       eqMaster.gain.value = appVolumePct / 100.0;
 
-      // Passieve read-only analyser voor live Cymatics als EQ aan staat (verandert audio niet!)
+      // Passieve read-only analyser voor live Cymatics, Spectrogram & Stereoscoop als EQ aan staat (verandert audio niet!)
       window.eqCymAnalyser = eqAudioCtx.createAnalyser();
       window.eqCymAnalyser.fftSize = 4096;
       window.eqCymAnalyser.smoothingTimeConstant = 0.72;
+
+      window.eqStereoSplitter = eqAudioCtx.createChannelSplitter(2);
+      window.eqStereoL = eqAudioCtx.createAnalyser();
+      window.eqStereoR = eqAudioCtx.createAnalyser();
+      window.eqStereoL.fftSize = 1024;
+      window.eqStereoR.fftSize = 1024;
 
       eqSource.connect(eqHeadroom);
       eqHeadroom.connect(eqPreamp);
@@ -4602,6 +5407,9 @@ function ensureEqReady() {
       eqShaper.connect(eqMaster);
       eqMaster.connect(eqAudioCtx.destination);
       eqMaster.connect(window.eqCymAnalyser);
+      eqMaster.connect(window.eqStereoSplitter);
+      window.eqStereoSplitter.connect(window.eqStereoL, 0);
+      window.eqStereoSplitter.connect(window.eqStereoR, 1);
       eqConnectedToCurrentPlayer = true;
       try { player.volume = 1.0; } catch (e) {}
     }
@@ -4620,8 +5428,11 @@ function disconnectEqForHardwareBypass() {
   const wasPlaying = !oldPlayer.paused && !oldPlayer.ended;
   oldPlayer.pause();
 
-  [eqSource, eqHeadroom, eqPreamp, eqLimiter, eqShaper, eqMaster, window.eqCymAnalyser].forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
+  [eqSource, eqHeadroom, eqPreamp, eqLimiter, eqShaper, eqMaster, window.eqCymAnalyser, window.eqStereoSplitter, window.eqStereoL, window.eqStereoR].forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} });
   window.eqCymAnalyser = null;
+  window.eqStereoSplitter = null;
+  window.eqStereoL = null;
+  window.eqStereoR = null;
   eqFilters.forEach((f) => { try { f.disconnect(); } catch (e) {} });
   if (eqAudioCtx) { const c = eqAudioCtx; eqAudioCtx = null; try { c.close(); } catch (e) {} }
   eqSource = eqHeadroom = eqPreamp = eqLimiter = eqShaper = eqMaster = null;
@@ -4779,6 +5590,7 @@ seekBar.addEventListener('touchend', commitSeekBar);
 
 function playTestTone(freq) {
   stopTestTone();
+  if (typeof stopHarmonicSynth === 'function') stopHarmonicSynth();
   cancelMeasurement();
   player.pause();
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -5199,9 +6011,15 @@ function renderHarmonicsSpectrum(dataArr, sampleRate, isDbArray, route) {
         ? T('harm_fund_res', { f: info.fundamentalHz.toFixed(1), n: overtoneCount })
         : T('harm_fund_single', { f: info.fundamentalHz.toFixed(1) });
       fEl.className = 'harm-metric-val good';
+      if (!isDbArray && typeof updatePitchTunerHz === 'function') {
+        updatePitchTunerHz(info.fundamentalHz);
+      }
     } else {
       fEl.textContent = T('harm_fund_none');
       fEl.className = 'harm-metric-val';
+      if (!isDbArray && typeof resetPitchTuner === 'function') {
+        resetPitchTuner();
+      }
     }
   }
   if (rEl) {
@@ -5284,6 +6102,15 @@ async function startLiveMic() {
     micAnalyser.fftSize = 8192;
     micAnalyser.smoothingTimeConstant = 0.72;
     micSourceNode.connect(micAnalyser);
+
+    window.micStereoSplitter = micAudioCtx.createChannelSplitter(2);
+    window.micStereoL = micAudioCtx.createAnalyser();
+    window.micStereoR = micAudioCtx.createAnalyser();
+    window.micStereoL.fftSize = 1024;
+    window.micStereoR.fftSize = 1024;
+    micSourceNode.connect(window.micStereoSplitter);
+    window.micStereoSplitter.connect(window.micStereoL, 0);
+    window.micStereoSplitter.connect(window.micStereoR, micActualChannels >= 2 ? 1 : 0);
 
     // Koppel ruwe PCM-opvang (AudioWorklet met automatische ScriptProcessor fallback)
     micSilentGain = micAudioCtx.createGain();
@@ -5382,6 +6209,10 @@ function stopLiveMic() {
   if (micRafId) { cancelAnimationFrame(micRafId); micRafId = null; }
   try { if (micCaptureNode) micCaptureNode.disconnect(); } catch (e) {}
   try { if (micAnalyser) micAnalyser.disconnect(); } catch (e) {}
+  try { if (window.micStereoSplitter) window.micStereoSplitter.disconnect(); } catch (e) {}
+  try { if (window.micStereoL) window.micStereoL.disconnect(); } catch (e) {}
+  try { if (window.micStereoR) window.micStereoR.disconnect(); } catch (e) {}
+  window.micStereoSplitter = window.micStereoL = window.micStereoR = null;
   try { if (micSourceNode) micSourceNode.disconnect(); } catch (e) {}
   try { if (micSilentGain) micSilentGain.disconnect(); } catch (e) {}
   if (micStream) {
@@ -5422,6 +6253,9 @@ function startMicHarmonicsLoop() {
       micAnalyser.getFloatFrequencyData(freqBins);
       if (harmMode === 'mic') {
         renderHarmonicsSpectrum(freqBins, micActualSampleRate, true, 'direct');
+      }
+      if (typeof updatePitchTunerFromAnalyser === 'function') {
+        updatePitchTunerFromAnalyser(micAnalyser, micActualSampleRate);
       }
     }
     micRafId = requestAnimationFrame(tick);
@@ -5866,7 +6700,7 @@ function initCymaticsGrid() {
 }
 
 function setCymaticsShape(sides) {
-  const valid = [4, 6, 8, 12, 0];
+  const valid = [4, 0];
   cymShape = valid.includes(Number(sides)) ? Number(sides) : 4;
   document.querySelectorAll('#cymShapeRow .cym-shape-btn').forEach((btn) => {
     btn.classList.toggle('active', Number(btn.getAttribute('data-shape')) === cymShape);
@@ -5912,14 +6746,22 @@ function setCymaticsPalette(pal) {
 }
 
 function toggleCymaticsFullscreen() {
-  const stage = document.getElementById('cymStage');
-  if (!stage) return;
-  if (document.fullscreenElement) {
+  toggleElementFullscreen('cymStage');
+}
+
+function toggleElementFullscreen(elId) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  if (document.fullscreenElement === el) {
     document.exitFullscreen().catch(() => {});
-  } else if (stage.requestFullscreen) {
-    stage.requestFullscreen().catch(() => {});
-  } else if (stage.webkitRequestFullscreen) {
-    try { stage.webkitRequestFullscreen(); } catch (e) {}
+  } else if (document.fullscreenElement) {
+    document.exitFullscreen().then(() => {
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+    }).catch(() => {});
+  } else if (el.requestFullscreen) {
+    el.requestFullscreen().catch(() => {});
+  } else if (el.webkitRequestFullscreen) {
+    try { el.webkitRequestFullscreen(); } catch (e) {}
   }
 }
 
@@ -5994,16 +6836,42 @@ async function buildCymaticsTimelineForTrack(track) {
       const raw = await file.slice(dataOff + sf * blockAlign, dataOff + (sf + winN) * blockAlign).arrayBuffer();
       const pv = new DataView(raw);
       let sumSq = 0;
+      const stereoPts = 64;
+      const stereoL = new Float32Array(stereoPts);
+      const stereoR = new Float32Array(stereoPts);
+      const stereoStep = Math.max(1, Math.floor(winN / stereoPts));
+      let sumLL = 0, sumRR = 0, sumLR = 0;
       for (let i = 0; i < winN; i++) {
         const pos = i * blockAlign;
-        let v = 0;
-        if (bps === 16) v = pv.getInt16(pos, true) / 32768.0;
-        else if (bps === 24) {
-          let s = (pv.getUint8(pos + 2) << 16) | (pv.getUint8(pos + 1) << 8) | pv.getUint8(pos);
-          if (s & 0x800000) s |= 0xFF000000;
-          v = s / 8388608.0;
-        } else if (bps === 32 && audioFormat === 3) v = pv.getFloat32(pos, true);
+        let vL = 0, vR = 0;
+        if (bps === 16) {
+          vL = pv.getInt16(pos, true) / 32768.0;
+          vR = numCh >= 2 ? pv.getInt16(pos + 2, true) / 32768.0 : vL;
+        } else if (bps === 24) {
+          let sL = (pv.getUint8(pos + 2) << 16) | (pv.getUint8(pos + 1) << 8) | pv.getUint8(pos);
+          if (sL & 0x800000) sL |= 0xFF000000;
+          vL = sL / 8388608.0;
+          if (numCh >= 2) {
+            let sR = (pv.getUint8(pos + 5) << 16) | (pv.getUint8(pos + 4) << 8) | pv.getUint8(pos + 3);
+            if (sR & 0x800000) sR |= 0xFF000000;
+            vR = sR / 8388608.0;
+          } else vR = vL;
+        } else if (bps === 32 && audioFormat === 3) {
+          vL = pv.getFloat32(pos, true);
+          vR = numCh >= 2 ? pv.getFloat32(pos + 4, true) : vL;
+        }
+        const v = 0.5 * (vL + vR);
         sumSq += v * v;
+        sumLL += vL * vL;
+        sumRR += vR * vR;
+        sumLR += vL * vR;
+        if (i % stereoStep === 0) {
+          const spIdx = Math.floor(i / stereoStep);
+          if (spIdx < stereoPts) {
+            stereoL[spIdx] = vL;
+            stereoR[spIdx] = vR;
+          }
+        }
         re[i] = v * hann[i];
         im[i] = 0;
       }
@@ -6011,23 +6879,44 @@ async function buildCymaticsTimelineForTrack(track) {
       let maxP = 1e-14, maxB = 4;
       let bassP = 0, midP = 0, highP = 0;
       const halfN = winN >> 1;
+      const powerBins = new Float32Array(halfN);
       for (let b = 2; b < halfN; b++) {
         const p = re[b] * re[b] + im[b] * im[b];
+        powerBins[b] = p;
         const f = b * binHz;
         if (f >= 60 && f <= 2000 && p > maxP) { maxP = p; maxB = b; }
         if (f < 250) bassP += p;
         else if (f < 1800) midP += p;
         else if (f < 16000) highP += p;
       }
+      const spec64 = new Uint8Array(64);
+      const minF = 40, maxF = Math.min(16000, sr * 0.48);
+      const refMaxP = Math.max(maxP, 1e-6);
+      for (let k = 0; k < 64; k++) {
+        const f0 = minF * Math.pow(maxF / minF, k / 64);
+        const f1 = minF * Math.pow(maxF / minF, (k + 1) / 64);
+        const b0 = Math.max(1, Math.floor(f0 / binHz));
+        const b1 = Math.min(halfN - 1, Math.max(b0, Math.ceil(f1 / binHz)));
+        let pk = 1e-14;
+        for (let b = b0; b <= b1; b++) if (powerBins[b] > pk) pk = powerBins[b];
+        const db = 10 * Math.log10(pk / refMaxP);
+        spec64[k] = Math.max(0, Math.min(255, Math.round(((db + 64) / 64) * 255)));
+      }
       const tot = Math.max(1e-12, bassP + midP + highP);
       const rms = Math.sqrt(sumSq / winN);
+      const corrDen = Math.sqrt(sumLL * sumRR);
+      const corr = corrDen > 1e-9 ? Math.max(-1, Math.min(1, sumLR / corrDen)) : 1.0;
       slices.push({
         t,
         freq: maxB * binHz,
         bass: Math.min(1, Math.pow(bassP / tot, 0.55)),
         mid: Math.min(1, Math.pow(midP / tot, 0.55)),
         high: Math.min(1, Math.pow(highP / tot, 0.55)),
-        energy: Math.min(1, rms * 3.2)
+        energy: Math.min(1, rms * 3.2),
+        spec64,
+        stereoL,
+        stereoR,
+        corr
       });
     }
     track.cymTimeline = slices;
@@ -6061,6 +6950,33 @@ function extractCymaticsInput() {
       mid: Math.min(1, mCnt ? (mSum / mCnt) * 1.6 : 0.3),
       high: Math.min(1, hCnt ? (hSum / hCnt) * 2.2 : 0.2),
       energy: en
+    };
+  }
+
+  // 1b. Interactieve Boventoon-Synthesizer
+  if (window.synthRunning && window.synthAnalyser && window.synthAudioCtx) {
+    const bins = new Float32Array(window.synthAnalyser.frequencyBinCount);
+    window.synthAnalyser.getFloatFrequencyData(bins);
+    const sr = window.synthAudioCtx.sampleRate || 48000;
+    const binHz = (sr / 2) / bins.length;
+    let bSum = 0, mSum = 0, hSum = 0, bCnt = 0, mCnt = 0, hCnt = 0;
+    for (let i = 2; i < bins.length; i++) {
+      const f = i * binHz;
+      const db = isFinite(bins[i]) ? bins[i] : -120;
+      const lin = Math.max(0, (db + 85) / 70);
+      if (f < 250) { bSum += lin; bCnt++; }
+      else if (f < 1800) { mSum += lin; mCnt++; }
+      else if (f < 16000) { hSum += lin; hCnt++; }
+    }
+    const overtoneEnergy = (window.synthHarmWeights || []).slice(1).reduce((a, b) => a + b, 0) / 4.5;
+    return {
+      active: true,
+      source: 'live',
+      freq: window.synthBaseFreq || 432,
+      bass: Math.min(1, Math.max(0.25, bCnt ? (bSum / bCnt) * 1.6 : 0.35)),
+      mid: Math.min(1, Math.max(0.45, mCnt ? (mSum / mCnt) * 1.8 : 0.65)),
+      high: Math.min(1, Math.max(0.15, overtoneEnergy)),
+      energy: Math.max(0.35, Math.min(0.95, (window.synthVolumePct || 55) / 85))
     };
   }
 
@@ -6333,16 +7249,20 @@ function drawCymaticsFrame(forceDraw) {
 }
 
 let cymLastTick = 0;
+let extraVizTickCount = 0;
 function cymaticsTick(ts) {
-  const active = (player && !player.paused && !player.ended) || Boolean(micStream) || Boolean(testOsc);
+  const active = (player && !player.paused && !player.ended) || Boolean(micStream) || Boolean(testOsc) || Boolean(window.synthRunning);
   if (!active) {
     cymRafId = null;
     drawCymaticsFrame(true);
+    if (typeof drawExtraVisualizersIdle === 'function') drawExtraVisualizersIdle();
     return;
   }
   if (ts - cymLastTick >= 34) { // ~29 fps: zijdezacht én accu-vriendelijk
     cymLastTick = ts;
+    extraVizTickCount++;
     drawCymaticsFrame(false);
+    if (typeof updateAllExtraVisualizers === 'function') updateAllExtraVisualizers(extraVizTickCount);
   }
   cymRafId = requestAnimationFrame(cymaticsTick);
 }
@@ -6357,9 +7277,9 @@ function refreshCymaticsLabels() {
   drawCymaticsFrame(true);
 }
 
-// Start Cymatics automatisch zodra speler, microfoon of test-toon actief wordt
+// Start Cymatics & extra visualisaties automatisch zodra speler, microfoon, synth of test-toon actief wordt
 setInterval(() => {
-  const active = (player && !player.paused && !player.ended) || Boolean(micStream) || Boolean(testOsc);
+  const active = (player && !player.paused && !player.ended) || Boolean(micStream) || Boolean(testOsc) || Boolean(window.synthRunning);
   if (active && !cymRafId) ensureCymaticsLoopRunning();
 }, 400);
 
@@ -6402,12 +7322,994 @@ function cycleRepeatMode() {
   updateRepeatBtnUI();
 }
 
+// =========================================================================
+// 1. ZANG- & TOONHOOGTEMETER (432 / 440 Hz)
+// =========================================================================
+let pitchRefHz = 432;
+let smoothedPitchHz = 0;
+const NOTE_NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+
+function setPitchRef(refHz) {
+  pitchRefHz = refHz === 440 ? 440 : 432;
+  const b432 = document.getElementById('pitchRef432');
+  const b440 = document.getElementById('pitchRef440');
+  const lbl = document.getElementById('pitchCenterLbl');
+  if (b432) b432.classList.toggle('active', pitchRefHz === 432);
+  if (b440) b440.classList.toggle('active', pitchRefHz === 440);
+  if (lbl) lbl.textContent = `0¢ • A4 = ${pitchRefHz} Hz`;
+  if (smoothedPitchHz > 0) updatePitchTunerHz(smoothedPitchHz, true);
+}
+
+function detectPitchAutocorr(buf, sampleRate) {
+  const SIZE = buf.length;
+  let rms = 0;
+  for (let i = 0; i < SIZE; i++) rms += buf[i] * buf[i];
+  rms = Math.sqrt(rms / SIZE);
+  if (rms < 0.012) return -1;
+
+  // Autocorrelatie in het zang- en instrumentbereik (65 Hz – 1400 Hz)
+  const minLag = Math.max(16, Math.floor(sampleRate / 1400));
+  const maxLag = Math.min(Math.floor(SIZE / 2), Math.floor(sampleRate / 65));
+  let bestLag = -1;
+  let bestCorr = 0;
+  const corrArr = new Float32Array(maxLag + 2);
+
+  for (let lag = minLag; lag <= maxLag; lag++) {
+    let sum = 0, normA = 0, normB = 0;
+    const lim = SIZE - lag;
+    for (let i = 0; i < lim; i += 2) {
+      const a = buf[i], b = buf[i + lag];
+      sum += a * b;
+      normA += a * a;
+      normB += b * b;
+    }
+    const denom = Math.sqrt(normA * normB);
+    const c = denom > 1e-8 ? sum / denom : 0;
+    corrArr[lag] = c;
+    if (c > bestCorr) {
+      bestCorr = c;
+      bestLag = lag;
+    }
+  }
+  if (bestCorr < 0.72 || bestLag <= minLag || bestLag >= maxLag) return -1;
+
+  // Parabolische interpolatie voor sub-sample nauwkeurigheid
+  const y1 = corrArr[bestLag - 1] || bestCorr;
+  const y2 = corrArr[bestLag];
+  const y3 = corrArr[bestLag + 1] || bestCorr;
+  const denom = (2 * y2 - y1 - y3);
+  const shift = Math.abs(denom) > 1e-6 ? 0.5 * (y3 - y1) / denom : 0;
+  return sampleRate / (bestLag + shift);
+}
+
+function updatePitchTunerFromAnalyser(analyserNode, sampleRate) {
+  if (!analyserNode) return;
+  const n = Math.min(2048, analyserNode.fftSize);
+  const td = new Float32Array(n);
+  analyserNode.getFloatTimeDomainData(td);
+  const hz = detectPitchAutocorr(td, sampleRate || 48000);
+  if (hz > 55 && hz < 1600) {
+    updatePitchTunerHz(hz);
+  } else {
+    smoothedPitchHz *= 0.85;
+    if (smoothedPitchHz < 40) resetPitchTuner();
+  }
+}
+
+function updatePitchTunerHz(hz, immediate = false) {
+  if (!isFinite(hz) || hz < 45 || hz > 2400) {
+    resetPitchTuner();
+    return;
+  }
+  if (immediate || smoothedPitchHz <= 0 || Math.abs(hz - smoothedPitchHz) / Math.max(1, smoothedPitchHz) > 0.08) {
+    smoothedPitchHz = hz;
+  } else {
+    smoothedPitchHz = smoothedPitchHz * 0.65 + hz * 0.35;
+  }
+
+  const f = smoothedPitchHz;
+  const midiFloat = 69 + 12 * Math.log2(f / pitchRefHz);
+  const midiRound = Math.round(midiFloat);
+  const cents = Math.max(-50, Math.min(50, Math.round((midiFloat - midiRound) * 100)));
+  const noteName = NOTE_NAMES[((midiRound % 12) + 12) % 12];
+  const octave = Math.floor(midiRound / 12) - 1;
+
+  const absCents = Math.abs(cents);
+  const stateCls = absCents <= 6 ? 'in-tune' : (absCents <= 18 ? 'near-tune' : 'off-tune');
+
+  const noteEl = document.getElementById('pitchNoteVal');
+  const hzEl = document.getElementById('pitchHzVal');
+  const centsEl = document.getElementById('pitchCentsVal');
+  const needleEl = document.getElementById('pitchBarNeedle');
+
+  if (noteEl) {
+    noteEl.textContent = `${noteName}${octave}`;
+    noteEl.className = `pitch-note-big ${stateCls === 'off-tune' ? '' : stateCls}`;
+  }
+  if (hzEl) {
+    const statusTxt = absCents <= 6 ? T('pitch_in_tune') : (cents < 0 ? T('pitch_low') : T('pitch_high'));
+    hzEl.textContent = `${f.toFixed(1)} Hz • ${statusTxt}`;
+  }
+  if (centsEl) {
+    centsEl.textContent = `${cents > 0 ? '+' : ''}${cents}¢`;
+    centsEl.className = `pitch-cents-badge ${stateCls === 'off-tune' ? '' : stateCls}`;
+  }
+  if (needleEl) {
+    const pct = 50 + (cents / 50) * 46;
+    needleEl.style.left = `${Math.max(4, Math.min(96, pct))}%`;
+    needleEl.className = `pitch-bar-needle ${stateCls}`;
+  }
+}
+
+function resetPitchTuner() {
+  smoothedPitchHz = 0;
+  const noteEl = document.getElementById('pitchNoteVal');
+  const hzEl = document.getElementById('pitchHzVal');
+  const centsEl = document.getElementById('pitchCentsVal');
+  const needleEl = document.getElementById('pitchBarNeedle');
+  if (noteEl) { noteEl.textContent = '—'; noteEl.className = 'pitch-note-big'; }
+  if (hzEl) hzEl.textContent = T('pitch_idle');
+  if (centsEl) { centsEl.textContent = '0¢'; centsEl.className = 'pitch-cents-badge'; }
+  if (needleEl) { needleEl.style.left = '50%'; needleEl.className = 'pitch-bar-needle'; }
+}
+
+// =========================================================================
+// 2. LIVE SPECTROGRAM (WATERVALDIAGRAM)
+// =========================================================================
+const specWatCanvas = document.getElementById('spectrogramCanvas');
+const specWatCtx = specWatCanvas ? specWatCanvas.getContext('2d') : null;
+const specBufCanvas = document.createElement('canvas');
+const SPEC_AXIS_W = 42;
+const SPEC_PLOT_W = specWatCanvas ? (specWatCanvas.width - SPEC_AXIS_W) : 598;
+const SPEC_PLOT_H = specWatCanvas ? specWatCanvas.height : 190;
+specBufCanvas.width = SPEC_PLOT_W;
+specBufCanvas.height = SPEC_PLOT_H;
+const specBufCtx = specBufCanvas.getContext('2d');
+let specPalette = 'aurora'; // 'aurora' | 'magma' | 'gold'
+let specPaused = false;
+
+const SPEC_PALETTES = {
+  aurora: [[6, 10, 18], [15, 36, 92], [6, 148, 162], [16, 185, 129], [251, 191, 36], [255, 250, 220]],
+  magma:  [[6, 10, 18], [46, 16, 101], [157, 23, 77], [234, 88, 12], [250, 204, 21], [255, 255, 240]],
+  gold:   [[6, 10, 18], [8, 47, 73], [13, 148, 136], [52, 211, 153], [245, 158, 11], [254, 243, 199]]
+};
+
+function specColorForVal(v01) {
+  const stops = SPEC_PALETTES[specPalette] || SPEC_PALETTES.aurora;
+  const t = Math.max(0, Math.min(1, v01)) * (stops.length - 1);
+  const i0 = Math.floor(t);
+  const i1 = Math.min(stops.length - 1, i0 + 1);
+  const f = t - i0;
+  const a = stops[i0], b = stops[i1];
+  return [
+    Math.round(a[0] + (b[0] - a[0]) * f),
+    Math.round(a[1] + (b[1] - a[1]) * f),
+    Math.round(a[2] + (b[2] - a[2]) * f)
+  ];
+}
+
+function setSpecPalette(pal) {
+  if (!SPEC_PALETTES[pal]) return;
+  specPalette = pal;
+  document.querySelectorAll('#specPalGroup .spec-mini-btn').forEach((b) => {
+    b.classList.toggle('active', b.getAttribute('data-spal') === pal);
+  });
+}
+
+function toggleSpecPause() {
+  specPaused = !specPaused;
+  const btn = document.getElementById('specPauseBtn');
+  if (btn) {
+    btn.textContent = specPaused ? T('spec_btn_resume') : T('spec_btn_pause');
+    btn.classList.toggle('active', specPaused);
+  }
+  const pill = document.getElementById('specWatPill');
+  if (pill && specPaused) pill.textContent = T('spec_pill_paused');
+}
+
+function drawSpectrogramAxis() {
+  if (!specWatCtx || !specWatCanvas) return;
+  const W = specWatCanvas.width, H = specWatCanvas.height;
+  specWatCtx.fillStyle = '#060a12';
+  specWatCtx.fillRect(0, 0, SPEC_AXIS_W, H);
+  specWatCtx.drawImage(specBufCanvas, SPEC_AXIS_W, 0);
+
+  const minF = 40, maxF = 16000;
+  const fToY = (f) => {
+    const n = Math.log(Math.max(minF, Math.min(maxF, f)) / minF) / Math.log(maxF / minF);
+    return Math.round(H - 6 - n * (H - 12));
+  };
+
+  specWatCtx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+  specWatCtx.lineWidth = 1;
+  specWatCtx.beginPath();
+  specWatCtx.moveTo(SPEC_AXIS_W - 0.5, 0);
+  specWatCtx.lineTo(SPEC_AXIS_W - 0.5, H);
+  specWatCtx.stroke();
+
+  const ticks = [
+    { f: 60, lbl: '60' },
+    { f: 200, lbl: '200' },
+    { f: 432, lbl: '432', accent: true },
+    { f: 1000, lbl: '1k' },
+    { f: 4000, lbl: '4k' },
+    { f: 12000, lbl: '12k' }
+  ];
+  specWatCtx.font = 'bold 9.5px sans-serif';
+  specWatCtx.textAlign = 'right';
+  ticks.forEach((tk) => {
+    const y = fToY(tk.f);
+    specWatCtx.fillStyle = tk.accent ? '#34d399' : '#94a3b8';
+    specWatCtx.fillText(tk.lbl, SPEC_AXIS_W - 5, y + 3);
+    if (tk.accent) {
+      specWatCtx.save();
+      specWatCtx.setLineDash([4, 4]);
+      specWatCtx.strokeStyle = 'rgba(52, 211, 153, 0.42)';
+      specWatCtx.beginPath();
+      specWatCtx.moveTo(SPEC_AXIS_W, y + 0.5);
+      specWatCtx.lineTo(W, y + 0.5);
+      specWatCtx.stroke();
+      specWatCtx.restore();
+    }
+  });
+  specWatCtx.textAlign = 'left';
+}
+
+function clearSpectrogram() {
+  if (!specBufCtx) return;
+  specBufCtx.fillStyle = '#060a12';
+  specBufCtx.fillRect(0, 0, SPEC_PLOT_W, SPEC_PLOT_H);
+  drawSpectrogramAxis();
+}
+
+function drawSpectrogramColumn(spec64) {
+  if (!specBufCtx || !specWatCtx || specPaused) return;
+  const shiftPx = 2;
+  specBufCtx.drawImage(specBufCanvas, shiftPx, 0, SPEC_PLOT_W - shiftPx, SPEC_PLOT_H, 0, 0, SPEC_PLOT_W - shiftPx, SPEC_PLOT_H);
+
+  const img = specBufCtx.createImageData(shiftPx, SPEC_PLOT_H);
+  const data = img.data;
+  for (let y = 0; y < SPEC_PLOT_H; y++) {
+    const norm = 1 - (y / Math.max(1, SPEC_PLOT_H - 1));
+    const idxF = norm * (spec64.length - 1);
+    const i0 = Math.floor(idxF);
+    const i1 = Math.min(spec64.length - 1, i0 + 1);
+    const frac = idxF - i0;
+    const raw = (spec64[i0] * (1 - frac) + spec64[i1] * frac) / 255;
+    const boosted = Math.pow(Math.max(0, Math.min(1, raw)), 0.88);
+    const [r, g, b] = specColorForVal(boosted);
+    for (let x = 0; x < shiftPx; x++) {
+      const p = (y * shiftPx + x) * 4;
+      data[p] = r; data[p + 1] = g; data[p + 2] = b; data[p + 3] = 255;
+    }
+  }
+  specBufCtx.putImageData(img, SPEC_PLOT_W - shiftPx, 0);
+  drawSpectrogramAxis();
+}
+
+// =========================================================================
+// 3. EXTRA VISUALISATIES: STEREOSCOOP / FASESCOOP & ZANG-FORMANTEN (F1-F3)
+// =========================================================================
+const stereoCanvas = document.getElementById('stereoCanvas');
+const stereoCtx = stereoCanvas ? stereoCanvas.getContext('2d') : null;
+const formantCanvas = document.getElementById('formantCanvas');
+const formantCtx = formantCanvas ? formantCanvas.getContext('2d') : null;
+
+function drawStereoBackdrop() {
+  if (!stereoCtx || !stereoCanvas) return;
+  const W = stereoCanvas.width, H = stereoCanvas.height;
+  const cx = W / 2, cy = H / 2, r = Math.min(W, H) * 0.43;
+  stereoCtx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+  stereoCtx.lineWidth = 1;
+  stereoCtx.beginPath();
+  stereoCtx.arc(cx, cy, r, 0, Math.PI * 2);
+  stereoCtx.stroke();
+  stereoCtx.beginPath();
+  stereoCtx.moveTo(cx, cy - r); stereoCtx.lineTo(cx, cy + r);
+  stereoCtx.moveTo(cx - r, cy); stereoCtx.lineTo(cx + r, cy);
+  stereoCtx.moveTo(cx - r * 0.707, cy - r * 0.707); stereoCtx.lineTo(cx + r * 0.707, cy + r * 0.707);
+  stereoCtx.moveTo(cx + r * 0.707, cy - r * 0.707); stereoCtx.lineTo(cx - r * 0.707, cy + r * 0.707);
+  stereoCtx.stroke();
+
+  stereoCtx.fillStyle = 'rgba(148, 163, 184, 0.7)';
+  stereoCtx.font = 'bold 9.5px sans-serif';
+  stereoCtx.textAlign = 'center';
+  stereoCtx.fillText('M (+)', cx, cy - r - 4);
+  stereoCtx.fillText('L', cx - r * 0.78, cy - r * 0.74);
+  stereoCtx.fillText('R', cx + r * 0.78, cy - r * 0.74);
+  stereoCtx.textAlign = 'left';
+}
+
+function drawStereoscopeFrame(bufL, bufR, corrOverride) {
+  if (!stereoCtx || !stereoCanvas) return;
+  const W = stereoCanvas.width, H = stereoCanvas.height;
+  const cx = W / 2, cy = H / 2, r = Math.min(W, H) * 0.42;
+
+  // Subtiele nagloei-vervaging (phosphor trail)
+  stereoCtx.fillStyle = 'rgba(6, 10, 18, 0.28)';
+  stereoCtx.fillRect(0, 0, W, H);
+  drawStereoBackdrop();
+
+  if (!bufL || !bufR || bufL.length === 0) {
+    const dot = document.getElementById('stereoCorrDot');
+    const cVal = document.getElementById('stereoCorrVal');
+    const mLbl = document.getElementById('stereoModeLbl');
+    if (dot) dot.style.left = '50%';
+    if (cVal) cVal.textContent = T('stereo_corr_idle');
+    if (mLbl) mLbl.textContent = '—';
+    return;
+  }
+
+  let sumLL = 0, sumRR = 0, sumLR = 0, maxAmp = 0.01;
+  const n = Math.min(bufL.length, bufR.length);
+  for (let i = 0; i < n; i++) {
+    const l = bufL[i], rr = bufR[i];
+    sumLL += l * l;
+    sumRR += rr * rr;
+    sumLR += l * rr;
+    const a = Math.max(Math.abs(l), Math.abs(rr));
+    if (a > maxAmp) maxAmp = a;
+  }
+  const scale = Math.min(3.5, 0.85 / Math.max(0.18, maxAmp));
+  const denom = Math.sqrt(sumLL * sumRR);
+  const corr = typeof corrOverride === 'number'
+    ? corrOverride
+    : (denom > 1e-7 ? Math.max(-1, Math.min(1, sumLR / denom)) : 1.0);
+
+  // Lissajous M/S plot: verticaal = Mid (L+R), horizontaal = Side (L-R)
+  stereoCtx.save();
+  stereoCtx.beginPath();
+  const step = Math.max(1, Math.floor(n / 220));
+  for (let i = 0; i < n; i += step) {
+    const l = bufL[i] * scale;
+    const rr = bufR[i] * scale;
+    const x = cx + ((l - rr) * 0.7071) * r;
+    const y = cy - ((l + rr) * 0.7071) * r;
+    if (i === 0) stereoCtx.moveTo(x, y);
+    else stereoCtx.lineTo(x, y);
+  }
+  stereoCtx.strokeStyle = corr < -0.1 ? 'rgba(248, 113, 113, 0.85)' : 'rgba(52, 211, 153, 0.82)';
+  stereoCtx.lineWidth = 1.4;
+  stereoCtx.stroke();
+  stereoCtx.restore();
+
+  const dot = document.getElementById('stereoCorrDot');
+  const cVal = document.getElementById('stereoCorrVal');
+  const mLbl = document.getElementById('stereoModeLbl');
+  if (dot) dot.style.left = `${Math.max(4, Math.min(96, ((corr + 1) / 2) * 100))}%`;
+  if (cVal) cVal.textContent = T('stereo_corr', { v: (corr >= 0 ? '+' : '') + corr.toFixed(2) });
+  if (mLbl) {
+    if (corr < -0.15) mLbl.textContent = T('stereo_phase');
+    else if (corr > 0.94) mLbl.textContent = T('stereo_mono');
+    else if (corr < 0.45) mLbl.textContent = T('stereo_wide');
+    else mLbl.textContent = T('stereo_bal');
+  }
+}
+
+function classifyDutchVowel(f1, f2) {
+  if (!f1 || !f2) return '—';
+  // Klassieke klinker-formantgebieden (F1 / F2 in Hz)
+  const vowels = [
+    { name: 'ie', f1: 290, f2: 2300 },
+    { name: 'ee', f1: 420, f2: 2050 },
+    { name: 'è',  f1: 580, f2: 1750 },
+    { name: 'aa', f1: 760, f2: 1220 },
+    { name: 'oo', f1: 460, f2: 880 },
+    { name: 'oe', f1: 320, f2: 750 }
+  ];
+  let best = '—', bestD = Infinity;
+  vowels.forEach((v) => {
+    const d1 = (f1 - v.f1) / 170;
+    const d2 = (f2 - v.f2) / 380;
+    const d = d1 * d1 + d2 * d2;
+    if (d < bestD) { bestD = d; best = v.name; }
+  });
+  return bestD < 3.2 ? `« ${best} »` : '—';
+}
+
+function drawFormantsFrame(vocalCurve, minF, maxF, hasSignal) {
+  if (!formantCtx || !formantCanvas) return;
+  const W = formantCanvas.width, H = formantCanvas.height;
+  const padL = 8, padR = 8, padT = 16, padB = 22;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+
+  formantCtx.fillStyle = '#060a12';
+  formantCtx.fillRect(0, 0, W, H);
+
+  const fToX = (f) => padL + (Math.log(Math.max(minF, Math.min(maxF, f)) / minF) / Math.log(maxF / minF)) * plotW;
+
+  // Zacht gekleurde F1 / F2 / F3 klinkerzones
+  const zones = [
+    { lbl: 'F1', lo: 250, hi: 850, col: 'rgba(16, 185, 129, 0.11)', txt: '#6ee7b7' },
+    { lbl: 'F2', lo: 850, hi: 2450, col: 'rgba(56, 189, 248, 0.11)', txt: '#7dd3fc' },
+    { lbl: 'F3', lo: 2450, hi: 3650, col: 'rgba(168, 85, 247, 0.11)', txt: '#d8b4fe' }
+  ];
+  zones.forEach((z) => {
+    const x0 = fToX(z.lo), x1 = fToX(z.hi);
+    formantCtx.fillStyle = z.col;
+    formantCtx.fillRect(x0, padT, x1 - x0, plotH);
+    formantCtx.fillStyle = z.txt;
+    formantCtx.font = 'bold 9.5px sans-serif';
+    formantCtx.fillText(z.lbl, x0 + 4, padT + 11);
+  });
+
+  // Frequentie-as onderaan (150 Hz – 4 kHz)
+  formantCtx.fillStyle = '#94a3b8';
+  formantCtx.font = '9px sans-serif';
+  formantCtx.textAlign = 'center';
+  [150, 432, 1000, 2000, 3500].forEach((f) => {
+    const x = fToX(f);
+    formantCtx.fillText(f >= 1000 ? `${(f / 1000).toFixed(f % 1000 ? 1 : 0)}k` : String(f), x, H - 6);
+  });
+  formantCtx.textAlign = 'left';
+
+  const f1El = document.getElementById('formantF1');
+  const f2El = document.getElementById('formantF2');
+  const f3El = document.getElementById('formantF3');
+  const vBadge = document.getElementById('vowelBadge');
+
+  if (!hasSignal || !vocalCurve || vocalCurve.length < 4) {
+    if (f1El) f1El.textContent = '—';
+    if (f2El) f2El.textContent = '—';
+    if (f3El) f3El.textContent = '—';
+    if (vBadge) vBadge.textContent = '—';
+    return;
+  }
+
+  // Teken gladde spectrale omhullende
+  const N = vocalCurve.length;
+  formantCtx.beginPath();
+  for (let i = 0; i < N; i++) {
+    const x = padL + (i / (N - 1)) * plotW;
+    const y = padT + (1 - Math.max(0, Math.min(1, vocalCurve[i]))) * plotH;
+    if (i === 0) formantCtx.moveTo(x, y);
+    else formantCtx.lineTo(x, y);
+  }
+  formantCtx.strokeStyle = '#38bdf8';
+  formantCtx.lineWidth = 1.9;
+  formantCtx.stroke();
+
+  formantCtx.lineTo(padL + plotW, padT + plotH);
+  formantCtx.lineTo(padL, padT + plotH);
+  formantCtx.closePath();
+  const fg = formantCtx.createLinearGradient(0, padT, 0, padT + plotH);
+  fg.addColorStop(0, 'rgba(56, 189, 248, 0.30)');
+  fg.addColorStop(1, 'rgba(6, 10, 18, 0.02)');
+  formantCtx.fillStyle = fg;
+  formantCtx.fill();
+
+  // Zoek sterkste resonantiepiek binnen F1, F2, F3
+  const findPeakInZone = (lo, hi) => {
+    let bestV = 0.14, bestF = 0, bestI = -1;
+    for (let i = 1; i < N - 1; i++) {
+      const f = minF * Math.pow(maxF / minF, i / (N - 1));
+      if (f < lo || f > hi) continue;
+      if (vocalCurve[i] > bestV && vocalCurve[i] >= vocalCurve[i - 1] && vocalCurve[i] >= vocalCurve[i + 1]) {
+        bestV = vocalCurve[i]; bestF = f; bestI = i;
+      }
+    }
+    if (bestI < 0) {
+      for (let i = 0; i < N; i++) {
+        const f = minF * Math.pow(maxF / minF, i / (N - 1));
+        if (f >= lo && f <= hi && vocalCurve[i] > bestV) {
+          bestV = vocalCurve[i]; bestF = f; bestI = i;
+        }
+      }
+    }
+    return bestF > 0 ? { freq: bestF, val: bestV } : null;
+  };
+
+  const p1 = findPeakInZone(250, 850);
+  const p2 = findPeakInZone(850, 2450);
+  const p3 = findPeakInZone(2450, 3650);
+
+  [[p1, '#34d399'], [p2, '#38bdf8'], [p3, '#c084fc']].forEach(([pk, col]) => {
+    if (!pk) return;
+    const x = fToX(pk.freq);
+    const y = padT + (1 - Math.max(0, Math.min(1, pk.val))) * plotH;
+    formantCtx.fillStyle = col;
+    formantCtx.beginPath();
+    formantCtx.arc(x, y, 3.6, 0, Math.PI * 2);
+    formantCtx.fill();
+  });
+
+  if (f1El) f1El.textContent = p1 ? `${Math.round(p1.freq)} Hz` : '—';
+  if (f2El) f2El.textContent = p2 ? `${Math.round(p2.freq)} Hz` : '—';
+  if (f3El) f3El.textContent = p3 ? `${Math.round(p3.freq)} Hz` : '—';
+  if (vBadge) vBadge.textContent = (p1 && p2) ? classifyDutchVowel(p1.freq, p2.freq) : '—';
+}
+
+// =========================================================================
+// 4. INTERACTIEVE BOVENTOON-SYNTHESIZER (f1 t/m 8f)
+// =========================================================================
+window.synthRunning = false;
+window.synthAudioCtx = null;
+window.synthAnalyser = null;
+window.synthStereoL = null;
+window.synthStereoR = null;
+window.synthBaseFreq = 432;
+window.synthVolumePct = 55;
+window.synthHarmWeights = [1.0, 0.35, 0.20, 0.10, 0.05, 0.0, 0.0, 0.0];
+let synthStereoWide = false;
+let synthOscs = [];
+let synthHarmGains = [];
+let synthPanners = [];
+let synthMasterGain = null;
+let synthSplitter = null;
+
+const SYNTH_PRESETS = {
+  pure:  [100, 0, 0, 0, 0, 0, 0, 0],
+  warm:  [100, 35, 18, 8, 3, 0, 0, 0],
+  choir: [85, 65, 50, 38, 22, 12, 5, 2],
+  bowl:  [100, 14, 58, 8, 34, 6, 22, 4],
+  organ: [100, 80, 65, 55, 40, 35, 25, 20]
+};
+
+function formatShortHz(hz) {
+  return hz >= 1000 ? `${(hz / 1000).toFixed(1)}k` : String(Math.round(hz));
+}
+
+function updateSynthHarmLabels() {
+  const f = window.synthBaseFreq;
+  const rd = document.getElementById('synthFreqReadout');
+  const sl = document.getElementById('synthFreqSlider');
+  if (rd) rd.textContent = `${f.toFixed(1)} Hz`;
+  if (sl) sl.value = String(f);
+  for (let i = 0; i < 8; i++) {
+    const pct = Math.round(window.synthHarmWeights[i] * 100);
+    const pEl = document.getElementById(`shPct${i}`);
+    const rEl = document.getElementById(`shRng${i}`);
+    const hEl = document.getElementById(`shHz${i}`);
+    if (pEl) pEl.textContent = `${pct}%`;
+    if (rEl) rEl.value = String(pct);
+    if (hEl) hEl.textContent = formatShortHz(f * (i + 1));
+  }
+  document.querySelectorAll('.synth-freq-presets .spec-mini-btn').forEach((b) => {
+    const val = parseFloat(b.textContent);
+    b.classList.toggle('active', Math.abs(val - f) < 0.25);
+  });
+  refreshSynthStatusUI();
+}
+
+function refreshSynthStatusUI() {
+  const pill = document.getElementById('synthStatusPill');
+  const btn = document.getElementById('synthToggleBtn');
+  const stBtn = document.getElementById('synthStereoBtn');
+  if (pill) {
+    pill.classList.toggle('mic-live', window.synthRunning);
+    pill.textContent = window.synthRunning
+      ? T('synth_pill_on', { f: window.synthBaseFreq.toFixed(1) })
+      : T('synth_pill_off');
+  }
+  if (btn) {
+    btn.textContent = window.synthRunning ? T('synth_btn_stop') : T('synth_btn_start');
+    btn.classList.toggle('btn-rec', window.synthRunning);
+    btn.classList.toggle('primary', !window.synthRunning);
+  }
+  if (stBtn) {
+    stBtn.textContent = synthStereoWide ? T('synth_stereo_wide') : T('synth_stereo_mono');
+    stBtn.classList.toggle('active', synthStereoWide);
+  }
+}
+
+function applySynthNodesNow() {
+  if (!window.synthRunning || !window.synthAudioCtx || !synthOscs.length) return;
+  const now = window.synthAudioCtx.currentTime;
+  const totalW = Math.max(1.0, window.synthHarmWeights.reduce((a, b) => a + b, 0));
+  for (let i = 0; i < 8; i++) {
+    const mult = i + 1;
+    const detuneHz = synthStereoWide && i > 0 ? ((i % 2 === 0 ? 1 : -1) * 0.45 * (i * 0.35)) : 0;
+    const targetF = Math.min(18000, window.synthBaseFreq * mult + detuneHz);
+    synthOscs[i].frequency.setTargetAtTime(targetF, now, 0.025);
+    const g = (window.synthHarmWeights[i] / totalW) * 0.42;
+    synthHarmGains[i].gain.setTargetAtTime(g, now, 0.025);
+    if (synthPanners[i]) {
+      const pan = synthStereoWide ? (i === 0 ? 0 : ((i % 2 === 1 ? -1 : 1) * Math.min(0.85, 0.25 + i * 0.09))) : 0;
+      synthPanners[i].pan.setTargetAtTime(pan, now, 0.04);
+    }
+  }
+  if (synthMasterGain) {
+    synthMasterGain.gain.setTargetAtTime((window.synthVolumePct / 100) * 0.85, now, 0.025);
+  }
+}
+
+function startHarmonicSynth() {
+  stopTestTone();
+  if (player && !player.paused) player.pause();
+  stopHarmonicSynth();
+
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioContextClass({ latencyHint: 'interactive' });
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+  const master = ctx.createGain();
+  master.gain.setValueAtTime(0.0001, ctx.currentTime);
+  master.gain.exponentialRampToValueAtTime(Math.max(0.001, (window.synthVolumePct / 100) * 0.85), ctx.currentTime + 0.08);
+
+  const an = ctx.createAnalyser();
+  an.fftSize = 4096;
+  an.smoothingTimeConstant = 0.72;
+
+  const splitter = ctx.createChannelSplitter(2);
+  const anL = ctx.createAnalyser();
+  const anR = ctx.createAnalyser();
+  anL.fftSize = 1024;
+  anR.fftSize = 1024;
+
+  synthOscs = [];
+  synthHarmGains = [];
+  synthPanners = [];
+  for (let i = 0; i < 8; i++) {
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    const g = ctx.createGain();
+    g.gain.value = 0;
+    osc.connect(g);
+    if (typeof ctx.createStereoPanner === 'function') {
+      const pan = ctx.createStereoPanner();
+      pan.pan.value = 0;
+      g.connect(pan);
+      pan.connect(master);
+      synthPanners.push(pan);
+    } else {
+      g.connect(master);
+      synthPanners.push(null);
+    }
+    osc.start();
+    synthOscs.push(osc);
+    synthHarmGains.push(g);
+  }
+
+  master.connect(ctx.destination);
+  master.connect(an);
+  master.connect(splitter);
+  splitter.connect(anL, 0);
+  splitter.connect(anR, 1);
+
+  window.synthAudioCtx = ctx;
+  window.synthAnalyser = an;
+  window.synthStereoL = anL;
+  window.synthStereoR = anR;
+  synthMasterGain = master;
+  synthSplitter = splitter;
+  window.synthRunning = true;
+
+  applySynthNodesNow();
+  refreshSynthStatusUI();
+  ensureCymaticsLoopRunning();
+}
+
+function stopHarmonicSynth() {
+  if (!window.synthRunning && !window.synthAudioCtx) return;
+  const ctxRef = window.synthAudioCtx;
+  const masterRef = synthMasterGain;
+  const oscRefs = synthOscs.slice();
+  window.synthRunning = false;
+  window.synthAudioCtx = null;
+  window.synthAnalyser = null;
+  window.synthStereoL = null;
+  window.synthStereoR = null;
+  synthMasterGain = null;
+  synthSplitter = null;
+  synthOscs = [];
+  synthHarmGains = [];
+  synthPanners = [];
+
+  try {
+    if (masterRef && ctxRef) masterRef.gain.setTargetAtTime(0.0001, ctxRef.currentTime, 0.02);
+    setTimeout(() => {
+      oscRefs.forEach((o) => { try { o.stop(); o.disconnect(); } catch (e) {} });
+      try { if (ctxRef) ctxRef.close(); } catch (e) {}
+    }, 65);
+  } catch (e) {}
+  refreshSynthStatusUI();
+}
+
+function toggleHarmonicSynth() {
+  if (window.synthRunning) stopHarmonicSynth();
+  else startHarmonicSynth();
+}
+
+function setSynthFreq(val) {
+  const num = Number(val);
+  if (!isFinite(num)) return;
+  window.synthBaseFreq = Math.max(55, Math.min(880, num));
+  updateSynthHarmLabels();
+  applySynthNodesNow();
+}
+
+function setSynthHarmonic(idx, val) {
+  if (idx < 0 || idx >= 8) return;
+  window.synthHarmWeights[idx] = Math.max(0, Math.min(1, Number(val) / 100));
+  const pEl = document.getElementById(`shPct${idx}`);
+  if (pEl) pEl.textContent = `${Math.round(window.synthHarmWeights[idx] * 100)}%`;
+  applySynthNodesNow();
+}
+
+function setSynthVolume(val) {
+  window.synthVolumePct = Math.max(0, Math.min(100, Number(val) || 0));
+  const lbl = document.getElementById('synthVolLbl');
+  if (lbl) lbl.textContent = `${Math.round(window.synthVolumePct)}%`;
+  applySynthNodesNow();
+}
+
+function toggleSynthStereo() {
+  synthStereoWide = !synthStereoWide;
+  refreshSynthStatusUI();
+  applySynthNodesNow();
+}
+
+function applySynthPreset(key) {
+  const arr = SYNTH_PRESETS[key];
+  if (!arr) return;
+  for (let i = 0; i < 8; i++) window.synthHarmWeights[i] = arr[i] / 100;
+  updateSynthHarmLabels();
+  applySynthNodesNow();
+}
+
+// =========================================================================
+// 5. GEZAMENLIJKE LIVE-UPDATE VOOR SPECTROGRAM, STEREOSCOOP & FORMANTEN
+// =========================================================================
+function buildSpecAndVocalFromAnalyser(analyserNode, sampleRate) {
+  const bins = new Float32Array(analyserNode.frequencyBinCount);
+  analyserNode.getFloatFrequencyData(bins);
+  const sr = sampleRate || 48000;
+  const binHz = (sr / 2) / bins.length;
+
+  const spec64 = new Uint8Array(64);
+  const minF = 40, maxF = Math.min(16000, sr * 0.48);
+  for (let k = 0; k < 64; k++) {
+    const f0 = minF * Math.pow(maxF / minF, k / 64);
+    const f1 = minF * Math.pow(maxF / minF, (k + 1) / 64);
+    const b0 = Math.max(1, Math.floor(f0 / binHz));
+    const b1 = Math.min(bins.length - 1, Math.max(b0, Math.ceil(f1 / binHz)));
+    let maxDb = -100;
+    for (let b = b0; b <= b1; b++) if (isFinite(bins[b]) && bins[b] > maxDb) maxDb = bins[b];
+    spec64[k] = Math.max(0, Math.min(255, Math.round(((maxDb + 88) / 72) * 255)));
+  }
+
+  // Gladde klinker-omhullende (120 Hz – 4000 Hz)
+  const vN = 72;
+  const rawVocal = new Float32Array(vN);
+  const vMin = 120, vMax = 4000;
+  let peakDb = -100;
+  for (let i = 0; i < vN; i++) {
+    const f0 = vMin * Math.pow(vMax / vMin, i / vN);
+    const f1 = vMin * Math.pow(vMax / vMin, (i + 1) / vN);
+    const b0 = Math.max(1, Math.floor(f0 / binHz));
+    const b1 = Math.min(bins.length - 1, Math.max(b0, Math.ceil(f1 / binHz)));
+    let mx = -100;
+    for (let b = b0; b <= b1; b++) if (isFinite(bins[b]) && bins[b] > mx) mx = bins[b];
+    if (mx > peakDb) peakDb = mx;
+    rawVocal[i] = mx;
+  }
+  const hasSig = peakDb > -68;
+  const smoothVocal = new Float32Array(vN);
+  for (let i = 0; i < vN; i++) {
+    let s = 0, c = 0;
+    for (let d = -2; d <= 2; d++) {
+      const idx = i + d;
+      if (idx >= 0 && idx < vN) { s += rawVocal[idx]; c++; }
+    }
+    const avgDb = s / Math.max(1, c);
+    smoothVocal[i] = Math.max(0, Math.min(1, (avgDb - (peakDb - 46)) / 46));
+  }
+  return { spec64, smoothVocal, hasSig, bins };
+}
+
+function buildVocalFromSpec64(spec64) {
+  const vN = 48;
+  const out = new Float32Array(vN);
+  const minF = 40, maxF = 16000;
+  const vMin = 120, vMax = 4000;
+  let mx = 0;
+  for (let i = 0; i < vN; i++) {
+    const f = vMin * Math.pow(vMax / vMin, i / (vN - 1));
+    const idx = Math.round((Math.log(f / minF) / Math.log(maxF / minF)) * 63);
+    const clamped = Math.max(0, Math.min(63, idx));
+    let s = 0, c = 0;
+    for (let d = -1; d <= 1; d++) {
+      const k = clamped + d;
+      if (k >= 0 && k < 64) { s += spec64[k]; c++; }
+    }
+    const v = (s / Math.max(1, c)) / 255;
+    out[i] = v;
+    if (v > mx) mx = v;
+  }
+  return { smoothVocal: out, hasSig: mx > 0.14 };
+}
+
+function buildSynthSpec64ForFreq(freqHz, harmWeights) {
+  const spec64 = new Uint8Array(64);
+  const minF = 40, maxF = 16000;
+  const weights = harmWeights || [1.0];
+  for (let h = 0; h < weights.length; h++) {
+    const w = weights[h];
+    if (w <= 0.01) continue;
+    const f = freqHz * (h + 1);
+    if (f < minF || f > maxF) continue;
+    const center = (Math.log(f / minF) / Math.log(maxF / minF)) * 63;
+    for (let k = 0; k < 64; k++) {
+      const dist = Math.abs(k - center);
+      if (dist < 2.4) {
+        const v = Math.round(w * 255 * Math.exp(-dist * dist * 1.1));
+        if (v > spec64[k]) spec64[k] = Math.min(255, v);
+      }
+    }
+  }
+  return spec64;
+}
+
+function updateAllExtraVisualizers(tickNum) {
+  const spPill = document.getElementById('specWatPill');
+  const evPill = document.getElementById('extraVizPill');
+  let srcName = '';
+
+  // 1. Live Microfoon
+  if (micAnalyser && micStream) {
+    srcName = T('src_mic');
+    const res = buildSpecAndVocalFromAnalyser(micAnalyser, micActualSampleRate);
+    drawSpectrogramColumn(res.spec64);
+    drawFormantsFrame(res.smoothVocal, 120, 4000, res.hasSig);
+    if (window.micStereoL && window.micStereoR) {
+      const bL = new Float32Array(window.micStereoL.fftSize);
+      const bR = new Float32Array(window.micStereoR.fftSize);
+      window.micStereoL.getFloatTimeDomainData(bL);
+      window.micStereoR.getFloatTimeDomainData(bR);
+      drawStereoscopeFrame(bL, bR);
+    }
+  }
+  // 2. Interactieve Boventoon-Synthesizer
+  else if (window.synthRunning && window.synthAnalyser && window.synthAudioCtx) {
+    srcName = T('src_synth');
+    const sr = window.synthAudioCtx.sampleRate || 48000;
+    const res = buildSpecAndVocalFromAnalyser(window.synthAnalyser, sr);
+    drawSpectrogramColumn(res.spec64);
+    drawFormantsFrame(res.smoothVocal, 120, 4000, res.hasSig);
+    if (window.synthStereoL && window.synthStereoR) {
+      const bL = new Float32Array(window.synthStereoL.fftSize);
+      const bR = new Float32Array(window.synthStereoR.fftSize);
+      window.synthStereoL.getFloatTimeDomainData(bL);
+      window.synthStereoR.getFloatTimeDomainData(bR);
+      drawStereoscopeFrame(bL, bR);
+    }
+    updatePitchTunerHz(window.synthBaseFreq);
+    if (tickNum % 3 === 0 && harmMode === 'track') {
+      renderHarmonicsSpectrum(res.bins, sr, true, 'direct');
+    }
+  }
+  // 3. Test-toon (432 / 440 Hz)
+  else if (testOsc && testOsc._baseFreq) {
+    srcName = T('src_test');
+    const f = activeRoute === 'convert' ? testOsc._baseFreq * RATIO_432 : testOsc._baseFreq;
+    const spec64 = buildSynthSpec64ForFreq(f, [1.0]);
+    drawSpectrogramColumn(spec64);
+    const v = buildVocalFromSpec64(spec64);
+    drawFormantsFrame(v.smoothVocal, 120, 4000, v.hasSig);
+    const ph = (tickNum || 0) * 0.25;
+    const monoArr = new Float32Array(64);
+    for (let i = 0; i < 64; i++) monoArr[i] = 0.7 * Math.sin(ph + i * 0.28);
+    drawStereoscopeFrame(monoArr, monoArr, 1.0);
+    updatePitchTunerHz(f);
+  }
+  // 4. Spelende muziek
+  else if (player && !player.paused && !player.ended) {
+    srcName = T('src_track');
+    const tr = currentTrackIndex >= 0 ? playlist[currentTrackIndex] : null;
+    const rateScale = activeRoute === 'convert' ? RATIO_432 : 1.0;
+
+    if (window.eqCymAnalyser && eqAudioCtx) {
+      const sr = eqAudioCtx.sampleRate || 48000;
+      const res = buildSpecAndVocalFromAnalyser(window.eqCymAnalyser, sr);
+      drawSpectrogramColumn(res.spec64);
+      drawFormantsFrame(res.smoothVocal, 120, 4000, res.hasSig);
+      if (window.eqStereoL && window.eqStereoR) {
+        const bL = new Float32Array(window.eqStereoL.fftSize);
+        const bR = new Float32Array(window.eqStereoR.fftSize);
+        window.eqStereoL.getFloatTimeDomainData(bL);
+        window.eqStereoR.getFloatTimeDomainData(bR);
+        drawStereoscopeFrame(bL, bR);
+      }
+      if (tickNum % 3 === 0) updatePitchTunerFromAnalyser(window.eqCymAnalyser, sr);
+    } else if (tr && tr.demoId === 'chladniSweep') {
+      const curT = isFinite(player.currentTime) ? player.currentTime : 0;
+      const sw = chladniSweepStateAt(curT);
+      const effFreq = sw.freq * rateScale;
+      const spec64 = buildSynthSpec64ForFreq(effFreq, [1.0, 0.22, 0.08]);
+      drawSpectrogramColumn(spec64);
+      const v = buildVocalFromSpec64(spec64);
+      drawFormantsFrame(v.smoothVocal, 120, 4000, v.hasSig);
+      const monoArr = new Float32Array(64);
+      for (let i = 0; i < 64; i++) monoArr[i] = 0.65 * Math.sin(curT * 8 + i * 0.35);
+      drawStereoscopeFrame(monoArr, monoArr, 1.0);
+      updatePitchTunerHz(effFreq);
+    } else if (tr && tr.cymTimeline && tr.cymTimeline.length > 0) {
+      const curT = isFinite(player.currentTime) ? player.currentTime : 0;
+      const tl = tr.cymTimeline;
+      let sl = tl[0];
+      for (let i = 0; i < tl.length; i++) {
+        if (tl[i].t <= curT) sl = tl[i];
+        else break;
+      }
+      if (sl.spec64) {
+        drawSpectrogramColumn(sl.spec64);
+        const v = buildVocalFromSpec64(sl.spec64);
+        drawFormantsFrame(v.smoothVocal, 120, 4000, v.hasSig);
+      }
+      if (sl.stereoL && sl.stereoR) {
+        drawStereoscopeFrame(sl.stereoL, sl.stereoR, sl.corr);
+      }
+      if (sl.freq > 55 && sl.freq < 1800) updatePitchTunerHz(sl.freq * rateScale);
+    } else if (lastTrackHarmData && lastTrackHarmData.power) {
+      const pArr = lastTrackHarmData.power;
+      const sr = lastTrackHarmData.sampleRate || 48000;
+      const binHz = (sr / 2) / pArr.length;
+      let maxP = 1e-12;
+      for (let i = 1; i < pArr.length; i++) if (pArr[i] > maxP) maxP = pArr[i];
+      const spec64 = new Uint8Array(64);
+      const minF = 40, maxF = Math.min(16000, sr * 0.48);
+      for (let k = 0; k < 64; k++) {
+        const f0 = minF * Math.pow(maxF / minF, k / 64);
+        const f1 = minF * Math.pow(maxF / minF, (k + 1) / 64);
+        const b0 = Math.max(1, Math.floor(f0 / binHz));
+        const b1 = Math.min(pArr.length - 1, Math.max(b0, Math.ceil(f1 / binHz)));
+        let pk = 1e-14;
+        for (let b = b0; b <= b1; b++) if (pArr[b] > pk) pk = pArr[b];
+        const db = 10 * Math.log10(pk / maxP);
+        spec64[k] = Math.max(0, Math.min(255, Math.round(((db + 64) / 64) * 255)));
+      }
+      drawSpectrogramColumn(spec64);
+      const v = buildVocalFromSpec64(spec64);
+      drawFormantsFrame(v.smoothVocal, 120, 4000, v.hasSig);
+    }
+  }
+
+  if (spPill && !specPaused) {
+    spPill.textContent = srcName ? T('spec_pill_live', { src: srcName }) : T('spec_pill_idle');
+    spPill.classList.toggle('mic-live', Boolean(srcName));
+  }
+  if (evPill) {
+    evPill.textContent = srcName ? T('eviz_pill_live', { src: srcName }) : T('eviz_pill_idle');
+    evPill.classList.toggle('mic-live', Boolean(srcName));
+  }
+}
+
+function drawExtraVisualizersIdle() {
+  const spPill = document.getElementById('specWatPill');
+  const evPill = document.getElementById('extraVizPill');
+  if (spPill && !specPaused) {
+    spPill.textContent = T('spec_pill_idle');
+    spPill.classList.remove('mic-live');
+  }
+  if (evPill) {
+    evPill.textContent = T('eviz_pill_idle');
+    evPill.classList.remove('mic-live');
+  }
+  drawStereoscopeFrame(null, null);
+  drawFormantsFrame(null, 120, 4000, false);
+}
+
+function refreshExtraVisualsLabels() {
+  setPitchRef(pitchRefHz);
+  if (smoothedPitchHz <= 0) resetPitchTuner();
+  const pBtn = document.getElementById('specPauseBtn');
+  if (pBtn) pBtn.textContent = specPaused ? T('spec_btn_resume') : T('spec_btn_pause');
+  refreshSynthStatusUI();
+  updateSynthHarmLabels();
+  drawSpectrogramAxis();
+  const active = (player && !player.paused && !player.ended) || Boolean(micStream) || Boolean(testOsc) || Boolean(window.synthRunning);
+  if (!active) drawExtraVisualizersIdle();
+}
+
 // Initialisatie
 initCymaticsGrid();
+clearSpectrogram();
+updateSynthHarmLabels();
 applyAppLanguage(currentLang);
 clearCanvas(T('canvas_ready'));
 drawEmptyHarmonicsCanvas();
 drawCymaticsFrame(true);
+drawExtraVisualizersIdle();
 updateRepeatBtnUI();
 applyEffectiveVolume();
 initDefaultTestPlaylist();
