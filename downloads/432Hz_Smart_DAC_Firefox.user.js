@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         432 Hz Smart DAC (YouTube, SoundCloud, Bandcamp & Vimeo)
 // @namespace    https://healthy-hz-and-vibes.github.io/432hz-smart-dac/
-// @version      1.3.0
+// @version      1.3.1
 // @description  Drop 440Hz to 432Hz, leave 432Hz tracks untouched — with smart frequency detection! Works live on YouTube, SoundCloud, Bandcamp & Vimeo (Firefox PC & Android, Chrome, Edge, Brave, Opera, Vivaldi).
 // @author       Healthy Hz and Vibes
 // @match        *://youtube.com/*
@@ -56,7 +56,10 @@
       raw_prog: (p, n) => `Meten ${p}/${n}`,
       raw_prog_det: (p, n) => `Verzamelt meting ${p} van ${n} op echte bron...`,
       raw_sure: (t) => `Zeker ${t}`,
-      raw_doubt: (t) => `Twijfel ${t}`
+      raw_doubt: (t) => `Twijfel ${t}`,
+      raw_out_title: '🔊 Output',
+      raw_out_tuned: 'Afgestemd',
+      raw_out_direct: 'Direct 1:1'
     },
     en: {
       title: '🎵 432 Hz Smart DAC',
@@ -83,7 +86,10 @@
       raw_prog: (p, n) => `Scan ${p}/${n}`,
       raw_prog_det: (p, n) => `Collecting sample ${p} of ${n} on true source...`,
       raw_sure: (t) => `Certain ${t}`,
-      raw_doubt: (t) => `Unsure ${t}`
+      raw_doubt: (t) => `Unsure ${t}`,
+      raw_out_title: '🔊 Output',
+      raw_out_tuned: 'Tuned',
+      raw_out_direct: 'Direct 1:1'
     },
     de: {
       title: '🎵 432 Hz Smart DAC',
@@ -110,7 +116,10 @@
       raw_prog: (p, n) => `Misst ${p}/${n}`,
       raw_prog_det: (p, n) => `Sammelt Messung ${p} von ${n} der Originalquelle...`,
       raw_sure: (t) => `Sicher ${t}`,
-      raw_doubt: (t) => `Unsicher ${t}`
+      raw_doubt: (t) => `Unsicher ${t}`,
+      raw_out_title: '🔊 Ausgang',
+      raw_out_tuned: 'Gestimmt',
+      raw_out_direct: 'Direkt 1:1'
     },
     fr: {
       title: '🎵 432 Hz Smart DAC',
@@ -137,7 +146,10 @@
       raw_prog: (p, n) => `Mesure ${p}/${n}`,
       raw_prog_det: (p, n) => `Analyse ${p} sur ${n} de la source réelle...`,
       raw_sure: (t) => `Certain ${t}`,
-      raw_doubt: (t) => `Incertain ${t}`
+      raw_doubt: (t) => `Incertain ${t}`,
+      raw_out_title: '🔊 Sortie',
+      raw_out_tuned: 'Accordé',
+      raw_out_direct: 'Direct 1:1'
     },
     es: {
       title: '🎵 432 Hz Smart DAC',
@@ -164,7 +176,10 @@
       raw_prog: (p, n) => `Mide ${p}/${n}`,
       raw_prog_det: (p, n) => `Recogiendo muestra ${p} de ${n} de la fuente real...`,
       raw_sure: (t) => `Seguro ${t}`,
-      raw_doubt: (t) => `Dudoso ${t}`
+      raw_doubt: (t) => `Dudoso ${t}`,
+      raw_out_title: '🔊 Salida',
+      raw_out_tuned: 'Afinado',
+      raw_out_direct: 'Directo 1:1'
     }
   };
 
@@ -556,6 +571,9 @@
   let rawHzEl = null;
   let rawBadgeEl = null;
   let rawDotEl = null;
+  let rawOutHzEl = null;
+  let rawOutBadgeEl = null;
+  let rawOutDotEl = null;
   let rawDetEl = null;
   let modeBtns = {};
 
@@ -638,9 +656,53 @@
     rawDetEl.style.cssText = 'font-size:10px;color:#94a3b8;line-height:1.3;font-variant-numeric:tabular-nums;';
     rawDetEl.textContent = T.raw_idle;
 
+    // Output-balkje direct onder het input-balkje
+    const outWrap = document.createElement('div');
+    outWrap.style.cssText = 'margin-top:6px;padding-top:6px;border-top:1px dashed rgba(71,85,105,0.6);';
+    const outTop = document.createElement('div');
+    outTop.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;';
+    const outLbl = document.createElement('span');
+    outLbl.style.cssText = 'font-size:11px;font-weight:700;color:#cbd5e1;';
+    outLbl.textContent = T.raw_out_title;
+    const outRight = document.createElement('span');
+    outRight.style.cssText = 'display:inline-flex;align-items:center;gap:5px;';
+    rawOutHzEl = document.createElement('span');
+    rawOutHzEl.style.cssText = 'font-size:12px;font-weight:800;color:#e2e8f0;font-variant-numeric:tabular-nums;';
+    rawOutHzEl.textContent = '— Hz';
+    rawOutBadgeEl = document.createElement('span');
+    rawOutBadgeEl.style.cssText = 'font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;background:#1e293b;color:#cbd5e1;';
+    rawOutBadgeEl.textContent = T.raw_wait;
+    outRight.appendChild(rawOutHzEl);
+    outRight.appendChild(rawOutBadgeEl);
+    outTop.appendChild(outLbl);
+    outTop.appendChild(outRight);
+
+    const outBar = document.createElement('div');
+    outBar.style.cssText = 'position:relative;height:7px;border-radius:999px;background:linear-gradient(90deg,rgba(16,185,129,0.45),rgba(148,163,184,0.2) 50%,rgba(56,189,248,0.45));border:1px solid #475569;margin:3px 0;';
+    const outMid = document.createElement('div');
+    outMid.style.cssText = 'position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(148,163,184,0.6);';
+    rawOutDotEl = document.createElement('div');
+    rawOutDotEl.style.cssText = 'position:absolute;top:50%;left:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);background:#94a3b8;border:2px solid #0b1220;opacity:0.35;transition:left 0.2s;';
+    outBar.appendChild(outMid);
+    outBar.appendChild(rawOutDotEl);
+
+    const outScale = document.createElement('div');
+    outScale.style.cssText = 'display:flex;justify-content:space-between;font-size:9.5px;color:#94a3b8;margin-bottom:3px;';
+    const oL = document.createElement('span'); oL.textContent = '432 Hz';
+    const oM = document.createElement('span'); oM.textContent = '436';
+    const oR = document.createElement('span'); oR.textContent = '440 Hz';
+    outScale.appendChild(oL);
+    outScale.appendChild(oM);
+    outScale.appendChild(oR);
+
+    outWrap.appendChild(outTop);
+    outWrap.appendChild(outBar);
+    outWrap.appendChild(outScale);
+
     rawBox.appendChild(rawTop);
     rawBox.appendChild(rawBar);
     rawBox.appendChild(rawScale);
+    rawBox.appendChild(outWrap);
     rawBox.appendChild(rawDetEl);
 
     const btnCol = document.createElement('div');
@@ -712,6 +774,16 @@
       rawDotEl.style.left = '50%';
       rawDotEl.style.opacity = '0.35';
       rawDotEl.style.background = '#94a3b8';
+      if (rawOutHzEl) {
+        rawOutHzEl.textContent = '— Hz';
+        rawOutHzEl.style.color = '#e2e8f0';
+        rawOutBadgeEl.textContent = T.raw_wait;
+        rawOutBadgeEl.style.background = '#1e293b';
+        rawOutBadgeEl.style.color = '#cbd5e1';
+        rawOutDotEl.style.left = '50%';
+        rawOutDotEl.style.opacity = '0.35';
+        rawOutDotEl.style.background = '#94a3b8';
+      }
       rawDetEl.textContent = T.raw_idle;
       return;
     }
@@ -726,6 +798,14 @@
         rawDotEl.style.left = `${pct.toFixed(1)}%`;
         rawDotEl.style.opacity = '0.9';
         rawDotEl.style.background = '#fbbf24';
+      }
+      if (rawOutHzEl) {
+        rawOutHzEl.textContent = '... Hz';
+        rawOutHzEl.style.color = '#94a3b8';
+        rawOutBadgeEl.textContent = T.raw_prog(m.progress, m.total);
+        rawOutBadgeEl.style.background = '#1e293b';
+        rawOutBadgeEl.style.color = '#cbd5e1';
+        rawOutDotEl.style.opacity = '0.35';
       }
       rawDetEl.textContent = T.raw_prog_det(m.progress, m.total);
       return;
@@ -744,6 +824,21 @@
     rawDotEl.style.left = `${pct.toFixed(1)}%`;
     rawDotEl.style.opacity = '1';
     rawDotEl.style.background = col;
+
+    if (rawOutHzEl && rawOutBadgeEl && rawOutDotEl) {
+      const outA4 = activeRoute === 'convert' ? (a4 * RATIO_432) : a4;
+      const outPct = Math.max(3, Math.min(97, ((outA4 - 432.0) / 8.0) * 100));
+      const outCol = Math.abs(outA4 - 432.0) <= 2.2 ? '#34d399' : (Math.abs(outA4 - 440.0) <= 2.2 ? '#38bdf8' : '#fbbf24');
+      const outBg = Math.abs(outA4 - 432.0) <= 2.2 ? 'rgba(16,185,129,0.22)' : (Math.abs(outA4 - 440.0) <= 2.2 ? 'rgba(56,189,248,0.2)' : 'rgba(251,191,36,0.2)');
+      rawOutHzEl.textContent = `~${outA4.toFixed(1)} Hz`;
+      rawOutHzEl.style.color = outCol;
+      rawOutBadgeEl.textContent = activeRoute === 'convert' ? T.raw_out_tuned : T.raw_out_direct;
+      rawOutBadgeEl.style.background = outBg;
+      rawOutBadgeEl.style.color = outCol;
+      rawOutDotEl.style.left = `${outPct.toFixed(1)}%`;
+      rawOutDotEl.style.opacity = '1';
+      rawOutDotEl.style.background = outCol;
+    }
     rawDetEl.textContent = `432: ${m.dev432.toFixed(1)}¢ | 440: ${m.dev440.toFixed(1)}¢ • ${m.votes432}×432 / ${m.votes440}×440`;
   }
 
