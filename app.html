@@ -1306,6 +1306,11 @@
       color: #94a3b8;
       margin-bottom: 4px;
     }
+    .raw-output-block {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(71, 85, 105, 0.55);
+    }
     .raw-input-details {
       font-size: 0.71rem;
       color: #94a3b8;
@@ -1800,6 +1805,24 @@
             <span>432 Hz</span>
             <span>436 Hz</span>
             <span>440 Hz</span>
+          </div>
+          <div class="raw-output-block">
+            <div class="raw-input-head" style="margin-bottom:4px;">
+              <span class="raw-input-title" data-t="raw_out_title">🔊 Output</span>
+              <span class="raw-input-readout">
+                <span id="rawOutputHz" class="raw-input-hz">— Hz</span>
+                <span id="rawOutputBadge" class="raw-input-badge" data-t="raw_wait">Wacht op meting</span>
+              </span>
+            </div>
+            <div class="raw-input-bar">
+              <div class="raw-input-mid"></div>
+              <div id="rawOutputDot" class="raw-input-dot"></div>
+            </div>
+            <div class="raw-input-scale">
+              <span>432 Hz</span>
+              <span>436 Hz</span>
+              <span>440 Hz</span>
+            </div>
           </div>
           <div id="rawInputDetails" class="raw-input-details" data-t="raw_idle_det">Meet automatisch stil het hele originele audiobestand.</div>
         </div>
@@ -2359,6 +2382,9 @@ const I18N = {
     raw_doubt: 'Twijfel ({t} Hz)',
     raw_det: 'Afwijking: 432 Hz ({d432}¢) vs 440 Hz ({d440}¢) • Stemmen: {v432}× 432 / {v440}× 440 ({n} stukjes)',
     raw_done: 'Meting afgerond.',
+    raw_out_title: '🔊 Output',
+    raw_out_tuned: 'Afgestemd',
+    raw_out_direct: 'Direct 1:1',
     mode_auto_title: '🤖 Automatisch (Aanbevolen)',
     mode_auto_desc: 'Meet stil op de achtergrond: 440 Hz wordt 432 Hz; 432 Hz, helende tonen en spraak blijven zuiver 1:1.',
     mode_direct_title: '💎 Altijd Direct 1:1',
@@ -2599,6 +2625,9 @@ const I18N = {
     raw_doubt: 'Uncertain ({t} Hz)',
     raw_det: 'Deviation: 432 Hz ({d432}¢) vs 440 Hz ({d440}¢) • Votes: {v432}× 432 / {v440}× 440 ({n} slices)',
     raw_done: 'Measurement complete.',
+    raw_out_title: '🔊 Output',
+    raw_out_tuned: 'Tuned',
+    raw_out_direct: 'Direct 1:1',
     mode_auto_title: '🤖 Automatic (Recommended)',
     mode_auto_desc: 'Silently analyzes in the background: 440 Hz is tuned to 432 Hz; 432 Hz, healing tones, and speech stay pure 1:1.',
     mode_direct_title: '💎 Always Direct 1:1',
@@ -2839,6 +2868,9 @@ const I18N = {
     raw_doubt: 'Unsicher ({t} Hz)',
     raw_det: 'Abweichung: 432 Hz ({d432}¢) vs 440 Hz ({d440}¢) • Stimmen: {v432}× 432 / {v440}× 440 ({n} Punkte)',
     raw_done: 'Messung abgeschlossen.',
+    raw_out_title: '🔊 Ausgang',
+    raw_out_tuned: 'Gestimmt',
+    raw_out_direct: 'Direkt 1:1',
     mode_auto_title: '🤖 Automatisch (Empfohlen)',
     mode_auto_desc: 'Misst still im Hintergrund: 440 Hz wird 432 Hz; 432 Hz, Heilfrequenzen und Sprache bleiben rein 1:1.',
     mode_direct_title: '💎 Immer Direkt 1:1',
@@ -3073,6 +3105,9 @@ const I18N = {
     raw_doubt: 'Incertain ({t} Hz)',
     raw_det: 'Écart : 432 Hz ({d432}¢) vs 440 Hz ({d440}¢) • Votes : {v432}× 432 / {v440}× 440 ({n} points)',
     raw_done: 'Mesure terminée.',
+    raw_out_title: '🔊 Sortie',
+    raw_out_tuned: 'Accordé',
+    raw_out_direct: 'Direct 1:1',
     mode_auto_title: '🤖 Automatique (Recommandé)',
     mode_auto_desc: 'Analyse en silence : le 440 Hz devient 432 Hz ; le 432 Hz, les fréquences harmoniques et la voix restent 1:1.',
     mode_direct_title: '💎 Toujours Direct 1:1',
@@ -3307,6 +3342,9 @@ const I18N = {
     raw_doubt: 'Dudoso ({t} Hz)',
     raw_det: 'Desviación: 432 Hz ({d432}¢) vs 440 Hz ({d440}¢) • Votos: {v432}× 432 / {v440}× 440 ({n} tramos)',
     raw_done: 'Medición completada.',
+    raw_out_title: '🔊 Salida',
+    raw_out_tuned: 'Afinado',
+    raw_out_direct: 'Directo 1:1',
     mode_auto_title: '🤖 Automático (Recomendado)',
     mode_auto_desc: 'Analiza en silencio: 440 Hz pasa a 432 Hz; 432 Hz, tonos sanadores y voz permanecen 1:1.',
     mode_direct_title: '💎 Siempre Directo 1:1',
@@ -4184,6 +4222,7 @@ async function applyRoute(route, reasonText, preservePlayback = true) {
     testOsc.frequency.setValueAtTime(targetFreq, testAudioCtx.currentTime);
   }
   updateUI(route === 'direct' ? T('st_direct') : T('st_convert'), reasonText, false);
+  if (typeof refreshRawInputMeterLang === 'function') refreshRawInputMeterLang();
   updateMediaPositionState();
 }
 
@@ -4600,17 +4639,26 @@ function updateRawInputMeter(res, state = 'idle') {
   const hzEl = document.getElementById('rawInputHz');
   const badgeEl = document.getElementById('rawInputBadge');
   const dotEl = document.getElementById('rawInputDot');
+  const outHzEl = document.getElementById('rawOutputHz');
+  const outBadgeEl = document.getElementById('rawOutputBadge');
+  const outDotEl = document.getElementById('rawOutputDot');
   const detEl = document.getElementById('rawInputDetails');
   if (!hzEl || !badgeEl || !dotEl || !detEl) return;
 
   hzEl.classList.remove('is-432', 'is-440', 'is-uncertain');
   badgeEl.classList.remove('is-432', 'is-440', 'is-uncertain');
   dotEl.classList.remove('active', 'is-432', 'is-440', 'is-uncertain');
+  if (outHzEl) outHzEl.classList.remove('is-432', 'is-440', 'is-uncertain');
+  if (outBadgeEl) outBadgeEl.classList.remove('is-432', 'is-440', 'is-uncertain');
+  if (outDotEl) outDotEl.classList.remove('active', 'is-432', 'is-440', 'is-uncertain');
 
   if (state === 'measuring') {
     hzEl.textContent = '... Hz';
     badgeEl.textContent = T('raw_measuring');
     dotEl.style.left = '50%';
+    if (outHzEl) outHzEl.textContent = '... Hz';
+    if (outBadgeEl) outBadgeEl.textContent = T('raw_measuring');
+    if (outDotEl) outDotEl.style.left = '50%';
     detEl.textContent = T('raw_measuring_det');
     return;
   }
@@ -4619,6 +4667,9 @@ function updateRawInputMeter(res, state = 'idle') {
     hzEl.textContent = '— Hz';
     badgeEl.textContent = res && res.silent ? T('raw_silent') : T('raw_wait');
     dotEl.style.left = '50%';
+    if (outHzEl) outHzEl.textContent = '— Hz';
+    if (outBadgeEl) outBadgeEl.textContent = res && res.silent ? T('raw_silent') : T('raw_wait');
+    if (outDotEl) outDotEl.style.left = '50%';
     detEl.textContent = T('raw_idle_det');
     return;
   }
@@ -4641,6 +4692,21 @@ function updateRawInputMeter(res, state = 'idle') {
     badgeEl.textContent = T('raw_likely', { t: res.tuning });
   }
   badgeEl.classList.add(cls);
+
+  // Output balkje: berekent de echte uitgangsfrequentie op basis van activeRoute (convert = * 432/440, direct = 1:1)
+  if (outHzEl && outBadgeEl && outDotEl) {
+    const outA4 = activeRoute === 'convert' ? (a4 * RATIO_432) : a4;
+    const outPct = Math.max(2, Math.min(98, ((outA4 - 432.0) / 8.0) * 100));
+    const outCls = Math.abs(outA4 - 432.0) <= 2.2
+      ? 'is-432'
+      : (Math.abs(outA4 - 440.0) <= 2.2 ? 'is-440' : 'is-uncertain');
+    outHzEl.textContent = `~${outA4.toFixed(1)} Hz`;
+    outHzEl.classList.add(outCls);
+    outDotEl.style.left = `${outPct.toFixed(1)}%`;
+    outDotEl.classList.add('active', outCls);
+    outBadgeEl.textContent = activeRoute === 'convert' ? T('raw_out_tuned') : T('raw_out_direct');
+    outBadgeEl.classList.add(outCls);
+  }
 
   if (typeof res.dev432 === 'number' && typeof res.dev440 === 'number') {
     const v432 = res.votes432 || 0;
