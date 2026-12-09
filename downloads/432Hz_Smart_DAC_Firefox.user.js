@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         432 Hz Smart DAC (YouTube, SoundCloud, Bandcamp & Vimeo)
 // @namespace    https://healthy-hz-and-vibes.github.io/432hz-smart-dac/
-// @version      1.2.0
+// @version      1.3.0
 // @description  Drop 440Hz to 432Hz, leave 432Hz tracks untouched — with smart frequency detection! Works live on YouTube, SoundCloud, Bandcamp & Vimeo (Firefox PC & Android, Chrome, Edge, Brave, Opera, Vivaldi).
 // @author       Healthy Hz and Vibes
 // @match        *://youtube.com/*
@@ -49,7 +49,14 @@
       r_fft_432: (f) => `432 Hz herkend (${f} Hz) → Blijft 1:1 op 432 Hz`,
       r_fft_440: (f) => `440 Hz herkend (${f} Hz) → Omgezet naar 432 Hz`,
       r_title_432: 'Titel bevat 432 Hz / helende frequentie → Blijft 1:1 onaangeroerd',
-      r_fallback_440: 'Standaard 440 Hz aangenomen → Afgestemd op 432 Hz'
+      r_fallback_440: 'Standaard 440 Hz aangenomen → Afgestemd op 432 Hz',
+      raw_title: '🎯 Echte input',
+      raw_wait: 'Wacht',
+      raw_idle: 'Meet 6 momenten voor stabiele uitslag.',
+      raw_prog: (p, n) => `Meten ${p}/${n}`,
+      raw_prog_det: (p, n) => `Verzamelt meting ${p} van ${n} op echte bron...`,
+      raw_sure: (t) => `Zeker ${t}`,
+      raw_doubt: (t) => `Twijfel ${t}`
     },
     en: {
       title: '🎵 432 Hz Smart DAC',
@@ -69,7 +76,14 @@
       r_fft_432: (f) => `432 Hz detected (${f} Hz) → Left 1:1 untouched`,
       r_fft_440: (f) => `440 Hz detected (${f} Hz) → Tuned to 432 Hz`,
       r_title_432: 'Title indicates 432 Hz / healing frequency → Left 1:1 untouched',
-      r_fallback_440: 'Standard 440 Hz assumed → Tuned to 432 Hz'
+      r_fallback_440: 'Standard 440 Hz assumed → Tuned to 432 Hz',
+      raw_title: '🎯 True input',
+      raw_wait: 'Waiting',
+      raw_idle: 'Scans 6 moments for a stable reading.',
+      raw_prog: (p, n) => `Scan ${p}/${n}`,
+      raw_prog_det: (p, n) => `Collecting sample ${p} of ${n} on true source...`,
+      raw_sure: (t) => `Certain ${t}`,
+      raw_doubt: (t) => `Unsure ${t}`
     },
     de: {
       title: '🎵 432 Hz Smart DAC',
@@ -89,7 +103,14 @@
       r_fft_432: (f) => `432 Hz erkannt (${f} Hz) → Bleibt 1:1 unverändert`,
       r_fft_440: (f) => `440 Hz erkannt (${f} Hz) → Auf 432 Hz abgestimmt`,
       r_title_432: 'Titel nennt 432 Hz / Heilfrequenz → Bleibt 1:1 unverändert',
-      r_fallback_440: 'Standard 440 Hz angenommen → Auf 432 Hz abgestimmt'
+      r_fallback_440: 'Standard 440 Hz angenommen → Auf 432 Hz abgestimmt',
+      raw_title: '🎯 Echter Eingang',
+      raw_wait: 'Wartet',
+      raw_idle: 'Misst 6 Momente für ein stabiles Ergebnis.',
+      raw_prog: (p, n) => `Misst ${p}/${n}`,
+      raw_prog_det: (p, n) => `Sammelt Messung ${p} von ${n} der Originalquelle...`,
+      raw_sure: (t) => `Sicher ${t}`,
+      raw_doubt: (t) => `Unsicher ${t}`
     },
     fr: {
       title: '🎵 432 Hz Smart DAC',
@@ -109,7 +130,14 @@
       r_fft_432: (f) => `432 Hz détecté (${f} Hz) → Laissé 1:1 intact`,
       r_fft_440: (f) => `440 Hz détecté (${f} Hz) → Accordé en 432 Hz`,
       r_title_432: 'Le titre indique 432 Hz / fréquence harmonique → Laissé 1:1 intact',
-      r_fallback_440: 'Standard 440 Hz supposé → Accordé en 432 Hz'
+      r_fallback_440: 'Standard 440 Hz supposé → Accordé en 432 Hz',
+      raw_title: '🎯 Entrée réelle',
+      raw_wait: 'Attente',
+      raw_idle: 'Mesure 6 instants pour un résultat stable.',
+      raw_prog: (p, n) => `Mesure ${p}/${n}`,
+      raw_prog_det: (p, n) => `Analyse ${p} sur ${n} de la source réelle...`,
+      raw_sure: (t) => `Certain ${t}`,
+      raw_doubt: (t) => `Incertain ${t}`
     },
     es: {
       title: '🎵 432 Hz Smart DAC',
@@ -129,7 +157,14 @@
       r_fft_432: (f) => `432 Hz detectado (${f} Hz) → Intacto 1:1`,
       r_fft_440: (f) => `440 Hz detectado (${f} Hz) → Afinado a 432 Hz`,
       r_title_432: 'El título indica 432 Hz / frecuencia sanadora → Intacto 1:1',
-      r_fallback_440: 'Estándar 440 Hz asumido → Afinado a 432 Hz'
+      r_fallback_440: 'Estándar 440 Hz asumido → Afinado a 432 Hz',
+      raw_title: '🎯 Entrada real',
+      raw_wait: 'Espera',
+      raw_idle: 'Mide 6 instantes para un resultado estable.',
+      raw_prog: (p, n) => `Mide ${p}/${n}`,
+      raw_prog_det: (p, n) => `Recogiendo muestra ${p} de ${n} de la fuente real...`,
+      raw_sure: (t) => `Seguro ${t}`,
+      raw_doubt: (t) => `Dudoso ${t}`
     }
   };
 
@@ -139,6 +174,7 @@
   let activeRoute = 'direct';
   let isLocked = false;
   let lastReason = T.waiting;
+  let lastMeasure = null;
   let lastTrackSignature = '';
   let isApplyingRate = false;
   let measureTimer = null;
@@ -225,7 +261,7 @@
     );
   }
 
-  function analyzeSpectrumOnce() {
+  function analyzeSpectrumOnce(el) {
     if (!analyser || !audioCtx) return null;
     const nFft = analyser.fftSize;
     const bufLen = analyser.frequencyBinCount;
@@ -243,6 +279,10 @@
     }
     if (maxDb < -68) return { silent: true };
 
+    const actualRate = (el && el.playbackRate > 0.25 && el.playbackRate < 4.0)
+      ? el.playbackRate
+      : (activeRoute === 'convert' ? RATIO_432 : 1.0);
+
     const peaks = [];
     for (let b = minBin + 2; b < maxBin - 2; b++) {
       const val = data[b];
@@ -257,10 +297,7 @@
           delta = 0.5 * (alpha - gamma) / denom;
           delta = Math.max(-0.5, Math.min(0.5, delta));
         }
-        let freq = (b + delta) * binHz;
-        if (activeRoute === 'convert') {
-          freq = freq / RATIO_432;
-        }
+        const freq = ((b + delta) * binHz) / actualRate;
         const linMag = Math.pow(10, val / 20);
         peaks.push({ freq, mag: linMag });
       }
@@ -271,7 +308,7 @@
     const topPeaks = peaks.slice(0, 10);
     const domFreq = topPeaks[0].freq;
 
-    let sumW = 0, dev440 = 0, dev432 = 0;
+    let sumW = 0, dev440 = 0, dev432 = 0, a4Sum = 0, a4W = 0;
     for (const p of topPeaks) {
       const w = p.mag * p.mag;
       sumW += w;
@@ -279,23 +316,34 @@
       const m432 = 69 + 12 * Math.log2(p.freq / 432.0);
       dev440 += Math.abs(m440 - Math.round(m440)) * 100 * w;
       dev432 += Math.abs(m432 - Math.round(m432)) * 100 * w;
+      const midiNear = Math.round(69 + 12 * Math.log2(p.freq / 436.0));
+      const estA4 = p.freq * Math.pow(2, (69 - midiNear) / 12);
+      if (estA4 >= 425.0 && estA4 <= 447.0) {
+        a4Sum += estA4 * w;
+        a4W += w;
+      }
     }
     dev440 /= sumW;
     dev432 /= sumW;
+    const estA4 = a4W > 0 ? (a4Sum / a4W) : null;
 
     const domRatio = (topPeaks[0].mag * topPeaks[0].mag) / sumW;
     if (domRatio > 0.65) {
       if (Math.abs(domFreq - 432.0) < 2.5 || dev432 < 8.5) {
-        return { silent: false, tuning: '432', freq: domFreq };
+        return { silent: false, tuning: '432', freq: domFreq, dev432, dev440, estA4: estA4 || 432.0, pure: true };
       }
       if (Math.abs(domFreq - 440.0) < 2.5 || dev440 < 8.5) {
-        return { silent: false, tuning: '440', freq: domFreq };
+        return { silent: false, tuning: '440', freq: domFreq, dev432, dev440, estA4: estA4 || 440.0, pure: true };
       }
     }
     return {
       silent: false,
-      tuning: dev432 + 3.0 < dev440 ? '432' : '440',
-      freq: domFreq
+      tuning: dev432 + 2.5 < dev440 ? '432' : '440',
+      freq: domFreq,
+      dev432,
+      dev440,
+      estA4,
+      pure: false
     };
   }
 
@@ -333,6 +381,7 @@
 
     if (!canMeasureLive) {
       isLocked = true;
+      lastMeasure = null;
       if (pageTitleIndicatesKeepDirect()) {
         applyRouteToMedia('direct', T.r_title_432);
       } else {
@@ -341,9 +390,69 @@
       return;
     }
 
+    const TARGET_SAMPLES = 6;
+    const collected = [];
     lastReason = T.measuring;
+    lastMeasure = { measuring: true, progress: 0, total: TARGET_SAMPLES };
     updateWidgetUI();
     let attempts = 0;
+
+    function finalizeMultiSample() {
+      cancelMeasure();
+      isLocked = true;
+      if (collected.length === 0) {
+        lastMeasure = null;
+        if (pageTitleIndicatesKeepDirect()) {
+          applyRouteToMedia('direct', T.r_title_432);
+        } else {
+          applyRouteToMedia('convert', T.r_fallback_440);
+        }
+        return;
+      }
+
+      let v432 = 0, v440 = 0, sum432 = 0, sum440 = 0;
+      const a4List = [];
+      for (const s of collected) {
+        if (s.tuning === '432') v432++;
+        else v440++;
+        sum432 += s.dev432;
+        sum440 += s.dev440;
+        if (typeof s.estA4 === 'number') a4List.push(s.estA4);
+      }
+      const avg432 = sum432 / collected.length;
+      const avg440 = sum440 / collected.length;
+      let estA4 = avg432 < avg440 ? 432.0 : 440.0;
+      if (a4List.length > 0) {
+        a4List.sort((a, b) => a - b);
+        const mid = Math.floor(a4List.length / 2);
+        estA4 = a4List.length % 2 === 1 ? a4List[mid] : (a4List[mid - 1] + a4List[mid]) * 0.5;
+      }
+
+      const tuning = (v432 > v440 || (v432 === v440 && avg432 + 1.5 < avg440)) ? '432' : '440';
+      const diffC = Math.abs(avg432 - avg440);
+      const maj = Math.max(v432, v440) / collected.length;
+      let confidence = 'low';
+      if (diffC >= 7.0 && maj >= 0.7) confidence = 'high';
+      else if (diffC >= 3.0 || maj >= 0.65) confidence = 'medium';
+
+      lastMeasure = {
+        measuring: false,
+        estA4,
+        dev432: avg432,
+        dev440: avg440,
+        votes432: v432,
+        votes440: v440,
+        samples: collected.length,
+        tuning,
+        confidence
+      };
+
+      if (tuning === '432') {
+        applyRouteToMedia('direct', T.r_fft_432(estA4.toFixed(1)));
+      } else {
+        applyRouteToMedia('convert', T.r_fft_440(estA4.toFixed(1)));
+      }
+    }
 
     measureTimer = setInterval(() => {
       attempts++;
@@ -354,28 +463,33 @@
       if (isYouTubeAdPlaying()) {
         cancelMeasure();
         lastReason = T.ad_wait;
+        lastMeasure = null;
         updateWidgetUI();
         return;
       }
-      const res = analyzeSpectrumOnce();
+      const res = analyzeSpectrumOnce(el);
       if (res && !res.silent) {
-        cancelMeasure();
-        isLocked = true;
-        if (res.tuning === '432') {
-          applyRouteToMedia('direct', T.r_fft_432(res.freq.toFixed(1)));
-        } else {
-          applyRouteToMedia('convert', T.r_fft_440(res.freq.toFixed(1)));
+        collected.push(res);
+        if (res.pure && collected.length >= 2) {
+          finalizeMultiSample();
+          return;
         }
-      } else if (attempts >= 6) {
-        cancelMeasure();
-        isLocked = true;
-        if (pageTitleIndicatesKeepDirect()) {
-          applyRouteToMedia('direct', T.r_title_432);
-        } else {
-          applyRouteToMedia('convert', T.r_fallback_440);
+        lastMeasure = {
+          measuring: true,
+          progress: collected.length,
+          total: TARGET_SAMPLES,
+          estA4: res.estA4
+        };
+        updateWidgetUI();
+        if (collected.length >= TARGET_SAMPLES) {
+          finalizeMultiSample();
+          return;
         }
       }
-    }, 400);
+      if (attempts >= 12) {
+        finalizeMultiSample();
+      }
+    }, 380);
   }
 
   function setMode(mode) {
@@ -439,6 +553,10 @@
   let panelEl = null;
   let statusEl = null;
   let reasonEl = null;
+  let rawHzEl = null;
+  let rawBadgeEl = null;
+  let rawDotEl = null;
+  let rawDetEl = null;
   let modeBtns = {};
 
   function buildWidget() {
@@ -473,8 +591,57 @@
     statusEl.textContent = T.ready;
 
     reasonEl = document.createElement('div');
-    reasonEl.style.cssText = 'font-size:12px;color:#94a3b8;margin-bottom:10px;line-height:1.35;';
+    reasonEl.style.cssText = 'font-size:12px;color:#94a3b8;margin-bottom:8px;line-height:1.35;';
     reasonEl.textContent = T.waiting;
+
+    // Klein 'Echte input (432 / 440 Hz)' mini-schermpje (100% zonder innerHTML voor YouTube Trusted Types)
+    const rawBox = document.createElement('div');
+    rawBox.style.cssText = 'background:#0b1220;border:1px solid #334155;border-radius:10px;padding:7px 9px;margin-bottom:9px;';
+
+    const rawTop = document.createElement('div');
+    rawTop.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;';
+    const rawLbl = document.createElement('span');
+    rawLbl.style.cssText = 'font-size:11px;font-weight:700;color:#cbd5e1;';
+    rawLbl.textContent = T.raw_title;
+    const rawRight = document.createElement('span');
+    rawRight.style.cssText = 'display:inline-flex;align-items:center;gap:5px;';
+    rawHzEl = document.createElement('span');
+    rawHzEl.style.cssText = 'font-size:12px;font-weight:800;color:#e2e8f0;font-variant-numeric:tabular-nums;';
+    rawHzEl.textContent = '— Hz';
+    rawBadgeEl = document.createElement('span');
+    rawBadgeEl.style.cssText = 'font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;background:#1e293b;color:#cbd5e1;';
+    rawBadgeEl.textContent = T.raw_wait;
+    rawRight.appendChild(rawHzEl);
+    rawRight.appendChild(rawBadgeEl);
+    rawTop.appendChild(rawLbl);
+    rawTop.appendChild(rawRight);
+
+    const rawBar = document.createElement('div');
+    rawBar.style.cssText = 'position:relative;height:7px;border-radius:999px;background:linear-gradient(90deg,rgba(16,185,129,0.45),rgba(148,163,184,0.2) 50%,rgba(56,189,248,0.45));border:1px solid #475569;margin:3px 0;';
+    const rawMid = document.createElement('div');
+    rawMid.style.cssText = 'position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(148,163,184,0.6);';
+    rawDotEl = document.createElement('div');
+    rawDotEl.style.cssText = 'position:absolute;top:50%;left:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);background:#94a3b8;border:2px solid #0b1220;opacity:0.35;transition:left 0.2s;';
+    rawBar.appendChild(rawMid);
+    rawBar.appendChild(rawDotEl);
+
+    const rawScale = document.createElement('div');
+    rawScale.style.cssText = 'display:flex;justify-content:space-between;font-size:9.5px;color:#94a3b8;margin-bottom:3px;';
+    const sL = document.createElement('span'); sL.textContent = '432 Hz';
+    const sM = document.createElement('span'); sM.textContent = '436';
+    const sR = document.createElement('span'); sR.textContent = '440 Hz';
+    rawScale.appendChild(sL);
+    rawScale.appendChild(sM);
+    rawScale.appendChild(sR);
+
+    rawDetEl = document.createElement('div');
+    rawDetEl.style.cssText = 'font-size:10px;color:#94a3b8;line-height:1.3;font-variant-numeric:tabular-nums;';
+    rawDetEl.textContent = T.raw_idle;
+
+    rawBox.appendChild(rawTop);
+    rawBox.appendChild(rawBar);
+    rawBox.appendChild(rawScale);
+    rawBox.appendChild(rawDetEl);
 
     const btnCol = document.createElement('div');
     btnCol.style.cssText = 'display:flex;flex-direction:column;gap:6px;';
@@ -503,6 +670,7 @@
     panelEl.appendChild(header);
     panelEl.appendChild(statusEl);
     panelEl.appendChild(reasonEl);
+    panelEl.appendChild(rawBox);
     panelEl.appendChild(btnCol);
 
     root.appendChild(panelEl);
@@ -532,10 +700,60 @@
     updateWidgetUI();
   }
 
+  function updateRawWidgetUI() {
+    if (!rawHzEl || !rawBadgeEl || !rawDotEl || !rawDetEl) return;
+    const m = lastMeasure;
+    if (!m) {
+      rawHzEl.textContent = '— Hz';
+      rawHzEl.style.color = '#e2e8f0';
+      rawBadgeEl.textContent = T.raw_wait;
+      rawBadgeEl.style.background = '#1e293b';
+      rawBadgeEl.style.color = '#cbd5e1';
+      rawDotEl.style.left = '50%';
+      rawDotEl.style.opacity = '0.35';
+      rawDotEl.style.background = '#94a3b8';
+      rawDetEl.textContent = T.raw_idle;
+      return;
+    }
+    if (m.measuring) {
+      rawHzEl.textContent = typeof m.estA4 === 'number' ? `~${m.estA4.toFixed(1)} Hz` : '... Hz';
+      rawHzEl.style.color = '#fbbf24';
+      rawBadgeEl.textContent = T.raw_prog(m.progress, m.total);
+      rawBadgeEl.style.background = 'rgba(251,191,36,0.2)';
+      rawBadgeEl.style.color = '#fde68a';
+      if (typeof m.estA4 === 'number') {
+        const pct = Math.max(3, Math.min(97, ((m.estA4 - 432.0) / 8.0) * 100));
+        rawDotEl.style.left = `${pct.toFixed(1)}%`;
+        rawDotEl.style.opacity = '0.9';
+        rawDotEl.style.background = '#fbbf24';
+      }
+      rawDetEl.textContent = T.raw_prog_det(m.progress, m.total);
+      return;
+    }
+
+    const a4 = typeof m.estA4 === 'number' ? m.estA4 : (m.tuning === '440' ? 440.0 : 432.0);
+    const pct = Math.max(3, Math.min(97, ((a4 - 432.0) / 8.0) * 100));
+    const col = m.confidence === 'low' ? '#fbbf24' : (m.tuning === '440' ? '#38bdf8' : '#34d399');
+    const bg = m.confidence === 'low' ? 'rgba(251,191,36,0.2)' : (m.tuning === '440' ? 'rgba(56,189,248,0.2)' : 'rgba(16,185,129,0.22)');
+
+    rawHzEl.textContent = `~${a4.toFixed(1)} Hz`;
+    rawHzEl.style.color = col;
+    rawBadgeEl.textContent = m.confidence === 'high' ? T.raw_sure(m.tuning) : (m.confidence === 'medium' ? `~${m.tuning} Hz` : T.raw_doubt(m.tuning));
+    rawBadgeEl.style.background = bg;
+    rawBadgeEl.style.color = col;
+    rawDotEl.style.left = `${pct.toFixed(1)}%`;
+    rawDotEl.style.opacity = '1';
+    rawDotEl.style.background = col;
+    rawDetEl.textContent = `432: ${m.dev432.toFixed(1)}¢ | 440: ${m.dev440.toFixed(1)}¢ • ${m.votes432}×432 / ${m.votes440}×440`;
+  }
+
   function updateWidgetUI() {
     if (!pillBtn) return;
+    const inTag = (lastMeasure && !lastMeasure.measuring && typeof lastMeasure.estA4 === 'number')
+      ? ` • in ~${lastMeasure.estA4.toFixed(0)}`
+      : '';
     if (activeRoute === 'convert') {
-      pillBtn.textContent = '🔄 432 Hz';
+      pillBtn.textContent = `🔄 432 Hz${inTag}`;
       pillBtn.style.color = '#60a5fa';
       pillBtn.style.borderColor = '#3b82f6';
       if (statusEl) {
@@ -543,7 +761,7 @@
         statusEl.style.color = '#60a5fa';
       }
     } else {
-      pillBtn.textContent = '✅ 432 Hz (1:1)';
+      pillBtn.textContent = `✅ 432 Hz${inTag || ' (1:1)'}`;
       pillBtn.style.color = '#34d399';
       pillBtn.style.borderColor = '#10b981';
       if (statusEl) {
@@ -552,6 +770,7 @@
       }
     }
     if (reasonEl) reasonEl.textContent = lastReason;
+    updateRawWidgetUI();
 
     Object.entries(modeBtns).forEach(([key, btn]) => {
       if (!btn) return;
@@ -601,6 +820,8 @@
   function onRouteChange() {
     isLocked = false;
     lastTrackSignature = '';
+    lastMeasure = null;
+    updateWidgetUI();
     setTimeout(scanMedia, 500);
   }
 
