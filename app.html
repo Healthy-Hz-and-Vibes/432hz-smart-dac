@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b1120" />
   <!-- PWA_HEAD_START -->
   <link rel="manifest" href="manifest.json" />
@@ -28,11 +28,19 @@
       margin: 0;
       padding: 12px 14px 28px 14px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1b2a47 0%, #0b1120 75%);
+      background: var(--bg);
+      background-image: radial-gradient(circle at top, #1b2a47 0%, #0b1120 75%);
+      background-repeat: no-repeat;
+      background-size: 100% 900px;
       color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
+      overflow-x: clip;
+      touch-action: pan-y;
+    }
+    canvas {
+      touch-action: pan-y;
     }
     .container {
       width: 100%;
@@ -424,7 +432,7 @@
       background: linear-gradient(to right, var(--accent) 0%, #334155 0%);
       outline: none;
       cursor: pointer;
-      touch-action: none;
+      touch-action: pan-y;
     }
     .seek-slider:disabled { opacity: 0.45; cursor: default; }
     .seek-slider::-webkit-slider-thumb {
@@ -745,6 +753,9 @@
       justify-content: center;
       cursor: pointer;
       touch-action: none;
+    }
+    .eq-body.is-bypassed .eq-fader-area {
+      touch-action: pan-y;
     }
     .eq-fader-rail {
       position: relative;
@@ -1206,6 +1217,102 @@
       background: rgba(16, 185, 129, 0.14);
     }
     /* Zang- & Toonhoogtemeter (432 / 440 Hz) in Harmonics-kaart */
+    /* Compact 'Echte bron-input (432 / 440 Hz)' mini-schermpje onder de meetknop */
+    .raw-input-meter {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(11, 18, 32, 0.88);
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      font-size: 0.78rem;
+    }
+    .raw-input-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .raw-input-title {
+      font-weight: 700;
+      color: #cbd5e1;
+      font-size: 0.76rem;
+    }
+    .raw-input-readout {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .raw-input-hz {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+    .raw-input-hz.is-432 { color: #34d399; }
+    .raw-input-hz.is-440 { color: #38bdf8; }
+    .raw-input-hz.is-uncertain { color: #fbbf24; }
+    .raw-input-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: rgba(51, 65, 85, 0.75);
+      color: #cbd5e1;
+    }
+    .raw-input-badge.is-432 { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .raw-input-badge.is-440 { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+    .raw-input-badge.is-uncertain { background: rgba(251, 191, 36, 0.18); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); }
+    .raw-input-bar {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.42) 0%, rgba(148, 163, 184, 0.2) 50%, rgba(56, 189, 248, 0.42) 100%);
+      border: 1px solid rgba(71, 85, 105, 0.75);
+      margin: 4px 0 3px;
+    }
+    .raw-input-mid {
+      position: absolute;
+      left: 50%;
+      top: -1px;
+      bottom: -1px;
+      width: 2px;
+      transform: translateX(-50%);
+      background: rgba(148, 163, 184, 0.5);
+    }
+    .raw-input-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: #94a3b8;
+      border: 2px solid #0b1220;
+      box-shadow: 0 0 8px rgba(148, 163, 184, 0.7);
+      transition: left 0.25s ease, background 0.2s ease;
+      opacity: 0.35;
+    }
+    .raw-input-dot.active { opacity: 1; }
+    .raw-input-dot.is-432 { background: #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.9); }
+    .raw-input-dot.is-440 { background: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.9); }
+    .raw-input-dot.is-uncertain { background: #fbbf24; box-shadow: 0 0 10px rgba(251, 191, 36, 0.9); }
+    .raw-input-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.67rem;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .raw-input-details {
+      font-size: 0.71rem;
+      color: #94a3b8;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
+    }
+
     .pitch-tuner-box {
       background: rgba(11, 18, 32, 0.85);
       border: 1px solid rgba(51, 65, 85, 0.92);
@@ -1559,6 +1666,7 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
+      min-width: 0;
     }
     .synth-harm-pct {
       font-size: 0.68rem;
@@ -1674,6 +1782,27 @@
             <strong data-t="mode_convert_title"></strong>
           </label>
         </div>
+
+        <!-- Klein 'Echte bron-input (432 / 440 Hz)' schermpje onderin Afstemmings-Modus -->
+        <div class="raw-input-meter" id="rawInputMeter" aria-live="polite">
+          <div class="raw-input-head">
+            <span class="raw-input-title" data-t="raw_title">🎯 Echte bron-input (onbewerkt)</span>
+            <span class="raw-input-readout">
+              <span id="rawInputHz" class="raw-input-hz">— Hz</span>
+              <span id="rawInputBadge" class="raw-input-badge" data-t="raw_wait">Wacht op meting</span>
+            </span>
+          </div>
+          <div class="raw-input-bar">
+            <div class="raw-input-mid"></div>
+            <div id="rawInputDot" class="raw-input-dot"></div>
+          </div>
+          <div class="raw-input-scale">
+            <span>432 Hz</span>
+            <span>436 Hz</span>
+            <span>440 Hz</span>
+          </div>
+          <div id="rawInputDetails" class="raw-input-details" data-t="raw_idle_det">Meet automatisch stil het hele originele audiobestand.</div>
+        </div>
       </div>
 
       <div class="card" id="audioCard">
@@ -1725,10 +1854,6 @@
             <span><strong id="volumeLabel">90%</strong></span>
           </div>
           <input type="range" id="volumeBar" class="seek-slider" min="0" max="100" step="1" value="90" />
-        </div>
-
-        <div class="btn-group">
-          <button onclick="remeasureCurrent()" data-t="btn_remeasure"></button>
         </div>
       </div>
 
@@ -2223,6 +2348,17 @@ const I18N = {
     status_reason_ready: 'Zuivere weergave met stille achtergrond-meting en directe 1-op-1 route.',
     canvas_ready: '432 Hz Smart DAC v10 gereed (0% achtergrond-ruis)',
     mode_section: 'Afstemmings-Modus',
+    raw_title: '🎯 Echte bron-input (onbewerkt)',
+    raw_wait: 'Wacht op meting',
+    raw_measuring: 'Stil meten...',
+    raw_measuring_det: 'Onderzoekt stil meerdere punten verspreid over het hele originele bestand...',
+    raw_idle_det: 'Meet automatisch stil het hele originele audiobestand.',
+    raw_silent: 'Stil / geen toon',
+    raw_sure: 'Zeker {t} Hz',
+    raw_likely: 'Vermoedelijk {t} Hz',
+    raw_doubt: 'Twijfel ({t} Hz)',
+    raw_det: 'Afwijking: 432 Hz ({d432}¢) vs 440 Hz ({d440}¢) • Stemmen: {v432}× 432 / {v440}× 440 ({n} stukjes)',
+    raw_done: 'Meting afgerond.',
     mode_auto_title: '🤖 Automatisch (Aanbevolen)',
     mode_auto_desc: 'Meet stil op de achtergrond: 440 Hz wordt 432 Hz; 432 Hz, helende tonen en spraak blijven zuiver 1:1.',
     mode_direct_title: '💎 Altijd Direct 1:1',
@@ -2452,6 +2588,17 @@ const I18N = {
     status_reason_ready: 'Pure playback with silent background detection and direct 1:1 path.',
     canvas_ready: '432 Hz Smart DAC v10 ready (0% background noise)',
     mode_section: 'Tuning Mode',
+    raw_title: '🎯 True source input (unprocessed)',
+    raw_wait: 'Waiting to measure',
+    raw_measuring: 'Measuring silently...',
+    raw_measuring_det: 'Silently scanning multiple points across the full original file...',
+    raw_idle_det: 'Automatically scans the full original audio file silently.',
+    raw_silent: 'Silent / no tone',
+    raw_sure: 'Certain {t} Hz',
+    raw_likely: 'Likely {t} Hz',
+    raw_doubt: 'Uncertain ({t} Hz)',
+    raw_det: 'Deviation: 432 Hz ({d432}¢) vs 440 Hz ({d440}¢) • Votes: {v432}× 432 / {v440}× 440 ({n} slices)',
+    raw_done: 'Measurement complete.',
     mode_auto_title: '🤖 Automatic (Recommended)',
     mode_auto_desc: 'Silently analyzes in the background: 440 Hz is tuned to 432 Hz; 432 Hz, healing tones, and speech stay pure 1:1.',
     mode_direct_title: '💎 Always Direct 1:1',
@@ -2681,6 +2828,17 @@ const I18N = {
     status_reason_ready: 'Reine Wiedergabe mit stiller Hintergrund-Messung und direktem 1:1 Pfad.',
     canvas_ready: '432 Hz Smart DAC v10 bereit (0% Hintergrundrauschen)',
     mode_section: 'Stimmungs-Modus',
+    raw_title: '🎯 Echter Quell-Eingang (unbearbeitet)',
+    raw_wait: 'Wartet auf Messung',
+    raw_measuring: 'Stille Messung...',
+    raw_measuring_det: 'Prüft still mehrere Stellen über die gesamte Originaldatei...',
+    raw_idle_det: 'Misst automatisch still die gesamte Original-Audiodatei.',
+    raw_silent: 'Still / kein Ton',
+    raw_sure: 'Sicher {t} Hz',
+    raw_likely: 'Wahrscheinlich {t} Hz',
+    raw_doubt: 'Unsicher ({t} Hz)',
+    raw_det: 'Abweichung: 432 Hz ({d432}¢) vs 440 Hz ({d440}¢) • Stimmen: {v432}× 432 / {v440}× 440 ({n} Punkte)',
+    raw_done: 'Messung abgeschlossen.',
     mode_auto_title: '🤖 Automatisch (Empfohlen)',
     mode_auto_desc: 'Misst still im Hintergrund: 440 Hz wird 432 Hz; 432 Hz, Heilfrequenzen und Sprache bleiben rein 1:1.',
     mode_direct_title: '💎 Immer Direkt 1:1',
@@ -2904,6 +3062,17 @@ const I18N = {
     status_reason_ready: 'Lecture pure avec analyse silencieuse et chemin matériel direct 1:1.',
     canvas_ready: '432 Hz Smart DAC v10 prêt (0% bruit de fond)',
     mode_section: 'Mode d’Accordage',
+    raw_title: '🎯 Entrée source réelle (brute)',
+    raw_wait: 'En attente',
+    raw_measuring: 'Mesure silencieuse...',
+    raw_measuring_det: 'Analyse silencieusement plusieurs points sur tout le fichier original...',
+    raw_idle_det: 'Mesure automatiquement et silencieusement tout le fichier audio original.',
+    raw_silent: 'Silence / aucun ton',
+    raw_sure: 'Certain {t} Hz',
+    raw_likely: 'Probable {t} Hz',
+    raw_doubt: 'Incertain ({t} Hz)',
+    raw_det: 'Écart : 432 Hz ({d432}¢) vs 440 Hz ({d440}¢) • Votes : {v432}× 432 / {v440}× 440 ({n} points)',
+    raw_done: 'Mesure terminée.',
     mode_auto_title: '🤖 Automatique (Recommandé)',
     mode_auto_desc: 'Analyse en silence : le 440 Hz devient 432 Hz ; le 432 Hz, les fréquences harmoniques et la voix restent 1:1.',
     mode_direct_title: '💎 Toujours Direct 1:1',
@@ -3127,6 +3296,17 @@ const I18N = {
     status_reason_ready: 'Reproducción pura con análisis silencioso y ruta directa 1:1.',
     canvas_ready: '432 Hz Smart DAC v10 listo (0% ruido de fondo)',
     mode_section: 'Modo de Afinación',
+    raw_title: '🎯 Entrada real original (sin procesar)',
+    raw_wait: 'Esperando medición',
+    raw_measuring: 'Midiendo en silencio...',
+    raw_measuring_det: 'Analiza en silencio varios puntos en todo el archivo original...',
+    raw_idle_det: 'Mide automáticamente en silencio todo el archivo de audio original.',
+    raw_silent: 'Silencio / sin tono',
+    raw_sure: 'Seguro {t} Hz',
+    raw_likely: 'Probable {t} Hz',
+    raw_doubt: 'Dudoso ({t} Hz)',
+    raw_det: 'Desviación: 432 Hz ({d432}¢) vs 440 Hz ({d440}¢) • Votos: {v432}× 432 / {v440}× 440 ({n} tramos)',
+    raw_done: 'Medición completada.',
     mode_auto_title: '🤖 Automático (Recomendado)',
     mode_auto_desc: 'Analiza en silencio: 440 Hz pasa a 432 Hz; 432 Hz, tonos sanadores y voz permanecen 1:1.',
     mode_direct_title: '💎 Siempre Directo 1:1',
@@ -3490,6 +3670,7 @@ function applyAppLanguage(lang) {
   if (typeof refreshCymaticsLabels === 'function') refreshCymaticsLabels();
   if (typeof refreshExtraVisualsLabels === 'function') refreshExtraVisualsLabels();
   if (typeof updateRepeatBtnUI === 'function') updateRepeatBtnUI();
+  if (typeof refreshRawInputMeterLang === 'function') refreshRawInputMeterLang();
   updateEqUI();
   updateUI(null, null, false);
 }
@@ -4104,23 +4285,15 @@ async function readWavSamplesFromFile(file, targetTimeSec) {
   if (totalFrames < FFT_SIZE) return null;
 
   const durationSec = totalFrames / sampleRate;
-  // Supersnelle, vederlichte WAV-meting: lees alleen 8 kleine gerichte hapjes van exact 16.384 samples (~512 KB totaal i.p.v. 10 MB!)
-  const numSlices = 8;
+  // Brede, stille en vederlichte WAV-meting over het hele nummer (geen 4 lokale hapjes die per seconde omslaan!)
+  const numSlices = targetTimeSec === 'deep' ? 18 : 12;
   const sliceFrames = FFT_SIZE;
   const startFrames = [];
-  if (typeof targetTimeSec === 'number' && targetTimeSec > 0 && targetTimeSec < durationSec - 0.5) {
-    const base = Math.max(0, Math.min(totalFrames - sliceFrames, Math.floor(targetTimeSec * sampleRate)));
-    for (let k = 0; k < 4; k++) {
-      const f = Math.min(totalFrames - sliceFrames, base + k * Math.floor(sampleRate * 1.2));
-      if (!startFrames.length || f > startFrames[startFrames.length - 1]) startFrames.push(f);
-    }
-  } else {
-    const minF = Math.min(totalFrames - sliceFrames, Math.floor(Math.min(1.5, durationSec * 0.05) * sampleRate));
-    const maxF = Math.max(minF, Math.min(totalFrames - sliceFrames, Math.floor(Math.min(durationSec * 0.65, 90) * sampleRate)));
-    for (let k = 0; k < numSlices; k++) {
-      const f = minF + Math.floor(((maxF - minF) * k) / Math.max(1, numSlices - 1));
-      if (!startFrames.length || f >= startFrames[startFrames.length - 1] + sliceFrames) startFrames.push(f);
-    }
+  const minF = Math.min(totalFrames - sliceFrames, Math.floor(Math.min(2.0, durationSec * 0.05) * sampleRate));
+  const maxF = Math.max(minF, Math.min(totalFrames - sliceFrames, Math.floor(Math.min(durationSec * 0.88, 210) * sampleRate)));
+  for (let k = 0; k < numSlices; k++) {
+    const f = minF + Math.floor(((maxF - minF) * k) / Math.max(1, numSlices - 1));
+    if (!startFrames.length || f >= startFrames[startFrames.length - 1] + sliceFrames) startFrames.push(f);
   }
 
   const chunks = [];
@@ -4201,55 +4374,51 @@ function audioBufferToMonoSlice(audioBuffer, offsetSec, maxSec) {
   return { samples: out, sampleRate: sr };
 }
 
-async function extractSamplesForAnalysis(file, preferCurrentTime) {
+async function extractSamplesForAnalysis(file, deepScan) {
   if (!file) return null;
   const nameLower = (file.name || '').toLowerCase();
   const isWav = nameLower.endsWith('.wav') || file.type === 'audio/wav' || file.type === 'audio/x-wav';
   const isMp3 = nameLower.endsWith('.mp3') || file.type === 'audio/mpeg';
-  const curTime = preferCurrentTime && isFinite(player.currentTime) ? player.currentTime : 0;
 
   if (isWav) {
-    try { const w = await readWavSamplesFromFile(file, preferCurrentTime ? curTime : null); if (w) return w; } catch (e) {}
+    try { const w = await readWavSamplesFromFile(file, deepScan ? 'deep' : null); if (w) return w; } catch (e) {}
   }
-  // Lichtgewicht maar meervoudige MP3-meting (~650 KB start + ~450 KB dieper in het nummer)
+  // Brede, stabiele MP3-meting verspreid over het hele nummer (begin + midden + verderop -> rotsvaste uitslag!)
   if (isMp3 && file.size > 1.2 * 1024 * 1024) {
-    const sliceBytes = 500 * 1024;
-    if (preferCurrentTime && isFinite(player.duration) && player.duration > 5 && curTime > 10) {
-      try {
-        const estOffset = Math.max(0, Math.min(file.size - sliceBytes, Math.floor((curTime / player.duration) * file.size)));
-        const raw = await file.slice(estOffset, estOffset + sliceBytes).arrayBuffer();
-        const syncPos = findMp3FrameSync(new Uint8Array(raw));
-        const decoded = await decodeAudioSilently(syncPos > 0 ? raw.slice(syncPos) : raw);
-        return audioBufferToMonoSlice(decoded, 0, 20);
-      } catch (e) {}
-    }
+    const sliceBytes = deepScan ? 520 * 1024 : 420 * 1024;
     try {
       const startLen = Math.min(file.size, 650 * 1024);
       const rawStart = await file.slice(0, startLen).arrayBuffer();
       const dec1 = await decodeAudioSilently(rawStart);
-      const part1 = audioBufferToMonoSlice(dec1, 0, 35);
+      const parts = [audioBufferToMonoSlice(dec1, 0, 30)];
 
-      if (file.size > 3.5 * 1024 * 1024) {
+      const fractions = file.size > 3.0 * 1024 * 1024 ? [0.32, 0.64] : [0.45];
+      for (const frac of fractions) {
+        const off = Math.max(startLen, Math.min(file.size - sliceBytes, Math.floor(file.size * frac)));
+        if (off + 32768 >= file.size) continue;
         try {
-          const midOffset = Math.max(startLen, Math.min(file.size - sliceBytes, Math.floor(file.size * 0.22)));
-          const rawMid = await file.slice(midOffset, midOffset + sliceBytes).arrayBuffer();
+          const rawMid = await file.slice(off, off + sliceBytes).arrayBuffer();
           const syncPos = findMp3FrameSync(new Uint8Array(rawMid));
-          const dec2 = await decodeAudioSilently(syncPos > 0 ? rawMid.slice(syncPos) : rawMid);
-          const part2 = audioBufferToMonoSlice(dec2, 0, 20);
-          if (part2.sampleRate === part1.sampleRate && part2.samples.length >= FFT_SIZE) {
-            const combined = new Float32Array(part1.samples.length + part2.samples.length);
-            combined.set(part1.samples, 0);
-            combined.set(part2.samples, part1.samples.length);
-            return { samples: combined, sampleRate: part1.sampleRate };
+          const decM = await decodeAudioSilently(syncPos > 0 ? rawMid.slice(syncPos) : rawMid);
+          const partM = audioBufferToMonoSlice(decM, 0, 22);
+          if (partM.sampleRate === parts[0].sampleRate && partM.samples.length >= FFT_SIZE) {
+            parts.push(partM);
           }
         } catch (e) {}
       }
-      return part1;
+
+      if (parts.length === 1) return parts[0];
+      const totalLen = parts.reduce((acc, p) => acc + p.samples.length, 0);
+      const combined = new Float32Array(totalLen);
+      let writeAt = 0;
+      for (const p of parts) { combined.set(p.samples, writeAt); writeAt += p.samples.length; }
+      return { samples: combined, sampleRate: parts[0].sampleRate };
     } catch (e) {}
   }
   if (file.size > 25 * 1024 * 1024) return { tooLarge: true };
   const decoded = await decodeAudioSilently(await file.arrayBuffer());
-  return audioBufferToMonoSlice(decoded, preferCurrentTime && curTime > 0 ? curTime : 0, 45);
+  // Gebruik tot 90 seconden uit het originele bestand voor een stabiele meting over het hele nummer
+  return audioBufferToMonoSlice(decoded, 0, Math.min(90, decoded.duration || 90));
 }
 
 function scoreSpectrumPower(powerArr, binHz, minBin, maxBin) {
@@ -4275,22 +4444,29 @@ function scoreSpectrumPower(powerArr, binHz, minBin, maxBin) {
   if (!peaks.length) return null;
   peaks.sort((a, b) => b.power - a.power);
   const topPeaks = peaks.slice(0, 12);
-  let sumW = 0, dev440 = 0, dev432 = 0;
+  let sumW = 0, dev440 = 0, dev432 = 0, a4Sum = 0, a4Weight = 0;
   for (const pk of topPeaks) {
     const w = pk.power; sumW += w;
     const m440 = 69 + 12 * Math.log2(pk.freq / 440.0);
     const m432 = 69 + 12 * Math.log2(pk.freq / 432.0);
     dev440 += Math.abs(m440 - Math.round(m440)) * 100 * w;
     dev432 += Math.abs(m432 - Math.round(m432)) * 100 * w;
+    const midiNear = Math.round(69 + 12 * Math.log2(pk.freq / 436.0));
+    const estA4 = pk.freq * Math.pow(2, (69 - midiNear) / 12);
+    if (estA4 >= 425.0 && estA4 <= 447.0) {
+      a4Sum += estA4 * w;
+      a4Weight += w;
+    }
   }
   dev440 /= sumW; dev432 /= sumW;
-  return { domFreq: topPeaks[0].freq, domRatio: topPeaks[0].power / sumW, dev440, dev432, tonality: maxPow / Math.max(1e-18, meanPow) };
+  const estA4 = a4Weight > 0 ? (a4Sum / a4Weight) : null;
+  return { domFreq: topPeaks[0].freq, domRatio: topPeaks[0].power / sumW, dev440, dev432, estA4, tonality: maxPow / Math.max(1e-18, meanPow) };
 }
 
 async function analyzePcmSamples(samples, sampleRate, jobId) {
   if (!samples || samples.length < FFT_SIZE) return { silent: true, avgPower: null };
-  // Verdeel over tot 24 posities en kies tot 10 krachtige frames (met korte ademruimte na elke FFT -> 0% gestotter!)
-  const hop = Math.max(FFT_SIZE >> 1, Math.floor((samples.length - FFT_SIZE) / 24));
+  // Verdeel over tot 36 posities en kies tot 16 krachtige frames (stil op de achtergrond, rotsvast!)
+  const hop = Math.max(FFT_SIZE >> 1, Math.floor((samples.length - FFT_SIZE) / 36));
   const candidates = [];
   for (let pos = 0; pos + FFT_SIZE <= samples.length; pos += hop) {
     let sumSq = 0;
@@ -4300,17 +4476,18 @@ async function analyzePcmSamples(samples, sampleRate, jobId) {
   }
   if (candidates.length === 0) return { silent: true, avgPower: null };
 
+  const targetFrames = 16;
   let chosen;
-  if (candidates.length <= 10) {
+  if (candidates.length <= targetFrames) {
     chosen = candidates;
   } else {
     const sortedRms = candidates.map((c) => c.rms).sort((a, b) => a - b);
-    const minKeep = Math.max(0.009, sortedRms[Math.floor(sortedRms.length * 0.5)] * 0.35);
+    const minKeep = Math.max(0.009, sortedRms[Math.floor(sortedRms.length * 0.45)] * 0.35);
     const strong = candidates.filter((c) => c.rms >= minKeep);
-    const pool = strong.length >= 4 ? strong : candidates;
+    const pool = strong.length >= 6 ? strong : candidates;
     chosen = [];
-    for (let k = 0; k < 10; k++) {
-      const idx = Math.min(pool.length - 1, Math.floor((k * (pool.length - 1)) / 9));
+    for (let k = 0; k < targetFrames; k++) {
+      const idx = Math.min(pool.length - 1, Math.floor((k * (pool.length - 1)) / (targetFrames - 1)));
       if (!chosen.length || chosen[chosen.length - 1] !== pool[idx]) chosen.push(pool[idx]);
     }
   }
@@ -4324,6 +4501,7 @@ async function analyzePcmSamples(samples, sampleRate, jobId) {
   const framePower = new Float64Array(halfN);
   const re = new Float32Array(FFT_SIZE), im = new Float32Array(FFT_SIZE);
   let votes432 = 0, votes440 = 0;
+  const frameA4s = [];
 
   for (const frame of chosen) {
     if (typeof jobId === 'number' && jobId !== measureJobId) return null;
@@ -4338,6 +4516,7 @@ async function analyzePcmSamples(samples, sampleRate, jobId) {
     if (fScore && Math.min(fScore.dev432, fScore.dev440) <= 20.0) {
       if (fScore.dev432 + 2.5 < fScore.dev440) votes432++;
       else if (fScore.dev440 + 2.5 < fScore.dev432) votes440++;
+      if (typeof fScore.estA4 === 'number') frameA4s.push(fScore.estA4);
     }
     // Geef de telefoon-processor kort ademruimte tussen elke FFT
     await new Promise((r) => setTimeout(r, 0));
@@ -4348,53 +4527,181 @@ async function analyzePcmSamples(samples, sampleRate, jobId) {
     let maxPow = 0;
     for (let b = minBin; b <= maxBin; b++) if (avgPower[b] > maxPow) maxPow = avgPower[b];
     if (maxPow <= 1e-12) return { silent: true, avgPower };
-    return { silent: false, tuning: '432', avgPower, reason: T('rs_nontonal') };
+    return { silent: false, tuning: '432', avgPower, reason: T('rs_nontonal'), framesUsed: chosen.length, votes432, votes440, confidence: 'low', estA4: null };
+  }
+
+  // Gebruik mediaan van frame-A4 schattingen (ongevoelig voor losse uitschieters/vibrato!)
+  let estA4 = scored.estA4;
+  if (frameA4s.length >= 3) {
+    frameA4s.sort((a, b) => a - b);
+    const mid = Math.floor(frameA4s.length / 2);
+    estA4 = frameA4s.length % 2 === 1 ? frameA4s[mid] : (frameA4s[mid - 1] + frameA4s[mid]) * 0.5;
   }
 
   const { domFreq, domRatio, dev440, dev432 } = scored;
   const fStr = domFreq.toFixed(1);
-  if (domRatio > 0.65) {
-    if (Math.abs(domFreq - 432.0) < 2.5 || dev432 < 8.5) return { silent: false, tuning: '432', avgPower, reason: T('rs_pure432', { f: fStr }) };
-    if (Math.abs(domFreq - 440.0) < 2.5 || dev440 < 8.5) return { silent: false, tuning: '440', avgPower, reason: T('rs_pure440', { f: fStr }) };
-  }
-  if (Math.min(dev432, dev440) > 22.0) return { silent: false, tuning: '432', avgPower, reason: T('rs_nonstd', { f: fStr }) };
-
+  const diffCents = Math.abs(dev432 - dev440);
   const totalVotes = votes432 + votes440;
+  const majorityRatio = totalVotes > 0 ? Math.max(votes432, votes440) / totalVotes : 0;
+
+  let confidence = 'low';
+  if ((domRatio > 0.65 && Math.min(dev432, dev440) < 8.5) || (diffCents >= 8.0 && (totalVotes === 0 || majorityRatio >= 0.7))) {
+    confidence = 'high';
+  } else if (diffCents >= 3.5 || (totalVotes >= 4 && majorityRatio >= 0.65)) {
+    confidence = 'medium';
+  }
+
+  const meta = {
+    avgPower,
+    domFreq,
+    dev432,
+    dev440,
+    estA4,
+    votes432,
+    votes440,
+    framesUsed: chosen.length,
+    confidence
+  };
+
+  if (domRatio > 0.65) {
+    if (Math.abs(domFreq - 432.0) < 2.5 || dev432 < 8.5) return { silent: false, tuning: '432', reason: T('rs_pure432', { f: fStr }), ...meta };
+    if (Math.abs(domFreq - 440.0) < 2.5 || dev440 < 8.5) return { silent: false, tuning: '440', reason: T('rs_pure440', { f: fStr }), ...meta };
+  }
+  if (Math.min(dev432, dev440) > 22.0) return { silent: false, tuning: '432', reason: T('rs_nonstd', { f: fStr }), ...meta, confidence: 'low' };
+
   if (dev432 + 2.0 < dev440) {
-    return { silent: false, tuning: '432', avgPower, reason: T('rs_mus432', { f: fStr }) };
+    return { silent: false, tuning: '432', reason: T('rs_mus432', { f: fStr }), ...meta };
   }
   if (dev440 + 2.5 < dev432) {
-    // Extra controle via meerderheidsstemming over alle meetpunten: voorkom onterecht schakelen als latere delen 432 Hz zijn
     if (totalVotes >= 4 && votes432 > votes440) {
-      return { silent: false, tuning: '432', avgPower, reason: T('rs_mus432', { f: fStr }) };
+      return { silent: false, tuning: '432', reason: T('rs_mus432', { f: fStr }), ...meta, confidence: 'low' };
     }
-    return { silent: false, tuning: '440', avgPower, reason: T('rs_mus440', { f: fStr }) };
+    return { silent: false, tuning: '440', reason: T('rs_mus440', { f: fStr }), ...meta };
   }
   if (totalVotes >= 4 && votes432 >= votes440 + 2) {
-    return { silent: false, tuning: '432', avgPower, reason: T('rs_mus432', { f: fStr }) };
+    return { silent: false, tuning: '432', reason: T('rs_mus432', { f: fStr }), ...meta };
   }
   if (totalVotes >= 4 && votes440 >= votes432 + 2) {
-    return { silent: false, tuning: '440', avgPower, reason: T('rs_mus440', { f: fStr }) };
+    return { silent: false, tuning: '440', reason: T('rs_mus440', { f: fStr }), ...meta };
   }
-  return { silent: false, tuning: '432', avgPower, reason: T('rs_unclear', { f: fStr }) };
+  return { silent: false, tuning: '432', reason: T('rs_unclear', { f: fStr }), ...meta, confidence: 'low' };
 }
 
-async function measureTrackInBackground(track, preferCurrentTime, preservePlayback = true) {
+let lastRawMeterRes = null;
+let lastRawMeterState = 'idle';
+
+function refreshRawInputMeterLang() {
+  updateRawInputMeter(lastRawMeterRes, lastRawMeterState);
+}
+
+function updateRawInputMeter(res, state = 'idle') {
+  lastRawMeterRes = res;
+  lastRawMeterState = state;
+  const hzEl = document.getElementById('rawInputHz');
+  const badgeEl = document.getElementById('rawInputBadge');
+  const dotEl = document.getElementById('rawInputDot');
+  const detEl = document.getElementById('rawInputDetails');
+  if (!hzEl || !badgeEl || !dotEl || !detEl) return;
+
+  hzEl.classList.remove('is-432', 'is-440', 'is-uncertain');
+  badgeEl.classList.remove('is-432', 'is-440', 'is-uncertain');
+  dotEl.classList.remove('active', 'is-432', 'is-440', 'is-uncertain');
+
+  if (state === 'measuring') {
+    hzEl.textContent = '... Hz';
+    badgeEl.textContent = T('raw_measuring');
+    dotEl.style.left = '50%';
+    detEl.textContent = T('raw_measuring_det');
+    return;
+  }
+
+  if (!res || res.silent) {
+    hzEl.textContent = '— Hz';
+    badgeEl.textContent = res && res.silent ? T('raw_silent') : T('raw_wait');
+    dotEl.style.left = '50%';
+    detEl.textContent = T('raw_idle_det');
+    return;
+  }
+
+  const a4 = typeof res.estA4 === 'number' ? res.estA4 : (res.tuning === '440' ? 440.0 : 432.0);
+  const pct = Math.max(2, Math.min(98, ((a4 - 432.0) / 8.0) * 100));
+  const isUncertain = res.confidence === 'low';
+  const cls = isUncertain ? 'is-uncertain' : (res.tuning === '440' ? 'is-440' : 'is-432');
+
+  hzEl.textContent = `~${a4.toFixed(1)} Hz`;
+  hzEl.classList.add(cls);
+  dotEl.style.left = `${pct.toFixed(1)}%`;
+  dotEl.classList.add('active', cls);
+
+  if (isUncertain) {
+    badgeEl.textContent = T('raw_doubt', { t: res.tuning });
+  } else if (res.confidence === 'high') {
+    badgeEl.textContent = T('raw_sure', { t: res.tuning });
+  } else {
+    badgeEl.textContent = T('raw_likely', { t: res.tuning });
+  }
+  badgeEl.classList.add(cls);
+
+  if (typeof res.dev432 === 'number' && typeof res.dev440 === 'number') {
+    const v432 = res.votes432 || 0;
+    const v440 = res.votes440 || 0;
+    const nFrames = res.framesUsed || (v432 + v440);
+    detEl.textContent = T('raw_det', {
+      d432: res.dev432.toFixed(1),
+      d440: res.dev440.toFixed(1),
+      v432,
+      v440,
+      n: nFrames
+    });
+  } else {
+    detEl.textContent = res.reason || T('raw_done');
+  }
+}
+
+async function measureRawInputDisplayOnly(track) {
+  if (!track || !track.file) return;
+  if (track.measuredResult) {
+    updateRawInputMeter(track.measuredResult, 'done');
+    return;
+  }
+  const jobId = ++measureJobId;
+  updateRawInputMeter(null, 'measuring');
+  try {
+    const extracted = await extractSamplesForAnalysis(track.file, false);
+    if (jobId !== measureJobId) return;
+    if (!extracted || extracted.tooLarge) {
+      updateRawInputMeter(null, 'idle');
+      return;
+    }
+    const res = await analyzePcmSamples(extracted.samples, extracted.sampleRate, jobId);
+    if (!res || jobId !== measureJobId) return;
+    res.sampleRate = extracted.sampleRate;
+    track.measuredResult = res;
+    updateRawInputMeter(res, 'done');
+  } catch (e) {
+    if (jobId === measureJobId) updateRawInputMeter(null, 'idle');
+  }
+}
+
+async function measureTrackInBackground(track, deepScan = false, preservePlayback = true) {
   if (!track || userMode !== 'auto') return false;
-  if (!preferCurrentTime && track.measuredResult) {
+  if (!deepScan && track.measuredResult) {
     const cached = track.measuredResult;
     const route = cached.tuning === '440' ? 'convert' : 'direct';
     await applyRoute(route, cached.reason, preservePlayback);
+    updateRawInputMeter(cached, 'done');
     if (cached.avgPower && cached.sampleRate) drawSpectrum(cached.avgPower, cached.sampleRate, route);
     return true;
   }
   const jobId = ++measureJobId;
   updateUI(T('st_measuring'), T('rs_measuring'), true);
+  updateRawInputMeter(null, 'measuring');
   try {
-    const extracted = await extractSamplesForAnalysis(track.file, preferCurrentTime);
+    const extracted = await extractSamplesForAnalysis(track.file, deepScan);
     if (jobId !== measureJobId || userMode !== 'auto') return false;
     if (!extracted || extracted.tooLarge) {
       await applyRoute('direct', T('rs_large'), preservePlayback);
+      updateRawInputMeter(null, 'idle');
       clearCanvas('Direct 1:1');
       return true;
     }
@@ -4402,6 +4709,7 @@ async function measureTrackInBackground(track, preferCurrentTime, preservePlayba
     if (!res || jobId !== measureJobId || userMode !== 'auto') return false;
     if (res.silent) {
       await applyRoute('direct', T('rs_silent'), preservePlayback);
+      updateRawInputMeter(res, 'done');
       clearCanvas('Direct 1:1');
       return true;
     }
@@ -4409,11 +4717,13 @@ async function measureTrackInBackground(track, preferCurrentTime, preservePlayba
     track.measuredResult = res;
     const route = res.tuning === '440' ? 'convert' : 'direct';
     await applyRoute(route, res.reason, preservePlayback);
+    updateRawInputMeter(res, 'done');
     drawSpectrum(res.avgPower, extracted.sampleRate, route);
     return true;
   } catch (err) {
     if (jobId !== measureJobId || userMode !== 'auto') return false;
     await applyRoute('direct', T('rs_err'), preservePlayback);
+    updateRawInputMeter(null, 'idle');
     clearCanvas('Direct 1:1');
     return true;
   }
@@ -5102,9 +5412,11 @@ async function loadTrack(index, autoPlay) {
   if (userMode === 'convert') {
     await applyRoute('convert', T('rs_manual_convert'), false);
     clearCanvas('440 Hz → 432 Hz');
+    measureRawInputDisplayOnly(track);
   } else if (userMode === 'direct') {
     await applyRoute('direct', T('rs_manual_direct'), false);
     clearCanvas('Direct 1:1');
+    measureRawInputDisplayOnly(track);
   } else {
     // Meet eerst stil in ~0,15s VOORDAT het afspelen start: 0% gestotter tijdens muziek en direct op de juiste stemming!
     const ok = await measureTrackInBackground(track, false, false);
@@ -7250,6 +7562,9 @@ function drawCymaticsFrame(forceDraw) {
 
 let cymLastTick = 0;
 let extraVizTickCount = 0;
+let lastTouchScrollMs = 0;
+window.addEventListener('scroll', () => { lastTouchScrollMs = performance.now(); }, { passive: true });
+window.addEventListener('touchmove', () => { lastTouchScrollMs = performance.now(); }, { passive: true });
 function cymaticsTick(ts) {
   const active = (player && !player.paused && !player.ended) || Boolean(micStream) || Boolean(testOsc) || Boolean(window.synthRunning);
   if (!active) {
@@ -7258,11 +7573,13 @@ function cymaticsTick(ts) {
     if (typeof drawExtraVisualizersIdle === 'function') drawExtraVisualizersIdle();
     return;
   }
-  if (ts - cymLastTick >= 34) { // ~29 fps: zijdezacht én accu-vriendelijk
+  const scrollingNow = (ts - lastTouchScrollMs) < 160;
+  const minInterval = scrollingNow ? 120 : 34; // Geef voorrang aan soepel scrollen op telefoons!
+  if (ts - cymLastTick >= minInterval) {
     cymLastTick = ts;
     extraVizTickCount++;
     drawCymaticsFrame(false);
-    if (typeof updateAllExtraVisualizers === 'function') updateAllExtraVisualizers(extraVizTickCount);
+    if (!scrollingNow && typeof updateAllExtraVisualizers === 'function') updateAllExtraVisualizers(extraVizTickCount);
   }
   cymRafId = requestAnimationFrame(cymaticsTick);
 }
