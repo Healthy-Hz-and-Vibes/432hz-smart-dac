@@ -291,6 +291,22 @@ a:hover {
   text-shadow: 0 2px 14px rgba(168, 85, 247, 0.38);
 }
 
+.sound-motto-gif-wrap {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.sound-motto-gif {
+  width: min(215px, 56vw);
+  height: auto;
+  display: block;
+  border-radius: 50%;
+  background: #000000;
+  border: 1.5px solid rgba(245, 190, 75, 0.45);
+  box-shadow: 0 0 32px rgba(245, 158, 11, 0.24), 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+
 .hero {
   background: linear-gradient(145deg, rgba(30, 41, 59, 0.94) 0%, rgba(15, 23, 42, 0.96) 100%);
   border: 1px solid rgba(71, 85, 105, 0.75);

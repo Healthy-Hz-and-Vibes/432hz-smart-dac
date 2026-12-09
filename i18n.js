@@ -16,6 +16,9 @@
       tr_local_note: '💡 Tip: zodra deze pagina op een webadres staat, vertaalt deze knop de hele site in 1 klik naar elke taal ter wereld. Op elke PC of telefoon kun je ook altijd rechtsklikken → "Vertalen" gebruiken in Firefox, Chrome, Edge of Safari.',
 
       hero_badge: '✨ Versie 10 • Zuivere 432 Hz Editie • 100% Offline & Gratis',
+      motto_main: 'In den Beginne was er Klank',
+      motto_sub: 'Oerenergie van Alle Manifestatie',
+      motto_gif_alt: 'Holografische gouden klankmandala in beweging',
       hero_title: '432 Hz Smart DAC Speler',
       hero_lead:
         'Stem 440Hz af naar 432Hz en laat 432Hz-opnames onaangeroerd — met slimme frequentiedetectie! Verander kille, levenloze digitale audio in warm, levend ANALOOG geluid voor muziek, helende frequenties en gesproken woord. Zelfs de meest gevoelige oren horen het verschil met het echte werk niet. Inclusief Boventonen-Schermpje, Zuivere WAV-Recorder en Cymatics-Weergave.',
@@ -229,6 +232,9 @@
       tr_local_note: '💡 Tip: once published online, this button translates the entire site into any language worldwide in 1 click. On any PC or phone you can also right-click → "Translate" in Firefox, Chrome, Edge, or Safari.',
 
       hero_badge: '✨ Version 10 • Pure 432 Hz Edition • 100% Offline & Free',
+      motto_main: 'In the Beginning was Sound',
+      motto_sub: 'Foundational Energy of All Manifestation',
+      motto_gif_alt: 'Holographic golden sound mandala in motion',
       hero_title: '432 Hz Smart DAC Player',
       hero_lead:
         'Drop 440Hz to 432Hz, leave 432Hz tracks untouched — with smart frequency detection! Turn cold, lifeless digital audio into warm, living ANALOG sound for music, healing frequencies, and spoken word. Even the most sensitive ears won\'t hear the difference from the real thing. Includes a Harmonics Analyzer, Pure WAV Recorder, and Cymatics Display.',
@@ -441,6 +447,9 @@
       tr_local_note: '💡 Tipp: Sobald die Seite online ist, übersetzt dieser Knopf die gesamte Seite mit 1 Klick in jede Sprache. Im Browser funktioniert auch immer Rechtsklick → „Übersetzen“.',
 
       hero_badge: '✨ Version 10 • Reine 432 Hz Edition • 100% Offline & Kostenlos',
+      motto_main: 'Im Anfang war der Klang',
+      motto_sub: 'Urenergie aller Manifestation',
+      motto_gif_alt: 'Holografisches goldenes Klangmandala in Bewegung',
       hero_title: '432 Hz Smart DAC Player',
       hero_lead:
         'Stimme 440Hz auf 432Hz ab und lasse 432Hz-Aufnahmen unangetastet — mit smarter Frequenzerkennung! Verwandle kaltes, lebloses digitales Audio in warmen, lebendigen ANALOGEN Klang für Musik, Heilfrequenzen und gesprochenes Wort. Selbst die empfindlichsten Ohren hören keinen Unterschied zum Original. Inklusive Oberton-Analyzer, reinem WAV-Recorder und Cymatics-Anzeige.',
@@ -629,6 +638,9 @@
       tr_local_note: '💡 Astuce : une fois en ligne, ce bouton traduit tout le site en 1 clic dans n’importe quelle langue. Sur ordinateur ou téléphone, vous pouvez aussi utiliser Clic droit → « Traduire ».',
 
       hero_badge: '✨ Version 10 • Édition 432 Hz Pure • 100% Hors-ligne & Gratuit',
+      motto_main: 'Au Commencement était le Son',
+      motto_sub: 'Énergie Fondamentale de Toute Manifestation',
+      motto_gif_alt: 'Mandala sonore holographique doré en mouvement',
       hero_title: 'Lecteur 432 Hz Smart DAC',
       hero_lead:
         'Accordez le 440Hz en 432Hz tout en laissant les pistes déjà en 432Hz intactes — grâce à la détection intelligente de fréquence ! Transformez l’audio numérique froid et sans vie en un son ANALOGIQUE chaud et vivant pour la musique, les fréquences harmoniques et la voix parlée. Même les oreilles les plus sensibles ne feront pas la différence avec l’original. Inclut un Analyseur d’Harmoniques, un Enregistreur WAV Pur et un Écran Cymatique.',
@@ -816,6 +828,9 @@
       tr_local_note: '💡 Consejo: una vez publicada en internet, este botón traduce todo el sitio con 1 clic a cualquier idioma. En cualquier PC o móvil también puedes hacer clic derecho → «Traducir».',
 
       hero_badge: '✨ Versión 10 • Edición 432 Hz Pura • 100% Sin Conexión y Gratis',
+      motto_main: 'En el Principio era el Sonido',
+      motto_sub: 'Energía Fundamental de Toda Manifestación',
+      motto_gif_alt: 'Mandala sonoro holográfico dorado en movimiento',
       hero_title: 'Reproductor 432 Hz Smart DAC',
       hero_lead:
         'Baja 440Hz a 432Hz y deja intactas las pistas que ya están en 432Hz — ¡con detección inteligente de frecuencia! Convierte el audio digital frío y sin vida en un sonido ANALÓGICO cálido y vivo para música, frecuencias sanadoras y palabra hablada. Ni los oídos más sensibles notarán la diferencia con lo real. Incluye Analizador de Armónicos, Grabadora WAV Pura y Pantalla Cimática.',
