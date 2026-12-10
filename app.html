@@ -4896,6 +4896,10 @@ function setUserMode(mode) {
   cancelMeasurement();
   if (mode === 'direct') {
     applyRoute('direct', T('rs_manual_direct'), true, 1.0);
+    if (currentTrackIndex >= 0 && playlist[currentTrackIndex]) {
+      playlist[currentTrackIndex].measuredResult = null;
+      measureRawInputDisplayOnly(playlist[currentTrackIndex]);
+    }
   } else {
     if (testOsc && testOsc._baseFreq) {
       const exactRatio = computeExact432Ratio(testOsc._baseFreq);
@@ -4908,6 +4912,7 @@ function setUserMode(mode) {
         exactRatio
       );
     } else if (currentTrackIndex >= 0 && playlist[currentTrackIndex]) {
+      playlist[currentTrackIndex].measuredResult = null;
       measureTrackInBackground(playlist[currentTrackIndex], false, true);
     } else if (mode === 'convert') {
       applyRoute('convert', T('rs_manual_convert'), true, RATIO_432);
