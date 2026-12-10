@@ -387,7 +387,22 @@
       min-width: 56px;
       padding: 10px 14px;
     }
+    .file-label {
+      position: relative;
+      overflow: hidden;
+    }
     input[type="file"] { display: none; }
+    .file-label input[type="file"] {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 2;
+      font-size: 40px;
+    }
     .now-playing {
       background: #0b1220;
       border: 1px solid var(--border);
@@ -2385,14 +2400,14 @@
       <div class="card" id="audioCard">
         <div class="section-title" data-t="play_section"></div>
         <div class="btn-group" style="margin-top:0;">
-          <label class="file-label primary">
+          <div class="file-label primary" role="button">
             <span data-t="pick_files"></span>
-            <input type="file" id="audioFileInput" accept="audio/*,.mp3,.MP3,.flac,.FLAC,.wav,.WAV,.m4a,.M4A,.ogg,.OGG,.aac,.AAC,.opus,.OPUS,.webm,.mp4,.aif,.aiff,.wma" multiple />
-          </label>
-          <label class="file-label blue">
+            <input type="file" id="audioFileInput" multiple />
+          </div>
+          <div class="file-label blue" role="button">
             <span data-t="add_files"></span>
-            <input type="file" id="addFileInput" accept="audio/*,.mp3,.MP3,.flac,.FLAC,.wav,.WAV,.m4a,.M4A,.ogg,.OGG,.aac,.AAC,.opus,.OPUS,.webm,.mp4,.aif,.aiff,.wma" multiple />
-          </label>
+            <input type="file" id="addFileInput" multiple />
+          </div>
         </div>
         <div class="subtitle" style="margin-top:8px; margin-bottom:4px;" data-t-html="pick_tip"></div>
 
@@ -2970,7 +2985,7 @@ const I18N = {
     btn_test_432: '432 Hz Bron<br><small>(Blijft 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Bron<br><small>(Wordt 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Smart DAC v10.7 • 100% Offline',
+    footer: '432 Hz Smart DAC v10.8 • 100% Offline',
     footer_collab: '✨ Met zorg ontstaan in samenwerking met <strong>Antigravity AI</strong>, gekoppeld aan andere slimme AI-applicaties.',
     badge_measure: '🔍 STILLE METING VOOR START...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 5-BANDS EQ • 🛡️ v10.7',
@@ -3227,7 +3242,7 @@ const I18N = {
     btn_test_432: '432 Hz Source<br><small>(Stays 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Source<br><small>(Tuned to 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Smart DAC v10.7 • 100% Offline',
+    footer: '432 Hz Smart DAC v10.8 • 100% Offline',
     footer_collab: '✨ Crafted in collaboration with <strong>Antigravity AI</strong>, connected with other smart AI applications.',
     badge_measure: '🔍 SILENT ANALYSIS BEFORE PLAY...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 5-BAND EQ • 🛡️ v10.7',
@@ -3478,7 +3493,7 @@ const I18N = {
     btn_test_432: '432 Hz Quelle<br><small>(Bleibt 1:1 432 Hz)</small>',
     btn_test_440: '440 Hz Quelle<br><small>(Wird 432 Hz)</small>',
     btn_stop: '⏹ Stopp',
-    footer: '432 Hz Smart DAC v10.7 • 100% Offline',
+    footer: '432 Hz Smart DAC v10.8 • 100% Offline',
     footer_collab: '✨ Entstanden in Zusammenarbeit mit <strong>Antigravity AI</strong>, verbunden mit weiteren intelligenten KI-Anwendungen.',
     badge_measure: '🔍 STILLE HINTERGRUND-MESSUNG...',
     badge_direct_eq: '✅ DIREKT 1:1 + 🎚️ 5-BAND EQ • 🛡️ v10.7',
@@ -3729,7 +3744,7 @@ const I18N = {
     btn_test_432: 'Source 432 Hz<br><small>(Reste 1:1 432 Hz)</small>',
     btn_test_440: 'Source 440 Hz<br><small>(Accordé à 432 Hz)</small>',
     btn_stop: '⏹ Stop',
-    footer: '432 Hz Smart DAC v10.7 • 100% Hors-ligne',
+    footer: '432 Hz Smart DAC v10.8 • 100% Hors-ligne',
     footer_collab: '✨ Créé en collaboration avec <strong>Antigravity AI</strong>, associé à d’autres applications d’IA intelligentes.',
     badge_measure: '🔍 ANALYSE SILENCIEUSE...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ EQ 5 BANDES • 🛡️ v10.7',
@@ -3980,7 +3995,7 @@ const I18N = {
     btn_test_432: 'Fuente 432 Hz<br><small>(Sigue 1:1 432 Hz)</small>',
     btn_test_440: 'Fuente 440 Hz<br><small>(Pasa a 432 Hz)</small>',
     btn_stop: '⏹ Parar',
-    footer: '432 Hz Smart DAC v10.7 • 100% Sin Conexión',
+    footer: '432 Hz Smart DAC v10.8 • 100% Sin Conexión',
     footer_collab: '✨ Creado en colaboración con <strong>Antigravity AI</strong>, conectado con otras aplicaciones inteligentes de IA.',
     badge_measure: '🔍 ANÁLISIS SILENCIOSO...',
     badge_direct_eq: '✅ DIRECTO 1:1 + 🎚️ EQ 5 BANDAS • 🛡️ v10.7',
