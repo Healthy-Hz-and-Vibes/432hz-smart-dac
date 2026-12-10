@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smart-dac-432hz-v10.30';
+const CACHE_NAME = 'smart-dac-432hz-v10.31';
 const ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,7 @@ const ASSETS = [
   './i18n.js',
   './voorbeeld_geluid.jpg',
   './factor9_grid_432.png',
-  './holographic_music_ccw_zwart.gif?v=10.30',
+  './mandala_432hz_live.gif',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
@@ -39,7 +39,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' })
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
