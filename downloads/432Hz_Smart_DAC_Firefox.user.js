@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         432 Hz Smart DAC (YouTube, SoundCloud, Bandcamp & Vimeo)
 // @namespace    https://healthy-hz-and-vibes.github.io/432hz-smart-dac/
-// @version      1.3.2
-// @description  Drop 440Hz to 432Hz, leave 432Hz tracks untouched — with smart frequency detection! Works live on YouTube, SoundCloud, Bandcamp & Vimeo (Firefox PC & Android, Chrome, Edge, Brave, Opera, Vivaldi).
+// @version      1.4.0
+// @description  Always tune music to exact 432.0 Hz (except in Direct 1:1 mode) — with live source & output frequency detection! Works on YouTube, SoundCloud, Bandcamp & Vimeo (Firefox PC & Android, Chrome, Edge, Brave, Opera, Vivaldi).
 // @author       Healthy Hz and Vibes
 // @match        *://youtube.com/*
 // @match        *://*.youtube.com/*
@@ -26,8 +26,11 @@
   if (window.__smartDac432ExtensionLoaded) return;
   window.__smartDac432ExtensionLoaded = true;
 
+  const extApi = typeof chrome !== 'undefined' ? chrome : (typeof browser !== 'undefined' ? browser : null);
   const RATIO_432 = 432.0 / 440.0; // 0.98181818... (-31.77 cents)
   const STORAGE_KEY_MODE = 'smart_dac_432_mode';
+  const STORAGE_KEY_WIDGET = 'smart_dac_432_show_widget';
+
   const LANG = (navigator.language || 'en').toLowerCase().slice(0, 2);
 
   const TEXTS = {
@@ -38,18 +41,17 @@
       ad_wait: 'Reclame gedetecteerd — wacht op de echte video...',
       measuring: 'Éénmalige frequentiemeting bij start...',
       auto_btn: '🤖 Automatisch (Slimme detectie)',
-      convert_btn: '🔄 Altijd 440 → 432 Hz',
+      convert_btn: '🔄 Altijd exact naar 432 Hz',
       direct_btn: '💎 Altijd Direct 1:1',
-      remeasure_btn: '🔍 Meet nu opnieuw',
-      status_convert: '🔄 Actief: 440 Hz → 432 Hz (-31,77c)',
+      status_convert: (c) => `🔄 Actief: Exact 432,0 Hz (${c})`,
       status_direct: '✅ Actief: Direct 1:1 (432 Hz = 432 Hz)',
-      r_manual_direct: 'Handmatig: Direct 1:1 (432 Hz blijft 432 Hz)',
-      r_manual_convert: 'Handmatig: Altijd 440 Hz → 432 Hz (-31,77 cents)',
+      r_manual_direct: 'Handmatig: Direct 1:1 (ongewijzigd 1:1)',
+      r_manual_convert: 'Handmatig: exact afgestemd op 432,0 Hz',
       r_auto_wait: 'Automatisch: meet zodra afspelen start',
-      r_fft_432: (f) => `432 Hz herkend (${f} Hz) → Blijft 1:1 op 432 Hz`,
-      r_fft_440: (f) => `440 Hz herkend (${f} Hz) → Omgezet naar 432 Hz`,
+      r_exact_already_432: (f) => `Bron ~${f} Hz → Al exact 432,0 Hz (puur 1:1)`,
+      r_exact_432: (f, c) => `Bron ~${f} Hz → Exact afgestemd op 432,0 Hz (${c})`,
       r_title_432: 'Titel bevat 432 Hz / helende frequentie → Blijft 1:1 onaangeroerd',
-      r_fallback_440: 'Standaard 440 Hz aangenomen → Afgestemd op 432 Hz',
+      r_fallback_440: 'Standaard 440 Hz aangenomen → Afgestemd op 432,0 Hz',
       raw_title: '🎯 Echte input',
       raw_wait: 'Wacht',
       raw_idle: 'Meet 6 momenten voor stabiele uitslag.',
@@ -58,7 +60,7 @@
       raw_sure: (t) => `Zeker ${t}`,
       raw_doubt: (t) => `Twijfel ${t}`,
       raw_out_title: '🔊 Output',
-      raw_out_tuned: 'Afgestemd',
+      raw_out_tuned: 'Exact 432 Hz',
       raw_out_direct: 'Direct 1:1'
     },
     en: {
@@ -68,18 +70,17 @@
       ad_wait: 'Ad playing — waiting for main video...',
       measuring: 'One-time frequency check on start...',
       auto_btn: '🤖 Auto (Smart detection)',
-      convert_btn: '🔄 Always 440 → 432 Hz',
+      convert_btn: '🔄 Always exact 432 Hz',
       direct_btn: '💎 Always Direct 1:1',
-      remeasure_btn: '🔍 Re-measure now',
-      status_convert: '🔄 Active: 440 Hz → 432 Hz (-31.77c)',
+      status_convert: (c) => `🔄 Active: Exact 432.0 Hz (${c})`,
       status_direct: '✅ Active: Direct 1:1 (432 Hz = 432 Hz)',
-      r_manual_direct: 'Manual: Direct 1:1 (432 Hz stays 432 Hz)',
-      r_manual_convert: 'Manual: Always 440 Hz → 432 Hz (-31.77 cents)',
+      r_manual_direct: 'Manual: Direct 1:1 (untouched 1:1)',
+      r_manual_convert: 'Manual: tuned to exact 432.0 Hz',
       r_auto_wait: 'Auto: measures once playback starts',
-      r_fft_432: (f) => `432 Hz detected (${f} Hz) → Left 1:1 untouched`,
-      r_fft_440: (f) => `440 Hz detected (${f} Hz) → Tuned to 432 Hz`,
+      r_exact_already_432: (f) => `Source ~${f} Hz → Already exact 432.0 Hz (pure 1:1)`,
+      r_exact_432: (f, c) => `Source ~${f} Hz → Tuned to exact 432.0 Hz (${c})`,
       r_title_432: 'Title indicates 432 Hz / healing frequency → Left 1:1 untouched',
-      r_fallback_440: 'Standard 440 Hz assumed → Tuned to 432 Hz',
+      r_fallback_440: 'Standard 440 Hz assumed → Tuned to 432.0 Hz',
       raw_title: '🎯 True input',
       raw_wait: 'Waiting',
       raw_idle: 'Scans 6 moments for a stable reading.',
@@ -88,7 +89,7 @@
       raw_sure: (t) => `Certain ${t}`,
       raw_doubt: (t) => `Unsure ${t}`,
       raw_out_title: '🔊 Output',
-      raw_out_tuned: 'Tuned',
+      raw_out_tuned: 'Exact 432 Hz',
       raw_out_direct: 'Direct 1:1'
     },
     de: {
@@ -98,18 +99,17 @@
       ad_wait: 'Werbung erkannt — warte auf das Hauptvideo...',
       measuring: 'Einmalige Frequenzmessung beim Start...',
       auto_btn: '🤖 Automatisch (Smarte Erkennung)',
-      convert_btn: '🔄 Immer 440 → 432 Hz',
+      convert_btn: '🔄 Immer exakt auf 432 Hz',
       direct_btn: '💎 Immer Direkt 1:1',
-      remeasure_btn: '🔍 Jetzt neu messen',
-      status_convert: '🔄 Aktiv: 440 Hz → 432 Hz (-31,77c)',
+      status_convert: (c) => `🔄 Aktiv: Exakt 432,0 Hz (${c})`,
       status_direct: '✅ Aktiv: Direkt 1:1 (432 Hz = 432 Hz)',
-      r_manual_direct: 'Manuell: Direkt 1:1 (432 Hz bleibt 432 Hz)',
-      r_manual_convert: 'Manuell: Immer 440 Hz → 432 Hz (-31,77 Cents)',
+      r_manual_direct: 'Manuell: Direkt 1:1 (unverändert 1:1)',
+      r_manual_convert: 'Manuell: exakt auf 432,0 Hz abgestimmt',
       r_auto_wait: 'Automatisch: misst sobald Wiedergabe startet',
-      r_fft_432: (f) => `432 Hz erkannt (${f} Hz) → Bleibt 1:1 unverändert`,
-      r_fft_440: (f) => `440 Hz erkannt (${f} Hz) → Auf 432 Hz abgestimmt`,
+      r_exact_already_432: (f) => `Quelle ~${f} Hz → Bereits exakt 432,0 Hz (pures 1:1)`,
+      r_exact_432: (f, c) => `Quelle ~${f} Hz → Exakt auf 432,0 Hz abgestimmt (${c})`,
       r_title_432: 'Titel nennt 432 Hz / Heilfrequenz → Bleibt 1:1 unverändert',
-      r_fallback_440: 'Standard 440 Hz angenommen → Auf 432 Hz abgestimmt',
+      r_fallback_440: 'Standard 440 Hz angenommen → Auf 432,0 Hz abgestimmt',
       raw_title: '🎯 Echter Eingang',
       raw_wait: 'Wartet',
       raw_idle: 'Misst 6 Momente für ein stabiles Ergebnis.',
@@ -118,7 +118,7 @@
       raw_sure: (t) => `Sicher ${t}`,
       raw_doubt: (t) => `Unsicher ${t}`,
       raw_out_title: '🔊 Ausgang',
-      raw_out_tuned: 'Gestimmt',
+      raw_out_tuned: 'Exakt 432 Hz',
       raw_out_direct: 'Direkt 1:1'
     },
     fr: {
@@ -128,18 +128,17 @@
       ad_wait: 'Publicité détectée — en attente de la vidéo...',
       measuring: 'Analyse unique de fréquence au démarrage...',
       auto_btn: '🤖 Auto (Détection intelligente)',
-      convert_btn: '🔄 Toujours 440 → 432 Hz',
+      convert_btn: '🔄 Toujours exact 432 Hz',
       direct_btn: '💎 Toujours Direct 1:1',
-      remeasure_btn: '🔍 Remesurer maintenant',
-      status_convert: '🔄 Actif : 440 Hz → 432 Hz (-31,77c)',
+      status_convert: (c) => `🔄 Actif : Exact 432,0 Hz (${c})`,
       status_direct: '✅ Actif : Direct 1:1 (432 Hz = 432 Hz)',
-      r_manual_direct: 'Manuel : Direct 1:1 (432 Hz reste 432 Hz)',
-      r_manual_convert: 'Manuel : Toujours 440 Hz → 432 Hz (-31,77 cents)',
+      r_manual_direct: 'Manuel : Direct 1:1 (intact 1:1)',
+      r_manual_convert: 'Manuel : accordé exactement sur 432,0 Hz',
       r_auto_wait: 'Auto : mesure dès le début de la lecture',
-      r_fft_432: (f) => `432 Hz détecté (${f} Hz) → Laissé 1:1 intact`,
-      r_fft_440: (f) => `440 Hz détecté (${f} Hz) → Accordé en 432 Hz`,
+      r_exact_already_432: (f) => `Source ~${f} Hz → Déjà exactement 432,0 Hz (pur 1:1)`,
+      r_exact_432: (f, c) => `Source ~${f} Hz → Accordé exactement sur 432,0 Hz (${c})`,
       r_title_432: 'Le titre indique 432 Hz / fréquence harmonique → Laissé 1:1 intact',
-      r_fallback_440: 'Standard 440 Hz supposé → Accordé en 432 Hz',
+      r_fallback_440: 'Standard 440 Hz supposé → Accordé en 432,0 Hz',
       raw_title: '🎯 Entrée réelle',
       raw_wait: 'Attente',
       raw_idle: 'Mesure 6 instants pour un résultat stable.',
@@ -148,7 +147,7 @@
       raw_sure: (t) => `Certain ${t}`,
       raw_doubt: (t) => `Incertain ${t}`,
       raw_out_title: '🔊 Sortie',
-      raw_out_tuned: 'Accordé',
+      raw_out_tuned: 'Exact 432 Hz',
       raw_out_direct: 'Direct 1:1'
     },
     es: {
@@ -158,18 +157,17 @@
       ad_wait: 'Anuncio detectado — esperando el vídeo principal...',
       measuring: 'Medición única de frecuencia al iniciar...',
       auto_btn: '🤖 Automático (Detección inteligente)',
-      convert_btn: '🔄 Siempre 440 → 432 Hz',
+      convert_btn: '🔄 Siempre exacto 432 Hz',
       direct_btn: '💎 Siempre Directo 1:1',
-      remeasure_btn: '🔍 Volver a medir ahora',
-      status_convert: '🔄 Activo: 440 Hz → 432 Hz (-31,77c)',
+      status_convert: (c) => `🔄 Activo: Exacto 432,0 Hz (${c})`,
       status_direct: '✅ Activo: Directo 1:1 (432 Hz = 432 Hz)',
-      r_manual_direct: 'Manual: Directo 1:1 (432 Hz sigue en 432 Hz)',
-      r_manual_convert: 'Manual: Siempre 440 Hz → 432 Hz (-31,77 cents)',
+      r_manual_direct: 'Manual: Directo 1:1 (intacto 1:1)',
+      r_manual_convert: 'Manual: afinado exactamente a 432,0 Hz',
       r_auto_wait: 'Auto: mide al comenzar la reproducción',
-      r_fft_432: (f) => `432 Hz detectado (${f} Hz) → Intacto 1:1`,
-      r_fft_440: (f) => `440 Hz detectado (${f} Hz) → Afinado a 432 Hz`,
+      r_exact_already_432: (f) => `Fuente ~${f} Hz → Ya está en 432,0 Hz exactos (puro 1:1)`,
+      r_exact_432: (f, c) => `Fuente ~${f} Hz → Afinado exactamente a 432,0 Hz (${c})`,
       r_title_432: 'El título indica 432 Hz / frecuencia sanadora → Intacto 1:1',
-      r_fallback_440: 'Estándar 440 Hz asumido → Afinado a 432 Hz',
+      r_fallback_440: 'Estándar 440 Hz asumido → Afinado a 432,0 Hz',
       raw_title: '🎯 Entrada real',
       raw_wait: 'Espera',
       raw_idle: 'Mide 6 instantes para un resultado estable.',
@@ -178,32 +176,98 @@
       raw_sure: (t) => `Seguro ${t}`,
       raw_doubt: (t) => `Dudoso ${t}`,
       raw_out_title: '🔊 Salida',
-      raw_out_tuned: 'Afinado',
+      raw_out_tuned: 'Exacto 432 Hz',
       raw_out_direct: 'Directo 1:1'
     }
   };
 
   const T = TEXTS[LANG] || TEXTS.en;
 
-  let userMode = 'auto';
-  let activeRoute = 'direct';
+  let userMode = 'auto'; // 'auto' | 'direct' | 'convert'
+  let showWidget = true;
+  let activeRoute = 'direct'; // 'direct' | 'convert'
+  let activeRatio = 1.0;
   let isLocked = false;
   let lastReason = T.waiting;
-  let lastMeasure = null;
+  let lastFreq = 0;
+  let lastMeasure = null; // { estA4, dev432, dev440, votes432, votes440, samples, tuning, confidence, measuring, progress }
   let lastTrackSignature = '';
   let isApplyingRate = false;
   let measureTimer = null;
 
+  function computeExact432Ratio(estA4) {
+    if (typeof estA4 === 'number' && isFinite(estA4) && estA4 >= 420.0 && estA4 <= 456.0) {
+      if (Math.abs(estA4 - 432.0) <= 0.12) return 1.0;
+      return 432.0 / estA4;
+    }
+    return RATIO_432;
+  }
+
+  function formatCentsShift(ratio) {
+    const cents = 1200 * Math.log2(ratio || 1.0);
+    const sign = cents >= 0 ? '+' : '';
+    return `${sign}${cents.toFixed(1)}c`;
+  }
+
+  // Web Audio analyse (alleen veilig bij same-origin / blob streams zoals YouTube MSE)
   let audioCtx = null;
   let analyser = null;
-  const hookedElements = new WeakMap();
+  const hookedElements = new WeakMap(); // mediaEl -> { connected: bool }
 
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY_MODE);
-    if (saved === 'auto' || saved === 'direct' || saved === 'convert') {
-      userMode = saved;
+  function loadSettings(cb) {
+    let fallbackMode = 'auto';
+    let fallbackWidget = true;
+    try {
+      const m = localStorage.getItem(STORAGE_KEY_MODE);
+      if (m === 'auto' || m === 'direct' || m === 'convert') fallbackMode = m;
+      const w = localStorage.getItem(STORAGE_KEY_WIDGET);
+      if (w === 'false') fallbackWidget = false;
+    } catch (e) {}
+
+    if (extApi && extApi.storage && extApi.storage.local) {
+      try {
+        extApi.storage.local.get([STORAGE_KEY_MODE, STORAGE_KEY_WIDGET], (res) => {
+          if (res) {
+            if (res[STORAGE_KEY_MODE] === 'auto' || res[STORAGE_KEY_MODE] === 'direct' || res[STORAGE_KEY_MODE] === 'convert') {
+              userMode = res[STORAGE_KEY_MODE];
+            } else {
+              userMode = fallbackMode;
+            }
+            if (typeof res[STORAGE_KEY_WIDGET] === 'boolean') {
+              showWidget = res[STORAGE_KEY_WIDGET];
+            } else {
+              showWidget = fallbackWidget;
+            }
+          } else {
+            userMode = fallbackMode;
+            showWidget = fallbackWidget;
+          }
+          if (cb) cb();
+        });
+        return;
+      } catch (e) {}
     }
-  } catch (e) {}
+
+    userMode = fallbackMode;
+    showWidget = fallbackWidget;
+    if (cb) cb();
+  }
+
+  function saveSettings() {
+    try {
+      localStorage.setItem(STORAGE_KEY_MODE, userMode);
+      localStorage.setItem(STORAGE_KEY_WIDGET, String(showWidget));
+    } catch (e) {}
+
+    if (extApi && extApi.storage && extApi.storage.local) {
+      try {
+        extApi.storage.local.set({
+          [STORAGE_KEY_MODE]: userMode,
+          [STORAGE_KEY_WIDGET]: showWidget
+        });
+      } catch (e) {}
+    }
+  }
 
   function isYouTubeAdPlaying() {
     return Boolean(document.querySelector('.ad-showing, .ad-interrupting, .ytp-ad-player-overlay'));
@@ -294,9 +358,10 @@
     }
     if (maxDb < -68) return { silent: true };
 
+    // Gebruik de werkelijke afspeelsnelheid van de speler om exact terug te rekenen naar de echte bron-input
     const actualRate = (el && el.playbackRate > 0.25 && el.playbackRate < 4.0)
       ? el.playbackRate
-      : (activeRoute === 'convert' ? RATIO_432 : 1.0);
+      : (activeRoute === 'convert' ? activeRatio : 1.0);
 
     const peaks = [];
     for (let b = minBin + 2; b < maxBin - 2; b++) {
@@ -333,7 +398,7 @@
       dev432 += Math.abs(m432 - Math.round(m432)) * 100 * w;
       const midiNear = Math.round(69 + 12 * Math.log2(p.freq / 436.0));
       const estA4 = p.freq * Math.pow(2, (69 - midiNear) / 12);
-      if (estA4 >= 425.0 && estA4 <= 447.0) {
+      if (estA4 >= 424.0 && estA4 <= 448.5) {
         a4Sum += estA4 * w;
         a4W += w;
       }
@@ -362,17 +427,55 @@
     };
   }
 
-  function applyRouteToMedia(route, reason) {
+  function applyRouteToMedia(route, reason, ratioOverride) {
     activeRoute = route;
+    if (route === 'direct') {
+      activeRatio = 1.0;
+    } else if (typeof ratioOverride === 'number' && isFinite(ratioOverride) && ratioOverride > 0.8 && ratioOverride < 1.2) {
+      activeRatio = ratioOverride;
+    } else {
+      activeRatio = RATIO_432;
+    }
     lastReason = reason;
     const el = findActiveMedia();
     if (el) {
-      disablePitchPreservation(el);
+      const targetRate = route === 'convert' ? activeRatio : 1.0;
+      const needPitchShift = Math.abs(targetRate - 1.0) > 1e-4;
+      if (needPitchShift) {
+        disablePitchPreservation(el);
+      } else {
+        el.preservesPitch = true;
+        el.mozPreservesPitch = true;
+        el.webkitPreservesPitch = true;
+      }
       isApplyingRate = true;
-      el.playbackRate = route === 'convert' ? RATIO_432 : 1.0;
+      el.playbackRate = targetRate;
       setTimeout(() => { isApplyingRate = false; }, 80);
     }
     updateWidgetUI();
+  }
+
+  function applyMeasuredResultForCurrentMode(m) {
+    if (userMode === 'direct') {
+      applyRouteToMedia('direct', T.r_manual_direct, 1.0);
+      return;
+    }
+    if (m && typeof m.estA4 === 'number' && isFinite(m.estA4)) {
+      const exactRatio = computeExact432Ratio(m.estA4);
+      if (Math.abs(exactRatio - 1.0) <= 1e-4) {
+        applyRouteToMedia('direct', T.r_exact_already_432(m.estA4.toFixed(1)), 1.0);
+      } else {
+        applyRouteToMedia('convert', T.r_exact_432(m.estA4.toFixed(1), formatCentsShift(exactRatio)), exactRatio);
+      }
+      return;
+    }
+    if (userMode === 'convert') {
+      applyRouteToMedia('convert', T.r_manual_convert, RATIO_432);
+    } else if (pageTitleIndicatesKeepDirect()) {
+      applyRouteToMedia('direct', T.r_title_432, 1.0);
+    } else {
+      applyRouteToMedia('convert', T.r_fallback_440, RATIO_432);
+    }
   }
 
   function cancelMeasure() {
@@ -383,7 +486,7 @@
   }
 
   function startAutoCheck(el) {
-    if (userMode !== 'auto' || !el) return;
+    if (!el) return;
     cancelMeasure();
 
     if (isYouTubeAdPlaying()) {
@@ -396,18 +499,24 @@
 
     if (!canMeasureLive) {
       isLocked = true;
+      lastFreq = 0;
       lastMeasure = null;
-      if (pageTitleIndicatesKeepDirect()) {
-        applyRouteToMedia('direct', T.r_title_432);
+      if (userMode === 'direct') {
+        applyRouteToMedia('direct', T.r_manual_direct, 1.0);
+      } else if (userMode === 'convert') {
+        applyRouteToMedia('convert', T.r_manual_convert, RATIO_432);
+      } else if (pageTitleIndicatesKeepDirect()) {
+        applyRouteToMedia('direct', T.r_title_432, 1.0);
       } else {
-        applyRouteToMedia('convert', T.r_fallback_440);
+        applyRouteToMedia('convert', T.r_fallback_440, RATIO_432);
       }
       return;
     }
 
+    // Verzamel tot 6 niet-stille metingen over ~2,3s (stabiele mediaan i.p.v. 1 toevallige seconde)
     const TARGET_SAMPLES = 6;
     const collected = [];
-    lastReason = T.measuring;
+    if (userMode === 'auto') lastReason = T.measuring;
     lastMeasure = { measuring: true, progress: 0, total: TARGET_SAMPLES };
     updateWidgetUI();
     let attempts = 0;
@@ -416,12 +525,9 @@
       cancelMeasure();
       isLocked = true;
       if (collected.length === 0) {
+        lastFreq = 0;
         lastMeasure = null;
-        if (pageTitleIndicatesKeepDirect()) {
-          applyRouteToMedia('direct', T.r_title_432);
-        } else {
-          applyRouteToMedia('convert', T.r_fallback_440);
-        }
+        applyMeasuredResultForCurrentMode(null);
         return;
       }
 
@@ -450,6 +556,7 @@
       if (diffC >= 7.0 && maj >= 0.7) confidence = 'high';
       else if (diffC >= 3.0 || maj >= 0.65) confidence = 'medium';
 
+      lastFreq = estA4;
       lastMeasure = {
         measuring: false,
         estA4,
@@ -462,19 +569,11 @@
         confidence
       };
 
-      if (tuning === '432') {
-        applyRouteToMedia('direct', T.r_fft_432(estA4.toFixed(1)));
-      } else {
-        applyRouteToMedia('convert', T.r_fft_440(estA4.toFixed(1)));
-      }
+      applyMeasuredResultForCurrentMode(lastMeasure);
     }
 
     measureTimer = setInterval(() => {
       attempts++;
-      if (userMode !== 'auto') {
-        cancelMeasure();
-        return;
-      }
       if (isYouTubeAdPlaying()) {
         cancelMeasure();
         lastReason = T.ad_wait;
@@ -485,6 +584,7 @@
       const res = analyzeSpectrumOnce(el);
       if (res && !res.silent) {
         collected.push(res);
+        // Bij zuivere testtoon (sinus) al na 2 identieke metingen direct klaar
         if (res.pure && collected.length >= 2) {
           finalizeMultiSample();
           return;
@@ -507,25 +607,46 @@
     }, 380);
   }
 
-  function setMode(mode) {
+  function setMode(mode, skipSave) {
     userMode = mode;
-    try { localStorage.setItem(STORAGE_KEY_MODE, mode); } catch (e) {}
+    if (!skipSave) saveSettings();
     cancelMeasure();
 
     const el = findActiveMedia();
     if (mode === 'direct') {
+      applyRouteToMedia('direct', T.r_manual_direct, 1.0);
+      if (el && !el.paused && (!lastMeasure || lastMeasure.measuring)) {
+        startAutoCheck(el);
+      } else {
+        isLocked = true;
+      }
+    } else if (lastMeasure && !lastMeasure.measuring && typeof lastMeasure.estA4 === 'number') {
       isLocked = true;
-      applyRouteToMedia('direct', T.r_manual_direct);
+      applyMeasuredResultForCurrentMode(lastMeasure);
     } else if (mode === 'convert') {
-      isLocked = true;
-      applyRouteToMedia('convert', T.r_manual_convert);
+      applyRouteToMedia('convert', T.r_manual_convert, RATIO_432);
+      if (el && !el.paused) {
+        isLocked = false;
+        startAutoCheck(el);
+      } else {
+        isLocked = false;
+      }
     } else {
       isLocked = false;
       if (el && !el.paused) {
         startAutoCheck(el);
       } else {
-        applyRouteToMedia('direct', T.r_auto_wait);
+        applyRouteToMedia('direct', T.r_auto_wait, 1.0);
       }
+    }
+  }
+
+  function setWidgetVisibility(visible, skipSave) {
+    showWidget = Boolean(visible);
+    if (!skipSave) saveSettings();
+    const root = document.getElementById('smart-dac-432-root');
+    if (root) {
+      root.style.display = showWidget ? 'block' : 'none';
     }
   }
 
@@ -540,30 +661,33 @@
       if (sig !== lastTrackSignature) {
         lastTrackSignature = sig;
         isLocked = false;
+        lastMeasure = null;
       }
-      if (userMode === 'convert') {
-        applyRouteToMedia('convert', T.r_manual_convert);
-      } else if (userMode === 'direct') {
-        applyRouteToMedia('direct', T.r_manual_direct);
-      } else if (!isLocked) {
+      if (!isLocked) {
+        if (userMode === 'convert') {
+          applyRouteToMedia('convert', T.r_manual_convert, RATIO_432);
+        } else if (userMode === 'direct') {
+          applyRouteToMedia('direct', T.r_manual_direct, 1.0);
+        }
         setTimeout(() => startAutoCheck(el), 350);
       } else {
-        applyRouteToMedia(activeRoute, lastReason);
+        applyRouteToMedia(activeRoute, lastReason, activeRatio);
       }
     });
 
     el.addEventListener('ratechange', () => {
       if (isApplyingRate || isYouTubeAdPlaying()) return;
-      const expected = activeRoute === 'convert' ? RATIO_432 : 1.0;
+      const expected = activeRoute === 'convert' ? activeRatio : 1.0;
       if (activeRoute === 'convert' && Math.abs(el.playbackRate - expected) > 0.002 && Math.abs(el.playbackRate - 1.0) < 0.01) {
         disablePitchPreservation(el);
         isApplyingRate = true;
-        el.playbackRate = RATIO_432;
+        el.playbackRate = expected;
         setTimeout(() => { isApplyingRate = false; }, 80);
       }
     });
   }
 
+  // --- Subtiel zwevend 432 Hz knopje & mini-paneel (100% zonder innerHTML voor YouTube Trusted Types) ---
   let pillBtn = null;
   let panelEl = null;
   let statusEl = null;
@@ -582,15 +706,45 @@
 
     const root = document.createElement('div');
     root.id = 'smart-dac-432-root';
-    root.style.cssText = 'position:fixed;right:14px;bottom:72px;z-index:2147483647;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;';
+    root.style.cssText = [
+      'position:fixed',
+      'right:14px',
+      'bottom:72px',
+      'z-index:2147483647',
+      'font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif',
+      showWidget ? 'display:block' : 'display:none'
+    ].join(';');
 
     pillBtn = document.createElement('button');
     pillBtn.type = 'button';
     pillBtn.textContent = '🎵 432 Hz';
-    pillBtn.style.cssText = 'background:rgba(15,23,42,0.92);color:#34d399;border:1.5px solid #10b981;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,0.45);cursor:pointer;touch-action:manipulation;';
+    pillBtn.style.cssText = [
+      'background:rgba(15,23,42,0.92)',
+      'color:#34d399',
+      'border:1.5px solid #10b981',
+      'border-radius:999px',
+      'padding:8px 13px',
+      'font-size:13px',
+      'font-weight:700',
+      'box-shadow:0 4px 14px rgba(0,0,0,0.45)',
+      'cursor:pointer',
+      'touch-action:manipulation'
+    ].join(';');
 
     panelEl = document.createElement('div');
-    panelEl.style.cssText = 'display:none;width:276px;max-width:calc(100vw - 28px);background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:14px;padding:13px;margin-bottom:8px;box-shadow:0 12px 30px rgba(0,0,0,0.55);font-size:13px;';
+    panelEl.style.cssText = [
+      'display:none',
+      'width:276px',
+      'max-width:calc(100vw - 28px)',
+      'background:#0f172a',
+      'color:#f8fafc',
+      'border:1px solid #334155',
+      'border-radius:14px',
+      'padding:13px',
+      'margin-bottom:8px',
+      'box-shadow:0 12px 30px rgba(0,0,0,0.55)',
+      'font-size:13px'
+    ].join(';');
 
     const header = document.createElement('div');
     header.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;';
@@ -719,15 +873,10 @@
     const btnAuto = makeModeBtn(T.auto_btn);
     const btnConvert = makeModeBtn(T.convert_btn);
     const btnDirect = makeModeBtn(T.direct_btn);
-    const btnRemeasure = document.createElement('button');
-    btnRemeasure.type = 'button';
-    btnRemeasure.textContent = T.remeasure_btn;
-    btnRemeasure.style.cssText = 'padding:7px;border-radius:8px;border:1px solid #334155;background:#0b1220;color:#cbd5e1;font-size:12px;cursor:pointer;';
 
     btnCol.appendChild(btnAuto);
     btnCol.appendChild(btnConvert);
     btnCol.appendChild(btnDirect);
-    btnCol.appendChild(btnRemeasure);
 
     panelEl.appendChild(header);
     panelEl.appendChild(statusEl);
@@ -751,13 +900,6 @@
     btnAuto.addEventListener('click', () => setMode('auto'));
     btnConvert.addEventListener('click', () => setMode('convert'));
     btnDirect.addEventListener('click', () => setMode('direct'));
-    btnRemeasure.addEventListener('click', () => {
-      userMode = 'auto';
-      try { localStorage.setItem(STORAGE_KEY_MODE, 'auto'); } catch (e) {}
-      isLocked = false;
-      const el = findActiveMedia();
-      if (el && !el.paused) startAutoCheck(el);
-    });
 
     updateWidgetUI();
   }
@@ -826,11 +968,12 @@
     rawDotEl.style.background = col;
 
     if (rawOutHzEl && rawOutBadgeEl && rawOutDotEl) {
-      const outA4 = activeRoute === 'convert' ? (a4 * RATIO_432) : a4;
+      const outA4 = activeRoute === 'convert' ? (a4 * activeRatio) : a4;
       const outPct = Math.max(3, Math.min(97, ((outA4 - 432.0) / 8.0) * 100));
+      const isExact432 = Math.abs(outA4 - 432.0) <= 0.15;
       const outCol = Math.abs(outA4 - 432.0) <= 2.2 ? '#34d399' : (Math.abs(outA4 - 440.0) <= 2.2 ? '#38bdf8' : '#fbbf24');
       const outBg = Math.abs(outA4 - 432.0) <= 2.2 ? 'rgba(16,185,129,0.22)' : (Math.abs(outA4 - 440.0) <= 2.2 ? 'rgba(56,189,248,0.2)' : 'rgba(251,191,36,0.2)');
-      rawOutHzEl.textContent = `~${outA4.toFixed(1)} Hz`;
+      rawOutHzEl.textContent = isExact432 ? '432.0 Hz' : `~${outA4.toFixed(1)} Hz`;
       rawOutHzEl.style.color = outCol;
       rawOutBadgeEl.textContent = activeRoute === 'convert' ? T.raw_out_tuned : T.raw_out_direct;
       rawOutBadgeEl.style.background = outBg;
@@ -848,11 +991,11 @@
       ? ` • in ~${lastMeasure.estA4.toFixed(0)}`
       : '';
     if (activeRoute === 'convert') {
-      pillBtn.textContent = `🔄 432 Hz${inTag}`;
+      pillBtn.textContent = `🔄 432.0 Hz${inTag}`;
       pillBtn.style.color = '#60a5fa';
       pillBtn.style.borderColor = '#3b82f6';
       if (statusEl) {
-        statusEl.textContent = T.status_convert;
+        statusEl.textContent = T.status_convert(formatCentsShift(activeRatio));
         statusEl.style.color = '#60a5fa';
       }
     } else {
@@ -879,6 +1022,62 @@
     });
   }
 
+  function getStatusPayload() {
+    return {
+      userMode,
+      activeRoute,
+      activeRatio,
+      lastReason,
+      lastFreq,
+      lastMeasure,
+      isLocked,
+      showWidget,
+      hasMedia: Boolean(findActiveMedia()),
+      pageTitle: document.title || ''
+    };
+  }
+
+  // Communicatie met het extensie-popupvenster in de werkbalk
+  if (extApi && extApi.runtime && extApi.runtime.onMessage) {
+    extApi.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+      if (!msg || !msg.type) return false;
+      if (msg.type === 'GET_STATUS') {
+        sendResponse(getStatusPayload());
+        return false;
+      }
+      if (msg.type === 'SET_MODE' && (msg.mode === 'auto' || msg.mode === 'convert' || msg.mode === 'direct')) {
+        setMode(msg.mode);
+        sendResponse(getStatusPayload());
+        return false;
+      }
+      if (msg.type === 'SET_WIDGET') {
+        setWidgetVisibility(msg.showWidget);
+        sendResponse(getStatusPayload());
+        return false;
+      }
+      return false;
+    });
+  }
+
+  // Houd meerdere open tabbladen synchroon als instellingen wijzigen
+  if (extApi && extApi.storage && extApi.storage.onChanged) {
+    extApi.storage.onChanged.addListener((changes, areaName) => {
+      if (areaName !== 'local') return;
+      if (changes[STORAGE_KEY_MODE]) {
+        const nextMode = changes[STORAGE_KEY_MODE].newValue;
+        if ((nextMode === 'auto' || nextMode === 'direct' || nextMode === 'convert') && nextMode !== userMode) {
+          setMode(nextMode, true);
+        }
+      }
+      if (changes[STORAGE_KEY_WIDGET]) {
+        const nextVis = changes[STORAGE_KEY_WIDGET].newValue;
+        if (typeof nextVis === 'boolean' && nextVis !== showWidget) {
+          setWidgetVisibility(nextVis, true);
+        }
+      }
+    });
+  }
+
   let wasAdPlaying = false;
 
   function scanMedia() {
@@ -901,12 +1100,14 @@
       if (sig !== lastTrackSignature) {
         lastTrackSignature = sig;
         isLocked = false;
-        if (userMode === 'auto') {
-          startAutoCheck(active);
-        } else {
-          applyRouteToMedia(userMode === 'convert' ? 'convert' : 'direct', userMode === 'convert' ? T.r_manual_convert : T.r_manual_direct);
+        lastMeasure = null;
+        if (userMode === 'convert') {
+          applyRouteToMedia('convert', T.r_manual_convert, RATIO_432);
+        } else if (userMode === 'direct') {
+          applyRouteToMedia('direct', T.r_manual_direct, 1.0);
         }
-      } else if (!isLocked && userMode === 'auto' && !measureTimer) {
+        startAutoCheck(active);
+      } else if (!isLocked && !measureTimer) {
         startAutoCheck(active);
       }
     }
@@ -920,8 +1121,10 @@
     setTimeout(scanMedia, 500);
   }
 
-  setInterval(scanMedia, 1200);
-  window.addEventListener('yt-navigate-finish', onRouteChange);
-  window.addEventListener('popstate', onRouteChange);
-  scanMedia();
+  loadSettings(() => {
+    setInterval(scanMedia, 1200);
+    window.addEventListener('yt-navigate-finish', onRouteChange);
+    window.addEventListener('popstate', onRouteChange);
+    scanMedia();
+  });
 })();

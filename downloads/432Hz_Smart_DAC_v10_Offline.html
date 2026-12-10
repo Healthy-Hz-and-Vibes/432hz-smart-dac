@@ -2,9 +2,13 @@
 <html lang="nl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b1120" />
   <!-- PWA_HEAD_START -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
   <link rel="shortcut icon" type="image/png" href="icon-192.png" />
   <!-- PWA_HEAD_END -->
   <title>432 Hz Smart DAC Speler v10.7</title>
@@ -24,11 +28,19 @@
       margin: 0;
       padding: 12px 14px 28px 14px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1b2a47 0%, #0b1120 75%);
+      background: var(--bg);
+      background-image: radial-gradient(circle at top, #1b2a47 0%, #0b1120 75%);
+      background-repeat: no-repeat;
+      background-size: 100% 900px;
       color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
+      overflow-x: clip;
+      touch-action: pan-y;
+    }
+    canvas {
+      touch-action: pan-y;
     }
     .container {
       width: 100%;
@@ -420,7 +432,7 @@
       background: linear-gradient(to right, var(--accent) 0%, #334155 0%);
       outline: none;
       cursor: pointer;
-      touch-action: none;
+      touch-action: pan-y;
     }
     .seek-slider:disabled { opacity: 0.45; cursor: default; }
     .seek-slider::-webkit-slider-thumb {
@@ -741,6 +753,9 @@
       justify-content: center;
       cursor: pointer;
       touch-action: none;
+    }
+    .eq-body.is-bypassed .eq-fader-area {
+      touch-action: pan-y;
     }
     .eq-fader-rail {
       position: relative;
@@ -1202,6 +1217,107 @@
       background: rgba(16, 185, 129, 0.14);
     }
     /* Zang- & Toonhoogtemeter (432 / 440 Hz) in Harmonics-kaart */
+    /* Compact 'Echte bron-input (432 / 440 Hz)' mini-schermpje onder de meetknop */
+    .raw-input-meter {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(11, 18, 32, 0.88);
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      font-size: 0.78rem;
+    }
+    .raw-input-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .raw-input-title {
+      font-weight: 700;
+      color: #cbd5e1;
+      font-size: 0.76rem;
+    }
+    .raw-input-readout {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .raw-input-hz {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+    .raw-input-hz.is-432 { color: #34d399; }
+    .raw-input-hz.is-440 { color: #38bdf8; }
+    .raw-input-hz.is-uncertain { color: #fbbf24; }
+    .raw-input-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: rgba(51, 65, 85, 0.75);
+      color: #cbd5e1;
+    }
+    .raw-input-badge.is-432 { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .raw-input-badge.is-440 { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+    .raw-input-badge.is-uncertain { background: rgba(251, 191, 36, 0.18); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); }
+    .raw-input-bar {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.42) 0%, rgba(148, 163, 184, 0.2) 50%, rgba(56, 189, 248, 0.42) 100%);
+      border: 1px solid rgba(71, 85, 105, 0.75);
+      margin: 4px 0 3px;
+    }
+    .raw-input-mid {
+      position: absolute;
+      left: 50%;
+      top: -1px;
+      bottom: -1px;
+      width: 2px;
+      transform: translateX(-50%);
+      background: rgba(148, 163, 184, 0.5);
+    }
+    .raw-input-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: #94a3b8;
+      border: 2px solid #0b1220;
+      box-shadow: 0 0 8px rgba(148, 163, 184, 0.7);
+      transition: left 0.25s ease, background 0.2s ease;
+      opacity: 0.35;
+    }
+    .raw-input-dot.active { opacity: 1; }
+    .raw-input-dot.is-432 { background: #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.9); }
+    .raw-input-dot.is-440 { background: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.9); }
+    .raw-input-dot.is-uncertain { background: #fbbf24; box-shadow: 0 0 10px rgba(251, 191, 36, 0.9); }
+    .raw-input-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.67rem;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .raw-output-block {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(71, 85, 105, 0.55);
+    }
+    .raw-input-details {
+      font-size: 0.71rem;
+      color: #94a3b8;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
+    }
+
     .pitch-tuner-box {
       background: rgba(11, 18, 32, 0.85);
       border: 1px solid rgba(51, 65, 85, 0.92);
@@ -1555,6 +1671,7 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
+      min-width: 0;
     }
     .synth-harm-pct {
       font-size: 0.68rem;
@@ -1589,6 +1706,416 @@
       color: var(--muted);
       margin-top: 6px;
     }
+
+    /* =====================================================================
+       COMPACT SCHERMEN-VAK (RECHTER KOLOM) & VOLLEDIG SCHERM STUDIO-PAGINA
+       ===================================================================== */
+    .hub-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .hub-open-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(59, 130, 246, 0.22));
+      color: #ecfdf5;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hub-open-btn:hover {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.4), rgba(59, 130, 246, 0.35));
+    }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 560px) {
+      .hub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .hub-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(71, 85, 105, 0.75);
+      background: #0b1220;
+      color: #e2e8f0;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.16s, transform 0.14s, background 0.16s;
+      min-width: 0;
+    }
+    .hub-tile:hover {
+      border-color: #38bdf8;
+      background: #0f1b30;
+      transform: translateY(-1px);
+    }
+    .hub-tile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hub-tile-fs {
+      font-size: 0.7rem;
+      color: #93c5fd;
+      flex-shrink: 0;
+    }
+    .hub-tile-preview {
+      width: 100%;
+      height: 54px;
+      border-radius: 7px;
+      background: #050912;
+      border: 1px solid rgba(51, 65, 85, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .hub-tile-preview canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .hub-tile-preview.is-square canvas {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+    .hub-mini-pitch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.15;
+    }
+    .hub-mini-pitch-note {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #34d399;
+    }
+    .hub-mini-pitch-hz {
+      font-size: 0.67rem;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+    }
+    .hub-mini-synth {
+      width: 100%;
+      height: 100%;
+      padding: 6px 6px 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hub-mini-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 30px;
+    }
+    .hub-mini-bars span {
+      flex: 1;
+      background: linear-gradient(180deg, #34d399, #2563eb);
+      border-radius: 2px 2px 0 0;
+      min-height: 2px;
+    }
+    .hub-mini-synth-hz {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #6ee7b7;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .hub-tip-box {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    /* Volledig-scherm uitgeklapte Studio-bladzijde */
+    .studio-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #060b16;
+      color: #f8fafc;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .studio-overlay.open {
+      display: flex;
+    }
+    .studio-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: rgba(11, 18, 32, 0.96);
+      border-bottom: 1px solid #243248;
+      backdrop-filter: blur(8px);
+      flex-shrink: 0;
+    }
+    .studio-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .studio-topbar-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .studio-topbar-track {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 36vw;
+    }
+    .studio-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .studio-play-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #10b981;
+      background: #064e3b;
+      color: #ecfdf5;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .studio-close-btn {
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .studio-close-btn:hover {
+      border-color: #f87171;
+      background: #3f1d27;
+    }
+
+    .studio-content {
+      padding: 10px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+    /* Sectie 1: vult direct het volledige eerste scherm (Cymatics links + Spectrogram & Stereoscoop rechts onder elkaar) */
+    .studio-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: 12px;
+      min-height: calc(100vh - 68px);
+      align-items: stretch;
+    }
+    .studio-right-stack {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      min-height: 0;
+    }
+    /* Sectie 2 (gescrold): links Formanten & Boventonen onder elkaar, rechts Zang- & Toonhoogtemeter */
+    .studio-mid-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+    .studio-left-stack2 {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    @media (max-width: 900px) {
+      .studio-hero-grid,
+      .studio-mid-grid {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .studio-right-stack {
+        grid-template-rows: auto auto;
+      }
+      .studio-topbar-track {
+        display: none;
+      }
+    }
+
+    .studio-panel {
+      background: #0f172a;
+      border: 1px solid #26344a;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      min-height: 0;
+    }
+    .studio-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .studio-panel-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .studio-panel-head-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .studio-fs-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .studio-fs-btn:hover {
+      border-color: #38bdf8;
+      background: #0c2647;
+      color: #fff;
+    }
+    .studio-panel-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      min-height: 0;
+    }
+    .studio-panel #cymStage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 300px;
+    }
+    .studio-panel #cymaticsCanvas {
+      width: min(100%, 52vh);
+      max-width: 440px;
+      height: auto;
+    }
+    .studio-panel #spectrogramCanvas {
+      width: 100%;
+      flex: 1;
+      min-height: 155px;
+      max-height: 36vh;
+    }
+    .studio-panel #stereoStage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 170px;
+    }
+    .studio-panel #stereoCanvas {
+      width: 100%;
+      flex: 1;
+      min-height: 135px;
+      max-height: 34vh;
+    }
+    .studio-panel #pitchTunerBox {
+      margin: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 18px 16px;
+    }
+    .studio-panel #pitchNoteVal {
+      font-size: 2.5rem;
+    }
+
+    /* Individueel Groot Scherm (voor elk afzonderlijk scherm én de synthesizer-schuiven!) */
+    .studio-panel.is-solo-fs {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 10050 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      background: #04070f !important;
+      padding: 14px 18px 18px !important;
+      overflow-y: auto;
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      max-height: none !important;
+    }
+    .studio-panel.is-solo-fs #cymaticsCanvas {
+      width: min(86vw, 72vh) !important;
+      max-width: 760px !important;
+      height: auto !important;
+    }
+    .studio-panel.is-solo-fs #spectrogramCanvas,
+    .studio-panel.is-solo-fs #stereoCanvas,
+    .studio-panel.is-solo-fs #formantCanvas,
+    .studio-panel.is-solo-fs #harmonicsCanvas {
+      width: 100% !important;
+      max-height: 76vh !important;
+      min-height: 58vh !important;
+    }
+    .studio-panel.is-solo-fs .synth-harm-range {
+      height: 190px !important;
+      width: 34px !important;
+    }
+    .studio-panel.is-solo-fs #pitchNoteVal {
+      font-size: 4.2rem !important;
+    }
   </style>
 </head>
 <body>
@@ -1615,16 +2142,6 @@
     </div>
   </div>
 
-  <div id="installBanner" class="install-banner">
-    <strong data-t="install_title">✅ Klaar voor 100% offline installatie!</strong><br />
-    <span data-t="install_desc">Tik in je browser-menu (⋮ of Delen) op App installeren / Zet op beginscherm. Daarna werkt deze speler altijd offline met eigen icoon.</span>
-  </div>
-
-  <div class="guide-strip" id="guideStrip">
-    <span data-t="guide_strip_text">✨ <strong>Waarom klinkt digitaal geluid vaak kil en gevoelloos?</strong></span>
-    <a id="guideStripLink" href="uitleg.html#digitaal-geluid" data-t="guide_strip_link">Lees de uitgebreide uitleg →</a>
-  </div>
-
   <div class="offline-guide-panel" id="offlineGuidePanel">
     <h3 data-t="og_title">✨ Waarom standaard digitaal geluid vaak "kil en gevoelloos" klinkt</h3>
     <p data-t="og_intro"></p>
@@ -1637,23 +2154,9 @@
     <p style="margin:6px 0 0 0;" data-t="og_v10"></p>
   </div>
 
-  <div class="card hero-card">
-    <h1 data-t="app_title">🎵 432 Hz Smart DAC Speler v10.7</h1>
-    <div class="subtitle" style="margin-bottom:0;" data-t-html="app_subtitle"></div>
-  </div>
-
   <div class="app-columns">
-    <!-- KOLOM 1 (LINKS): Actieve Stand, Afstemmings-Modus, Speel Muziek, Afspeellijst, Harmonics + Zangmeter, 5-Bands EQ, Test-Generator -->
+    <!-- KOLOM 1 (LINKS): Afstemmings-Modus, Test Tracks & Afspeellijst, Boventonen-Schermpje & Zuivere WAV-Recorder -->
     <div class="app-col">
-      <div class="card" id="statusCard">
-        <div class="status-box" style="margin:0;">
-          <div id="modeBadge" class="badge badge-direct">✅ DIRECT 1:1 • 🛡️ v10.7</div>
-          <div id="statusTitle" class="status-line" data-t="status_ready"></div>
-          <div id="statusReason" class="reason-line" data-t="status_reason_ready"></div>
-          <canvas id="specCanvas" width="480" height="66"></canvas>
-        </div>
-      </div>
-
       <div class="card" id="modeCard">
         <div class="section-title" data-t="mode_section"></div>
         <div class="radio-list">
@@ -1670,8 +2173,177 @@
             <strong data-t="mode_convert_title"></strong>
           </label>
         </div>
+
+        <!-- Klein 'Echte bron-input & Output (432 / 440 Hz)' schermpje onderin Afstemmings-Modus -->
+        <div class="raw-input-meter" id="rawInputMeter" aria-live="polite">
+          <div class="raw-input-head">
+            <span class="raw-input-title" data-t="raw_title">🎯 Echte bron-input (onbewerkt)</span>
+            <span class="raw-input-readout">
+              <span id="rawInputHz" class="raw-input-hz">— Hz</span>
+              <span id="rawInputBadge" class="raw-input-badge" data-t="raw_wait">Wacht op meting</span>
+            </span>
+          </div>
+          <div class="raw-input-bar">
+            <div class="raw-input-mid"></div>
+            <div id="rawInputDot" class="raw-input-dot"></div>
+          </div>
+          <div class="raw-input-scale">
+            <span>432 Hz</span>
+            <span>436 Hz</span>
+            <span>440 Hz</span>
+          </div>
+          <div class="raw-output-block">
+            <div class="raw-input-head" style="margin-bottom:4px;">
+              <span class="raw-input-title" data-t="raw_out_title">🔊 Output</span>
+              <span class="raw-input-readout">
+                <span id="rawOutputHz" class="raw-input-hz">— Hz</span>
+                <span id="rawOutputBadge" class="raw-input-badge" data-t="raw_wait">Wacht op meting</span>
+              </span>
+            </div>
+            <div class="raw-input-bar">
+              <div class="raw-input-mid"></div>
+              <div id="rawOutputDot" class="raw-input-dot"></div>
+            </div>
+            <div class="raw-input-scale">
+              <span>432 Hz</span>
+              <span>436 Hz</span>
+              <span>440 Hz</span>
+            </div>
+          </div>
+          <div id="rawInputDetails" class="raw-input-details" data-t="raw_idle_det">Meet automatisch stil het hele originele audiobestand.</div>
+        </div>
       </div>
 
+      <div class="card" id="playlistCard">
+        <div class="pl-test-banner">
+          <div>
+            <strong data-t="pl_test_box_title">🎵 Test Tracks</strong>
+            <span style="color:#cbd5e1;margin-left:5px;" data-t="pl_test_box_sub"></span>
+          </div>
+          <button type="button" class="mini-btn primary" onclick="loadAllTestTracks()" data-t="pl_test_box_btn"></button>
+        </div>
+        <div class="pl-toolbar">
+          <span id="plCountLabel" class="pl-count"></span>
+          <div class="pl-toolbar-btns">
+            <button type="button" class="mini-btn primary" onclick="toggleSavePlaylistBar()" data-t="btn_pl_save"></button>
+            <button type="button" class="mini-btn" onclick="clearPlaylist()" data-t="btn_pl_clear"></button>
+          </div>
+        </div>
+
+        <div id="plSaveRow" class="pl-save-row">
+          <input type="text" id="plNameInput" class="pl-name-input" maxlength="80" />
+          <button type="button" class="mini-btn primary" onclick="saveCurrentPlaylist()" data-t="btn_pl_confirm_save"></button>
+          <button type="button" class="mini-btn" onclick="toggleSavePlaylistBar(false)" data-t="btn_pl_cancel"></button>
+        </div>
+        <div id="plFeedback" class="pl-feedback"></div>
+
+        <ul id="playlistEl" class="playlist"></ul>
+
+        <div class="saved-pl-box">
+          <div class="saved-pl-title">
+            <span data-t="saved_pl_title"></span>
+            <span style="font-weight:400;font-size:0.73rem;" data-t="saved_pl_sub"></span>
+          </div>
+          <div id="savedPlaylistsWrap" class="saved-pl-list"></div>
+        </div>
+      </div>
+
+      <div class="card" id="harmonicsCard">
+        <div class="harm-header">
+          <div class="section-title" style="margin-bottom:0;" data-t="harm_title"></div>
+          <span id="harmStatusPill" class="harm-status-pill" data-t="harm_pill_track"></span>
+        </div>
+        <div class="subtitle" style="margin-bottom:10px;" data-t="harm_desc"></div>
+
+        <div class="harm-tabs" role="tablist">
+          <button type="button" id="harmTabTrack" class="harm-tab-btn active" onclick="setHarmonicsSource('track')" data-t="harm_tab_track"></button>
+          <button type="button" id="harmTabMic" class="harm-tab-btn" onclick="setHarmonicsSource('mic')" data-t="harm_tab_mic"></button>
+        </div>
+
+        <div id="harmonicsVisualHome">
+          <div id="harmonicsVisualWrap">
+            <canvas id="harmonicsCanvas" width="640" height="190"></canvas>
+            <div class="harm-metrics">
+              <div class="harm-metric-box">
+                <div class="harm-metric-label" data-t="harm_lbl_fund"></div>
+                <div id="harmFundVal" class="harm-metric-val">—</div>
+              </div>
+              <div class="harm-metric-box">
+                <div class="harm-metric-label" data-t="harm_lbl_range"></div>
+                <div id="harmRangeVal" class="harm-metric-val">—</div>
+              </div>
+              <div class="harm-metric-box">
+                <div class="harm-metric-label" data-t="harm_lbl_tech"></div>
+                <div id="harmTechVal" class="harm-metric-val">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zang- & Toonhoogtemeter (432 / 440 Hz) -->
+        <div id="pitchTunerHome">
+          <div class="pitch-tuner-box" id="pitchTunerBox">
+            <div class="pitch-tuner-head">
+              <div class="pitch-tuner-title" data-t="pitch_title">🎤 Zang- &amp; Toonhoogtemeter</div>
+              <div class="pitch-ref-group" role="group" aria-label="Pitch reference">
+                <button type="button" id="pitchRef432" class="pitch-ref-btn active" onclick="setPitchRef(432)">432 Hz</button>
+                <button type="button" id="pitchRef440" class="pitch-ref-btn" onclick="setPitchRef(440)">440 Hz</button>
+              </div>
+            </div>
+            <div class="pitch-readout-row">
+              <span id="pitchNoteVal" class="pitch-note-big">—</span>
+              <span id="pitchHzVal" class="pitch-hz-label" data-t="pitch_idle">Wacht op toon / zang...</span>
+              <span id="pitchCentsVal" class="pitch-cents-badge">0¢</span>
+            </div>
+            <div class="pitch-bar-track">
+              <div class="pitch-bar-sweet"></div>
+              <div class="pitch-bar-center"></div>
+              <div id="pitchBarNeedle" class="pitch-bar-needle"></div>
+            </div>
+            <div class="pitch-scale-row">
+              <span>-50¢ (♭)</span>
+              <span id="pitchCenterLbl">0¢ • A4 = 432 Hz</span>
+              <span>+50¢ (♯)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-panel">
+          <div class="rec-meter-row">
+            <span data-t="rec_meter_label"></span>
+            <span id="recPeakLabel">— dBFS</span>
+          </div>
+          <div class="rec-meter-bar">
+            <div id="recMeterFill" class="rec-meter-fill"></div>
+            <div id="recMeterPeak" class="rec-meter-peak"></div>
+          </div>
+
+          <div class="rec-controls-row">
+            <button type="button" id="recMicBtn" class="blue" style="flex:1;min-width:135px;padding:10px 12px;font-size:0.84rem;" onclick="toggleLiveMic()" data-t="rec_btn_mic_start"></button>
+            <button type="button" id="recToggleBtn" class="btn-rec" style="flex:1;min-width:155px;padding:10px 12px;font-size:0.84rem;" onclick="togglePureRecording()" data-t="rec_btn_start"></button>
+            <select id="recBitDepth" class="rec-bit-select" aria-label="WAV Bit Depth">
+              <option value="24" selected data-t="rec_opt_24">24-bit WAV (Studio)</option>
+              <option value="16" data-t="rec_opt_16">16-bit WAV (CD)</option>
+            </select>
+          </div>
+
+          <div id="recErrorBox" class="rec-err-note"></div>
+
+          <div id="recResultBox" class="rec-result-box">
+            <div id="recResultMeta" class="rec-result-meta"></div>
+            <div class="btn-group" style="margin-top:0;">
+              <button type="button" class="primary" style="padding:9px 12px;font-size:0.84rem;" onclick="loadLastRecordingInPlayer()" data-t="rec_btn_play_in_dac"></button>
+              <a id="recDownloadLink" class="file-label blue" style="padding:9px 12px;font-size:0.84rem;text-decoration:none;" download="432Hz_Pure_Recording.wav" data-t="rec_btn_save_wav"></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="eq-note" data-t-html="harm_honest_tip"></div>
+      </div>
+    </div>
+
+    <!-- KOLOM 2 (RECHTS): Speel Muziek, Compact Schermen-vak (uitklapbaar), Speciale Cymatics Testtracks, Zang-formanten, Boventoon-Synthesizer, 5-Bands Equalizer -->
+    <div class="app-col">
       <div class="card" id="audioCard">
         <div class="section-title" data-t="play_section"></div>
         <div class="btn-group" style="margin-top:0;">
@@ -1722,132 +2394,191 @@
           </div>
           <input type="range" id="volumeBar" class="seek-slider" min="0" max="100" step="1" value="90" />
         </div>
+      </div>
 
-        <div class="btn-group">
-          <button onclick="remeasureCurrent()" data-t="btn_remeasure"></button>
+      <!-- COMPACT SCHERMEN-VAK (alle 7 schermen in het klein -> open klikken op 1 aparte full-screen Studio-bladzijde) -->
+      <div class="card" id="screensHubCard">
+        <div class="hub-header">
+          <div class="section-title" style="margin-bottom:0;" data-t="hub_title">🖥️ Live Schermen (Groot Scherm Studio)</div>
+          <button type="button" class="hub-open-btn" onclick="openStudioOverlay()" data-t="hub_btn_open">⛶ Open volledig scherm</button>
+        </div>
+
+        <div class="hub-grid">
+          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelCym')">
+            <div class="hub-tile-head"><span data-t="hub_s_cym">🌀 Cymatics</span><span class="hub-tile-fs">⛶</span></div>
+            <div class="hub-tile-preview is-square"><canvas id="miniCymCanvas" width="108" height="108"></canvas></div>
+          </button>
+
+          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelSpec')">
+            <div class="hub-tile-head"><span data-t="hub_s_spec">🌈 Spectrogram</span><span class="hub-tile-fs">⛶</span></div>
+            <div class="hub-tile-preview"><canvas id="miniSpecCanvas" width="160" height="64"></canvas></div>
+          </button>
+
+          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelStereo')">
+            <div class="hub-tile-head"><span data-t="hub_s_stereo">📡 Stereoscoop</span><span class="hub-tile-fs">⛶</span></div>
+            <div class="hub-tile-preview"><canvas id="miniStereoCanvas" width="140" height="64"></canvas></div>
+          </button>
+
+          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelFormant')">
+            <div class="hub-tile-head"><span data-t="hub_s_formant">🗣️ Formanten</span><span class="hub-tile-fs">⛶</span></div>
+            <div class="hub-tile-preview"><canvas id="miniFormantCanvas" width="160" height="64"></canvas></div>
+          </button>
+
+          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelHarm')">
+            <div class="hub-tile-head"><span data-t="hub_s_harm">🎼 Boventonen</span><span class="hub-tile-fs">⛶</span></div>
+            <div class="hub-tile-preview"><canvas id="miniHarmCanvas" width="160" height="64"></canvas></div>
+          </button>
+
+          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelPitch')">
+            <div class="hub-tile-head"><span data-t="hub_s_pitch">🎤 Toonhoogte</span><span class="hub-tile-fs">⛶</span></div>
+            <div class="hub-tile-preview">
+              <div class="hub-mini-pitch">
+                <span id="miniPitchNote" class="hub-mini-pitch-note">—</span>
+                <span id="miniPitchHz" class="hub-mini-pitch-hz">432 Hz</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelSynth')" style="grid-column: span 2;">
+            <div class="hub-tile-head"><span data-t="hub_s_synth">🎹 Synthesizer</span><span class="hub-tile-fs">⛶</span></div>
+            <div class="hub-tile-preview">
+              <div class="hub-mini-synth">
+                <div id="miniSynthBars" class="hub-mini-bars">
+                  <span style="height:100%;"></span><span style="height:35%;"></span><span style="height:20%;"></span><span style="height:10%;"></span>
+                  <span style="height:5%;"></span><span style="height:4%;"></span><span style="height:4%;"></span><span style="height:4%;"></span>
+                </div>
+                <div id="miniSynthHz" class="hub-mini-synth-hz">432.0 Hz</div>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="hub-tip-box" data-t-html="hub_tip"></div>
+      </div>
+
+      <!-- SPECIALE CYMATICS TESTTRACKS direct onder het Schermen-vak -->
+      <div class="card" id="cymTracksCard">
+        <div class="cym-tracks-box" style="margin-top:0;padding:0;background:none;border:none;">
+          <div class="cym-tracks-title" style="margin-bottom:8px;" data-t="cym_tracks_title"></div>
+          <div class="cym-tracks-row">
+            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('chladniSweep')" data-t="cym_btn_t1"></button>
+            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('cym440')" data-t="cym_btn_t2"></button>
+            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('cym528')" data-t="cym_btn_t3"></button>
+          </div>
         </div>
       </div>
 
-      <div class="card" id="playlistCard">
-        <div class="pl-test-banner">
-          <div>
-            <strong data-t="pl_test_box_title">🎵 Test Tracks</strong>
-            <span style="color:#cbd5e1;margin-left:5px;" data-t="pl_test_box_sub"></span>
-          </div>
-          <button type="button" class="mini-btn primary" onclick="loadAllTestTracks()" data-t="pl_test_box_btn"></button>
-        </div>
-        <div class="pl-toolbar">
-          <span id="plCountLabel" class="pl-count"></span>
-          <div class="pl-toolbar-btns">
-            <button type="button" class="mini-btn primary" onclick="toggleSavePlaylistBar()" data-t="btn_pl_save"></button>
-            <button type="button" class="mini-btn" onclick="clearPlaylist()" data-t="btn_pl_clear"></button>
-          </div>
-        </div>
-
-        <div id="plSaveRow" class="pl-save-row">
-          <input type="text" id="plNameInput" class="pl-name-input" maxlength="80" />
-          <button type="button" class="mini-btn primary" onclick="saveCurrentPlaylist()" data-t="btn_pl_confirm_save"></button>
-          <button type="button" class="mini-btn" onclick="toggleSavePlaylistBar(false)" data-t="btn_pl_cancel"></button>
-        </div>
-        <div id="plFeedback" class="pl-feedback"></div>
-
-        <ul id="playlistEl" class="playlist"></ul>
-
-        <div class="saved-pl-box">
-          <div class="saved-pl-title">
-            <span data-t="saved_pl_title"></span>
-            <span style="font-weight:400;font-size:0.73rem;" data-t="saved_pl_sub"></span>
-          </div>
-          <div id="savedPlaylistsWrap" class="saved-pl-list"></div>
-        </div>
-      </div>
-
-      <div class="card" id="harmonicsCard">
+      <div class="card" id="formantCard">
         <div class="harm-header">
-          <div class="section-title" style="margin-bottom:0;" data-t="harm_title"></div>
-          <span id="harmStatusPill" class="harm-status-pill" data-t="harm_pill_track"></span>
-        </div>
-        <div class="subtitle" style="margin-bottom:10px;" data-t="harm_desc"></div>
-
-        <div class="harm-tabs" role="tablist">
-          <button type="button" id="harmTabTrack" class="harm-tab-btn active" onclick="setHarmonicsSource('track')" data-t="harm_tab_track"></button>
-          <button type="button" id="harmTabMic" class="harm-tab-btn" onclick="setHarmonicsSource('mic')" data-t="harm_tab_mic"></button>
-        </div>
-
-        <canvas id="harmonicsCanvas" width="640" height="190"></canvas>
-
-        <div class="harm-metrics">
-          <div class="harm-metric-box">
-            <div class="harm-metric-label" data-t="harm_lbl_fund"></div>
-            <div id="harmFundVal" class="harm-metric-val">—</div>
-          </div>
-          <div class="harm-metric-box">
-            <div class="harm-metric-label" data-t="harm_lbl_range"></div>
-            <div id="harmRangeVal" class="harm-metric-val">—</div>
-          </div>
-          <div class="harm-metric-box">
-            <div class="harm-metric-label" data-t="harm_lbl_tech"></div>
-            <div id="harmTechVal" class="harm-metric-val">—</div>
+          <div class="section-title" style="margin-bottom:0;" data-t="formant_title">🗣️ Zang-formanten</div>
+          <div class="viz-header-right">
+            <span id="vowelBadge" class="vowel-pill">—</span>
+            <button type="button" class="mini-btn" style="padding:6px 10px;" onclick="toggleElementFullscreen('formantStage')" data-t="cym_btn_full"></button>
           </div>
         </div>
-
-        <!-- Zang- & Toonhoogtemeter (432 / 440 Hz) -->
-        <div class="pitch-tuner-box" id="pitchTunerBox">
-          <div class="pitch-tuner-head">
-            <div class="pitch-tuner-title" data-t="pitch_title">🎤 Zang- &amp; Toonhoogtemeter</div>
-            <div class="pitch-ref-group" role="group" aria-label="Pitch reference">
-              <button type="button" id="pitchRef432" class="pitch-ref-btn active" onclick="setPitchRef(432)">432 Hz</button>
-              <button type="button" id="pitchRef440" class="pitch-ref-btn" onclick="setPitchRef(440)">440 Hz</button>
-            </div>
-          </div>
-          <div class="pitch-readout-row">
-            <span id="pitchNoteVal" class="pitch-note-big">—</span>
-            <span id="pitchHzVal" class="pitch-hz-label" data-t="pitch_idle">Wacht op toon / zang...</span>
-            <span id="pitchCentsVal" class="pitch-cents-badge">0¢</span>
-          </div>
-          <div class="pitch-bar-track">
-            <div class="pitch-bar-sweet"></div>
-            <div class="pitch-bar-center"></div>
-            <div id="pitchBarNeedle" class="pitch-bar-needle"></div>
-          </div>
-          <div class="pitch-scale-row">
-            <span>-50¢ (♭)</span>
-            <span id="pitchCenterLbl">0¢ • A4 = 432 Hz</span>
-            <span>+50¢ (♯)</span>
-          </div>
-        </div>
-
-        <div class="rec-panel">
-          <div class="rec-meter-row">
-            <span data-t="rec_meter_label"></span>
-            <span id="recPeakLabel">— dBFS</span>
-          </div>
-          <div class="rec-meter-bar">
-            <div id="recMeterFill" class="rec-meter-fill"></div>
-            <div id="recMeterPeak" class="rec-meter-peak"></div>
-          </div>
-
-          <div class="rec-controls-row">
-            <button type="button" id="recMicBtn" class="blue" style="flex:1;min-width:135px;padding:10px 12px;font-size:0.84rem;" onclick="toggleLiveMic()" data-t="rec_btn_mic_start"></button>
-            <button type="button" id="recToggleBtn" class="btn-rec" style="flex:1;min-width:155px;padding:10px 12px;font-size:0.84rem;" onclick="togglePureRecording()" data-t="rec_btn_start"></button>
-            <select id="recBitDepth" class="rec-bit-select" aria-label="WAV Bit Depth">
-              <option value="24" selected data-t="rec_opt_24">24-bit WAV (Studio)</option>
-              <option value="16" data-t="rec_opt_16">16-bit WAV (CD)</option>
-            </select>
-          </div>
-
-          <div id="recErrorBox" class="rec-err-note"></div>
-
-          <div id="recResultBox" class="rec-result-box">
-            <div id="recResultMeta" class="rec-result-meta"></div>
-            <div class="btn-group" style="margin-top:0;">
-              <button type="button" class="primary" style="padding:9px 12px;font-size:0.84rem;" onclick="loadLastRecordingInPlayer()" data-t="rec_btn_play_in_dac"></button>
-              <a id="recDownloadLink" class="file-label blue" style="padding:9px 12px;font-size:0.84rem;text-decoration:none;" download="432Hz_Pure_Recording.wav" data-t="rec_btn_save_wav"></a>
+        <div id="formantStageHome">
+          <div id="formantStage" class="viz-stage">
+            <button type="button" class="mini-btn viz-fs-exit" onclick="toggleElementFullscreen('formantStage')" data-t="cym_btn_full"></button>
+            <canvas id="formantCanvas" width="640" height="210"></canvas>
+            <div class="formant-badges">
+              <div class="formant-pill">F1<strong id="formantF1">—</strong></div>
+              <div class="formant-pill">F2<strong id="formantF2">—</strong></div>
+              <div class="formant-pill">F3<strong id="formantF3">—</strong></div>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="eq-note" data-t-html="harm_honest_tip"></div>
+      <div class="card" id="synthCard">
+        <div class="harm-header">
+          <div class="section-title" style="margin-bottom:0;" data-t="synth_title">🎹 Interactieve Boventoon-Synthesizer</div>
+          <span id="synthStatusPill" class="harm-status-pill" data-t="synth_pill_off">Uit</span>
+        </div>
+
+        <div id="synthBodyHome">
+          <div id="synthBodyWrap">
+            <div class="synth-top-row">
+              <button type="button" id="synthToggleBtn" class="primary" style="flex:1;min-width:130px;padding:9px 12px;font-size:0.84rem;" onclick="toggleHarmonicSynth()" data-t="synth_btn_start">▶ Start Synth</button>
+              <button type="button" id="synthStereoBtn" class="spec-mini-btn" style="padding:9px 11px;" onclick="toggleSynthStereo()" data-t="synth_stereo_mono">Stereo: Mono</button>
+              <div style="display:flex;align-items:center;gap:6px;flex:1;min-width:125px;">
+                <span style="font-size:0.75rem;color:#cbd5e1;" data-t="synth_vol">Vol</span>
+                <input type="range" id="synthVolSlider" class="seek-slider" min="0" max="100" step="1" value="55" oninput="setSynthVolume(this.value)" style="flex:1;" />
+                <span id="synthVolLbl" style="font-size:0.74rem;font-weight:700;color:#93c5fd;min-width:34px;text-align:right;">55%</span>
+              </div>
+            </div>
+
+            <div class="synth-freq-bar">
+              <div class="synth-freq-presets">
+                <button type="button" class="spec-mini-btn" onclick="setSynthFreq(108)">108 Hz</button>
+                <button type="button" class="spec-mini-btn" onclick="setSynthFreq(216)">216 Hz</button>
+                <button type="button" class="spec-mini-btn active" data-sfreq="432" onclick="setSynthFreq(432)">432 Hz</button>
+                <button type="button" class="spec-mini-btn" onclick="setSynthFreq(440)">440 Hz</button>
+                <button type="button" class="spec-mini-btn" onclick="setSynthFreq(528)">528 Hz</button>
+                <span id="synthFreqReadout" style="margin-left:auto;font-size:0.82rem;font-weight:800;color:#6ee7b7;align-self:center;">432.0 Hz</span>
+              </div>
+              <input type="range" id="synthFreqSlider" class="seek-slider" min="55" max="880" step="0.5" value="432" oninput="setSynthFreq(this.value)" />
+            </div>
+
+            <div class="synth-sliders-grid" id="synthHarmGrid">
+              <div class="synth-harm-col">
+                <span class="synth-harm-pct" id="shPct0">100%</span>
+                <input type="range" class="synth-harm-range" id="shRng0" min="0" max="100" value="100" oninput="setSynthHarmonic(0, this.value)" />
+                <span class="synth-harm-lbl">f1</span>
+                <span class="synth-harm-hz" id="shHz0">432</span>
+              </div>
+              <div class="synth-harm-col">
+                <span class="synth-harm-pct" id="shPct1">35%</span>
+                <input type="range" class="synth-harm-range" id="shRng1" min="0" max="100" value="35" oninput="setSynthHarmonic(1, this.value)" />
+                <span class="synth-harm-lbl">2f</span>
+                <span class="synth-harm-hz" id="shHz1">864</span>
+              </div>
+              <div class="synth-harm-col">
+                <span class="synth-harm-pct" id="shPct2">20%</span>
+                <input type="range" class="synth-harm-range" id="shRng2" min="0" max="100" value="20" oninput="setSynthHarmonic(2, this.value)" />
+                <span class="synth-harm-lbl">3f</span>
+                <span class="synth-harm-hz" id="shHz2">1.3k</span>
+              </div>
+              <div class="synth-harm-col">
+                <span class="synth-harm-pct" id="shPct3">10%</span>
+                <input type="range" class="synth-harm-range" id="shRng3" min="0" max="100" value="10" oninput="setSynthHarmonic(3, this.value)" />
+                <span class="synth-harm-lbl">4f</span>
+                <span class="synth-harm-hz" id="shHz3">1.7k</span>
+              </div>
+              <div class="synth-harm-col">
+                <span class="synth-harm-pct" id="shPct4">5%</span>
+                <input type="range" class="synth-harm-range" id="shRng4" min="0" max="100" value="5" oninput="setSynthHarmonic(4, this.value)" />
+                <span class="synth-harm-lbl">5f</span>
+                <span class="synth-harm-hz" id="shHz4">2.2k</span>
+              </div>
+              <div class="synth-harm-col">
+                <span class="synth-harm-pct" id="shPct5">0%</span>
+                <input type="range" class="synth-harm-range" id="shRng5" min="0" max="100" value="0" oninput="setSynthHarmonic(5, this.value)" />
+                <span class="synth-harm-lbl">6f</span>
+                <span class="synth-harm-hz" id="shHz5">2.6k</span>
+              </div>
+              <div class="synth-harm-col">
+                <span class="synth-harm-pct" id="shPct6">0%</span>
+                <input type="range" class="synth-harm-range" id="shRng6" min="0" max="100" value="0" oninput="setSynthHarmonic(6, this.value)" />
+                <span class="synth-harm-lbl">7f</span>
+                <span class="synth-harm-hz" id="shHz6">3.0k</span>
+              </div>
+              <div class="synth-harm-col">
+                <span class="synth-harm-pct" id="shPct7">0%</span>
+                <input type="range" class="synth-harm-range" id="shRng7" min="0" max="100" value="0" oninput="setSynthHarmonic(7, this.value)" />
+                <span class="synth-harm-lbl">8f</span>
+                <span class="synth-harm-hz" id="shHz7">3.5k</span>
+              </div>
+            </div>
+
+            <div class="synth-presets-row">
+              <button type="button" class="spec-mini-btn" onclick="applySynthPreset('pure')" data-t="synth_pre_pure">Zuivere Sinus</button>
+              <button type="button" class="spec-mini-btn" onclick="applySynthPreset('warm')" data-t="synth_pre_warm">Warm / Fluit</button>
+              <button type="button" class="spec-mini-btn" onclick="applySynthPreset('choir')" data-t="synth_pre_choir">Koor / Stem</button>
+              <button type="button" class="spec-mini-btn" onclick="applySynthPreset('bowl')" data-t="synth_pre_bowl">Klankschaal</button>
+              <button type="button" class="spec-mini-btn" onclick="applySynthPreset('organ')" data-t="synth_pre_organ">Rijk / Orgel</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="card" id="eqCard">
@@ -1954,236 +2685,183 @@
 
         <div class="eq-note" data-t-html="eq_note"></div>
       </div>
-
-      <div class="card" id="testCard">
-        <div class="section-title" data-t="test_title"></div>
-        <div class="subtitle" style="margin-bottom:10px;" data-t="test_desc"></div>
-        <div class="btn-group">
-          <button class="primary" onclick="playTestTone(432)" data-t-html="btn_test_432"></button>
-          <button class="blue" onclick="playTestTone(440)" data-t-html="btn_test_440"></button>
-          <button class="small-btn" onclick="stopTestTone()" data-t="btn_stop"></button>
-        </div>
-      </div>
-    </div>
-
-    <!-- KOLOM 2 (RECHTS): Live Spectrogram, Chladni/Cymatics-Scherm, Extra Visualisaties (Stereoscoop & Zang-formanten), Interactieve Boventoon-Synthesizer -->
-    <div class="app-col">
-      <div class="card" id="spectrogramCard">
-        <div class="harm-header">
-          <div class="section-title" style="margin-bottom:0;" data-t="spec_title">🌈 Live Spectrogram</div>
-          <span id="specWatPill" class="harm-status-pill" data-t="spec_pill_idle">Klaar</span>
-        </div>
-        <canvas id="spectrogramCanvas" width="640" height="190"></canvas>
-        <div class="spec-toolbar">
-          <div class="spec-pal-group" id="specPalGroup">
-            <button type="button" class="spec-mini-btn active" data-spal="aurora" onclick="setSpecPalette('aurora')" data-t="spec_pal_aurora">Aurora</button>
-            <button type="button" class="spec-mini-btn" data-spal="magma" onclick="setSpecPalette('magma')" data-t="spec_pal_magma">Magma</button>
-            <button type="button" class="spec-mini-btn" data-spal="gold" onclick="setSpecPalette('gold')" data-t="spec_pal_gold">432 Goud</button>
-          </div>
-          <div class="spec-pal-group">
-            <button type="button" id="specPauseBtn" class="spec-mini-btn" onclick="toggleSpecPause()" data-t="spec_btn_pause">⏸ Pauze</button>
-            <button type="button" class="spec-mini-btn" onclick="clearSpectrogram()" data-t="spec_btn_clear">🧹 Wis</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" id="cymaticsCard">
-        <div class="harm-header">
-          <div class="section-title" style="margin-bottom:0;" data-t="cym_title"></div>
-          <span id="cymStatusPill" class="harm-status-pill" data-t="cym_pill_ready"></span>
-        </div>
-
-        <div id="cymStage" class="cym-stage">
-          <div id="cymDishWrap" class="cym-dish-wrap">
-            <canvas id="cymaticsCanvas" width="260" height="260"></canvas>
-          </div>
-          <div id="cymReadout" class="cym-readout" data-t="cym_readout_ready"></div>
-        </div>
-
-        <div class="cym-controls-bar">
-          <div class="harm-tabs" style="margin-bottom:0;flex:1;min-width:190px;">
-            <button type="button" id="cymStyleSand" class="harm-tab-btn active" onclick="setCymaticsStyle('sand')" data-t="cym_style_sand"></button>
-            <button type="button" id="cymStyleWater" class="harm-tab-btn" onclick="setCymaticsStyle('water')" data-t="cym_style_water"></button>
-          </div>
-          <div class="cym-shape-stack" id="cymShapeRow">
-            <button type="button" class="cym-shape-btn active" data-shape="4" onclick="setCymaticsShape(4)" data-t="cym_sh_4"></button>
-            <button type="button" class="cym-shape-btn" data-shape="0" onclick="setCymaticsShape(0)" data-t="cym_sh_0"></button>
-          </div>
-          <button type="button" class="mini-btn cym-full-btn" onclick="toggleCymaticsFullscreen()" data-t="cym_btn_full"></button>
-        </div>
-
-        <div class="cym-palette-row" id="cymPaletteRow">
-          <button type="button" class="cym-pal-btn active" data-pal="natural" onclick="setCymaticsPalette('natural')">
-            <span class="cym-swatch" style="background:linear-gradient(135deg,#f8f5ec,#d6cdb8);"></span>
-            <span data-t="cym_pal_natural"></span>
-          </button>
-          <button type="button" class="cym-pal-btn" data-pal="prism" onclick="setCymaticsPalette('prism')">
-            <span class="cym-swatch" style="background:linear-gradient(135deg,#06b6d4,#10b981,#f59e0b,#ec4899);"></span>
-            <span data-t="cym_pal_prism"></span>
-          </button>
-          <button type="button" class="cym-pal-btn" data-pal="gold" onclick="setCymaticsPalette('gold')">
-            <span class="cym-swatch" style="background:linear-gradient(135deg,#059669,#14b8a6,#fbbf24);"></span>
-            <span data-t="cym_pal_gold"></span>
-          </button>
-          <button type="button" class="cym-pal-btn" data-pal="aurora" onclick="setCymaticsPalette('aurora')">
-            <span class="cym-swatch" style="background:linear-gradient(135deg,#7c3aed,#06b6d4,#f472b6);"></span>
-            <span data-t="cym_pal_aurora"></span>
-          </button>
-          <button type="button" class="cym-pal-btn" data-pal="solar" onclick="setCymaticsPalette('solar')">
-            <span class="cym-swatch" style="background:linear-gradient(135deg,#dc2626,#f97316,#fde047);"></span>
-            <span data-t="cym_pal_solar"></span>
-          </button>
-          <button type="button" class="cym-pal-btn" data-pal="ocean" onclick="setCymaticsPalette('ocean')">
-            <span class="cym-swatch" style="background:linear-gradient(135deg,#1d4ed8,#06b6d4,#e0f2fe);"></span>
-            <span data-t="cym_pal_ocean"></span>
-          </button>
-        </div>
-
-        <div class="cym-tracks-box">
-          <div class="cym-tracks-title" data-t="cym_tracks_title"></div>
-          <div class="cym-tracks-row">
-            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('chladniSweep')" data-t="cym_btn_t1"></button>
-            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('cym440')" data-t="cym_btn_t2"></button>
-            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('cym528')" data-t="cym_btn_t3"></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" id="stereoCard">
-        <div class="harm-header">
-          <div class="section-title" style="margin-bottom:0;" data-t="stereo_title">📡 Stereoscoop / Fasescoop</div>
-          <div class="viz-header-right">
-            <span id="stereoModeLbl" class="harm-status-pill">—</span>
-            <button type="button" class="mini-btn" style="padding:6px 10px;" onclick="toggleElementFullscreen('stereoStage')" data-t="cym_btn_full"></button>
-          </div>
-        </div>
-        <div id="stereoStage" class="viz-stage">
-          <button type="button" class="mini-btn viz-fs-exit" onclick="toggleElementFullscreen('stereoStage')" data-t="cym_btn_full"></button>
-          <canvas id="stereoCanvas" width="520" height="240"></canvas>
-          <div class="corr-bar-wrap">
-            <div class="corr-bar">
-              <div id="stereoCorrDot" class="corr-dot"></div>
-            </div>
-            <div class="viz-meta-line">
-              <span>-1</span>
-              <span id="stereoCorrVal" data-t="stereo_corr_idle">Fase: 0.00</span>
-              <span>+1</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" id="formantCard">
-        <div class="harm-header">
-          <div class="section-title" style="margin-bottom:0;" data-t="formant_title">🗣️ Zang-formanten</div>
-          <div class="viz-header-right">
-            <span id="vowelBadge" class="vowel-pill">—</span>
-            <button type="button" class="mini-btn" style="padding:6px 10px;" onclick="toggleElementFullscreen('formantStage')" data-t="cym_btn_full"></button>
-          </div>
-        </div>
-        <div id="formantStage" class="viz-stage">
-          <button type="button" class="mini-btn viz-fs-exit" onclick="toggleElementFullscreen('formantStage')" data-t="cym_btn_full"></button>
-          <canvas id="formantCanvas" width="640" height="210"></canvas>
-          <div class="formant-badges">
-            <div class="formant-pill">F1<strong id="formantF1">—</strong></div>
-            <div class="formant-pill">F2<strong id="formantF2">—</strong></div>
-            <div class="formant-pill">F3<strong id="formantF3">—</strong></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" id="synthCard">
-        <div class="harm-header">
-          <div class="section-title" style="margin-bottom:0;" data-t="synth_title">🎹 Interactieve Boventoon-Synthesizer</div>
-          <span id="synthStatusPill" class="harm-status-pill" data-t="synth_pill_off">Uit</span>
-        </div>
-
-        <div class="synth-top-row">
-          <button type="button" id="synthToggleBtn" class="primary" style="flex:1;min-width:130px;padding:9px 12px;font-size:0.84rem;" onclick="toggleHarmonicSynth()" data-t="synth_btn_start">▶ Start Synth</button>
-          <button type="button" id="synthStereoBtn" class="spec-mini-btn" style="padding:9px 11px;" onclick="toggleSynthStereo()" data-t="synth_stereo_mono">Stereo: Mono</button>
-          <div style="display:flex;align-items:center;gap:6px;flex:1;min-width:125px;">
-            <span style="font-size:0.75rem;color:#cbd5e1;" data-t="synth_vol">Vol</span>
-            <input type="range" id="synthVolSlider" class="seek-slider" min="0" max="100" step="1" value="55" oninput="setSynthVolume(this.value)" style="flex:1;" />
-            <span id="synthVolLbl" style="font-size:0.74rem;font-weight:700;color:#93c5fd;min-width:34px;text-align:right;">55%</span>
-          </div>
-        </div>
-
-        <div class="synth-freq-bar">
-          <div class="synth-freq-presets">
-            <button type="button" class="spec-mini-btn" onclick="setSynthFreq(108)">108 Hz</button>
-            <button type="button" class="spec-mini-btn" onclick="setSynthFreq(216)">216 Hz</button>
-            <button type="button" class="spec-mini-btn active" data-sfreq="432" onclick="setSynthFreq(432)">432 Hz</button>
-            <button type="button" class="spec-mini-btn" onclick="setSynthFreq(440)">440 Hz</button>
-            <button type="button" class="spec-mini-btn" onclick="setSynthFreq(528)">528 Hz</button>
-            <span id="synthFreqReadout" style="margin-left:auto;font-size:0.82rem;font-weight:800;color:#6ee7b7;align-self:center;">432.0 Hz</span>
-          </div>
-          <input type="range" id="synthFreqSlider" class="seek-slider" min="55" max="880" step="0.5" value="432" oninput="setSynthFreq(this.value)" />
-        </div>
-
-        <div class="synth-sliders-grid" id="synthHarmGrid">
-          <div class="synth-harm-col">
-            <span class="synth-harm-pct" id="shPct0">100%</span>
-            <input type="range" class="synth-harm-range" id="shRng0" min="0" max="100" value="100" oninput="setSynthHarmonic(0, this.value)" />
-            <span class="synth-harm-lbl">f1</span>
-            <span class="synth-harm-hz" id="shHz0">432</span>
-          </div>
-          <div class="synth-harm-col">
-            <span class="synth-harm-pct" id="shPct1">35%</span>
-            <input type="range" class="synth-harm-range" id="shRng1" min="0" max="100" value="35" oninput="setSynthHarmonic(1, this.value)" />
-            <span class="synth-harm-lbl">2f</span>
-            <span class="synth-harm-hz" id="shHz1">864</span>
-          </div>
-          <div class="synth-harm-col">
-            <span class="synth-harm-pct" id="shPct2">20%</span>
-            <input type="range" class="synth-harm-range" id="shRng2" min="0" max="100" value="20" oninput="setSynthHarmonic(2, this.value)" />
-            <span class="synth-harm-lbl">3f</span>
-            <span class="synth-harm-hz" id="shHz2">1.3k</span>
-          </div>
-          <div class="synth-harm-col">
-            <span class="synth-harm-pct" id="shPct3">10%</span>
-            <input type="range" class="synth-harm-range" id="shRng3" min="0" max="100" value="10" oninput="setSynthHarmonic(3, this.value)" />
-            <span class="synth-harm-lbl">4f</span>
-            <span class="synth-harm-hz" id="shHz3">1.7k</span>
-          </div>
-          <div class="synth-harm-col">
-            <span class="synth-harm-pct" id="shPct4">5%</span>
-            <input type="range" class="synth-harm-range" id="shRng4" min="0" max="100" value="5" oninput="setSynthHarmonic(4, this.value)" />
-            <span class="synth-harm-lbl">5f</span>
-            <span class="synth-harm-hz" id="shHz4">2.2k</span>
-          </div>
-          <div class="synth-harm-col">
-            <span class="synth-harm-pct" id="shPct5">0%</span>
-            <input type="range" class="synth-harm-range" id="shRng5" min="0" max="100" value="0" oninput="setSynthHarmonic(5, this.value)" />
-            <span class="synth-harm-lbl">6f</span>
-            <span class="synth-harm-hz" id="shHz5">2.6k</span>
-          </div>
-          <div class="synth-harm-col">
-            <span class="synth-harm-pct" id="shPct6">0%</span>
-            <input type="range" class="synth-harm-range" id="shRng6" min="0" max="100" value="0" oninput="setSynthHarmonic(6, this.value)" />
-            <span class="synth-harm-lbl">7f</span>
-            <span class="synth-harm-hz" id="shHz6">3.0k</span>
-          </div>
-          <div class="synth-harm-col">
-            <span class="synth-harm-pct" id="shPct7">0%</span>
-            <input type="range" class="synth-harm-range" id="shRng7" min="0" max="100" value="0" oninput="setSynthHarmonic(7, this.value)" />
-            <span class="synth-harm-lbl">8f</span>
-            <span class="synth-harm-hz" id="shHz7">3.5k</span>
-          </div>
-        </div>
-
-        <div class="synth-presets-row">
-          <button type="button" class="spec-mini-btn" onclick="applySynthPreset('pure')" data-t="synth_pre_pure">Zuivere Sinus</button>
-          <button type="button" class="spec-mini-btn" onclick="applySynthPreset('warm')" data-t="synth_pre_warm">Warm / Fluit</button>
-          <button type="button" class="spec-mini-btn" onclick="applySynthPreset('choir')" data-t="synth_pre_choir">Koor / Stem</button>
-          <button type="button" class="spec-mini-btn" onclick="applySynthPreset('bowl')" data-t="synth_pre_bowl">Klankschaal</button>
-          <button type="button" class="spec-mini-btn" onclick="applySynthPreset('organ')" data-t="synth_pre_organ">Rijk / Orgel</button>
-        </div>
-      </div>
     </div>
   </div>
 
   <div class="footer-note" data-t="footer"></div>
   <div class="footer-note" style="margin-top:5px;color:#cbd5e1;" data-t-html="footer_collab"></div>
+</div>
+
+<!-- 1 APARTE UITGEKLAPTE VOLLEDIG-SCHERM STUDIO-BLADZIJDE -->
+<div id="studioOverlay" class="studio-overlay" role="dialog" aria-modal="true" aria-label="Live Studio Screens">
+  <div class="studio-topbar">
+    <div class="studio-topbar-left">
+      <span class="studio-topbar-title" data-t="studio_title">🖥️ Live Studio — Volledig Scherm</span>
+      <span id="studioTrackLabel" class="studio-topbar-track"></span>
+    </div>
+    <div class="studio-topbar-actions">
+      <button type="button" id="studioPlayBtn" class="studio-play-btn" onclick="togglePlayPause()">▶</button>
+      <button type="button" class="studio-close-btn" onclick="closeStudioOverlay()" data-t="studio_close">✕ Sluiten</button>
+    </div>
+  </div>
+
+  <div class="studio-content">
+    <!-- SECTIE 1 (vult direct het hele scherm): Cymatics links + Spectrogram & Stereoscoop rechts onder elkaar -->
+    <div class="studio-hero-grid">
+      <section class="studio-panel" id="studioPanelCym">
+        <div class="studio-panel-head">
+          <span class="studio-panel-title" data-t="cym_title">🌀 Meerkleurig Cymatics-Scherm</span>
+          <div class="studio-panel-head-right">
+            <span id="cymStatusPill" class="harm-status-pill" data-t="cym_pill_ready"></span>
+            <button type="button" class="studio-fs-btn" data-solo-for="studioPanelCym" onclick="toggleSoloPanel('studioPanelCym')" title="Groot scherm">⛶</button>
+          </div>
+        </div>
+        <div class="studio-panel-body">
+          <div id="cymStage" class="cym-stage">
+            <div id="cymDishWrap" class="cym-dish-wrap">
+              <canvas id="cymaticsCanvas" width="260" height="260"></canvas>
+            </div>
+            <div id="cymReadout" class="cym-readout" data-t="cym_readout_ready"></div>
+          </div>
+
+          <div class="cym-controls-bar">
+            <div class="harm-tabs" style="margin-bottom:0;flex:1;min-width:170px;">
+              <button type="button" id="cymStyleSand" class="harm-tab-btn active" onclick="setCymaticsStyle('sand')" data-t="cym_style_sand"></button>
+              <button type="button" id="cymStyleWater" class="harm-tab-btn" onclick="setCymaticsStyle('water')" data-t="cym_style_water"></button>
+            </div>
+            <div class="cym-shape-stack" id="cymShapeRow">
+              <button type="button" class="cym-shape-btn active" data-shape="4" onclick="setCymaticsShape(4)" data-t="cym_sh_4"></button>
+              <button type="button" class="cym-shape-btn" data-shape="0" onclick="setCymaticsShape(0)" data-t="cym_sh_0"></button>
+            </div>
+          </div>
+
+          <div class="cym-palette-row" id="cymPaletteRow">
+            <button type="button" class="cym-pal-btn active" data-pal="natural" onclick="setCymaticsPalette('natural')">
+              <span class="cym-swatch" style="background:linear-gradient(135deg,#f8f5ec,#d6cdb8);"></span>
+              <span data-t="cym_pal_natural"></span>
+            </button>
+            <button type="button" class="cym-pal-btn" data-pal="prism" onclick="setCymaticsPalette('prism')">
+              <span class="cym-swatch" style="background:linear-gradient(135deg,#06b6d4,#10b981,#f59e0b,#ec4899);"></span>
+              <span data-t="cym_pal_prism"></span>
+            </button>
+            <button type="button" class="cym-pal-btn" data-pal="gold" onclick="setCymaticsPalette('gold')">
+              <span class="cym-swatch" style="background:linear-gradient(135deg,#059669,#14b8a6,#fbbf24);"></span>
+              <span data-t="cym_pal_gold"></span>
+            </button>
+            <button type="button" class="cym-pal-btn" data-pal="aurora" onclick="setCymaticsPalette('aurora')">
+              <span class="cym-swatch" style="background:linear-gradient(135deg,#7c3aed,#06b6d4,#f472b6);"></span>
+              <span data-t="cym_pal_aurora"></span>
+            </button>
+            <button type="button" class="cym-pal-btn" data-pal="solar" onclick="setCymaticsPalette('solar')">
+              <span class="cym-swatch" style="background:linear-gradient(135deg,#dc2626,#f97316,#fde047);"></span>
+              <span data-t="cym_pal_solar"></span>
+            </button>
+            <button type="button" class="cym-pal-btn" data-pal="ocean" onclick="setCymaticsPalette('ocean')">
+              <span class="cym-swatch" style="background:linear-gradient(135deg,#1d4ed8,#06b6d4,#e0f2fe);"></span>
+              <span data-t="cym_pal_ocean"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="studio-right-stack">
+        <section class="studio-panel" id="studioPanelSpec">
+          <div class="studio-panel-head">
+            <span class="studio-panel-title" data-t="spec_title">🌈 Live Spectrogram</span>
+            <div class="studio-panel-head-right">
+              <span id="specWatPill" class="harm-status-pill" data-t="spec_pill_idle">Klaar</span>
+              <button type="button" class="studio-fs-btn" data-solo-for="studioPanelSpec" onclick="toggleSoloPanel('studioPanelSpec')" title="Groot scherm">⛶</button>
+            </div>
+          </div>
+          <div class="studio-panel-body">
+            <canvas id="spectrogramCanvas" width="640" height="190"></canvas>
+            <div class="spec-toolbar">
+              <div class="spec-pal-group" id="specPalGroup">
+                <button type="button" class="spec-mini-btn active" data-spal="aurora" onclick="setSpecPalette('aurora')" data-t="spec_pal_aurora">Aurora</button>
+                <button type="button" class="spec-mini-btn" data-spal="magma" onclick="setSpecPalette('magma')" data-t="spec_pal_magma">Magma</button>
+                <button type="button" class="spec-mini-btn" data-spal="gold" onclick="setSpecPalette('gold')" data-t="spec_pal_gold">432 Goud</button>
+              </div>
+              <div class="spec-pal-group">
+                <button type="button" id="specPauseBtn" class="spec-mini-btn" onclick="toggleSpecPause()" data-t="spec_btn_pause">⏸ Pauze</button>
+                <button type="button" class="spec-mini-btn" onclick="clearSpectrogram()" data-t="spec_btn_clear">🧹 Wis</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="studio-panel" id="studioPanelStereo">
+          <div class="studio-panel-head">
+            <span class="studio-panel-title" data-t="stereo_title">📡 Stereoscoop / Fasescoop</span>
+            <div class="studio-panel-head-right">
+              <span id="stereoModeLbl" class="harm-status-pill">—</span>
+              <button type="button" class="studio-fs-btn" data-solo-for="studioPanelStereo" onclick="toggleSoloPanel('studioPanelStereo')" title="Groot scherm">⛶</button>
+            </div>
+          </div>
+          <div class="studio-panel-body">
+            <div id="stereoStage" class="viz-stage">
+              <canvas id="stereoCanvas" width="520" height="240"></canvas>
+              <div class="corr-bar-wrap">
+                <div class="corr-bar">
+                  <div id="stereoCorrDot" class="corr-dot"></div>
+                </div>
+                <div class="viz-meta-line">
+                  <span>-1</span>
+                  <span id="stereoCorrVal" data-t="stereo_corr_idle">Fase: 0.00</span>
+                  <span>+1</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- SECTIE 2 (gescrold eronder): links Zang-formanten & Boventonen onder elkaar, rechts Zang- & Toonhoogtemeter -->
+    <div class="studio-mid-grid">
+      <div class="studio-left-stack2">
+        <section class="studio-panel" id="studioPanelFormant">
+          <div class="studio-panel-head">
+            <span class="studio-panel-title" data-t="formant_title">🗣️ Zang-formanten</span>
+            <div class="studio-panel-head-right">
+              <button type="button" class="studio-fs-btn" data-solo-for="studioPanelFormant" onclick="toggleSoloPanel('studioPanelFormant')" title="Groot scherm">⛶</button>
+            </div>
+          </div>
+          <div class="studio-panel-body" id="studioSlotFormant"></div>
+        </section>
+
+        <section class="studio-panel" id="studioPanelHarm">
+          <div class="studio-panel-head">
+            <span class="studio-panel-title" data-t="hub_s_harm">🎼 Boventonen</span>
+            <div class="studio-panel-head-right">
+              <button type="button" class="studio-fs-btn" data-solo-for="studioPanelHarm" onclick="toggleSoloPanel('studioPanelHarm')" title="Groot scherm">⛶</button>
+            </div>
+          </div>
+          <div class="studio-panel-body" id="studioSlotHarm"></div>
+        </section>
+      </div>
+
+      <section class="studio-panel" id="studioPanelPitch">
+        <div class="studio-panel-head">
+          <span class="studio-panel-title" data-t="pitch_title">🎤 Zang- &amp; Toonhoogtemeter</span>
+          <div class="studio-panel-head-right">
+            <button type="button" class="studio-fs-btn" data-solo-for="studioPanelPitch" onclick="toggleSoloPanel('studioPanelPitch')" title="Groot scherm">⛶</button>
+          </div>
+        </div>
+        <div class="studio-panel-body" id="studioSlotPitch"></div>
+      </section>
+    </div>
+
+    <!-- SECTIE 3 (daaronder): werkende schuiven van Interactieve Boventoon-Synthesizer met eigen groot-scherm knopje -->
+    <section class="studio-panel" id="studioPanelSynth">
+      <div class="studio-panel-head">
+        <span class="studio-panel-title" data-t="synth_title">🎹 Interactieve Boventoon-Synthesizer</span>
+        <div class="studio-panel-head-right">
+          <button type="button" class="studio-fs-btn" data-solo-for="studioPanelSynth" onclick="toggleSoloPanel('studioPanelSynth')" title="Groot scherm">⛶</button>
+        </div>
+      </div>
+      <div class="studio-panel-body" id="studioSlotSynth"></div>
+    </section>
+  </div>
 </div>
 
 <script>
@@ -2219,12 +2897,26 @@ const I18N = {
     status_reason_ready: 'Zuivere weergave met stille achtergrond-meting en directe 1-op-1 route.',
     canvas_ready: '432 Hz Smart DAC v10 gereed (0% achtergrond-ruis)',
     mode_section: 'Afstemmings-Modus',
+    raw_title: '🎯 Echte bron-input (onbewerkt)',
+    raw_wait: 'Wacht op meting',
+    raw_measuring: 'Stil meten...',
+    raw_measuring_det: 'Onderzoekt stil meerdere punten verspreid over het hele originele bestand...',
+    raw_idle_det: 'Meet automatisch stil het hele originele audiobestand.',
+    raw_silent: 'Stil / geen toon',
+    raw_sure: 'Zeker {t} Hz',
+    raw_likely: 'Vermoedelijk {t} Hz',
+    raw_doubt: 'Twijfel ({t} Hz)',
+    raw_det: 'Afwijking: 432 Hz ({d432}¢) vs 440 Hz ({d440}¢) • Stemmen: {v432}× 432 / {v440}× 440 ({n} stukjes)',
+    raw_done: 'Meting afgerond.',
+    raw_out_title: '🔊 Output',
+    raw_out_tuned: 'Afgestemd',
+    raw_out_direct: 'Direct 1:1',
     mode_auto_title: '🤖 Automatisch (Aanbevolen)',
     mode_auto_desc: 'Meet stil op de achtergrond: 440 Hz wordt 432 Hz; 432 Hz, helende tonen en spraak blijven zuiver 1:1.',
     mode_direct_title: '💎 Altijd Direct 1:1',
     mode_direct_desc: '100% ongewijzigde doorgifte zonder enige toonhoogte-aanpassing.',
-    mode_convert_title: '🔄 Altijd 440 Hz → 432 Hz Omzetten',
-    mode_convert_desc: 'Verlaagt standaard 440 Hz muziek exact met factor 432/440 (-31,77 cents) naar 432 Hz.',
+    mode_convert_title: '🔄 Altijd exact naar 432 Hz',
+    mode_convert_desc: 'Meet de echte bronstemming en stemt de muziek exact af op A4 = 432,0 Hz (factor 432 / bron-Hz).',
     play_section: '📂 Speel Muziek vanaf je Apparaat',
     pick_files: '🎵 Kies bestanden...',
     add_files: '➕ Toevoegen aan lijst',
@@ -2257,7 +2949,6 @@ const I18N = {
     btn_pause: '⏸ Pauze',
     btn_next: 'Volgende ⏭',
     vol_label: '🔊 Speler-volume (extra naast je apparaat-volume)',
-    btn_remeasure: '🔍 Meet huidige nummer opnieuw',
     eq_title: '🎚️ 5-Bands Equalizer',
     eq_on: 'Aan',
     eq_off: 'Uit',
@@ -2284,17 +2975,19 @@ const I18N = {
     badge_measure: '🔍 STILLE METING VOOR START...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 5-BANDS EQ • 🛡️ v10.7',
     badge_direct: '✅ DIRECT 1:1 ZUIVER • 🛡️ v10.7',
-    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ 5-BANDS EQ • 🛡️ v10.7',
-    badge_convert: '🔄 440 → 432 Hz (-31,77c) • 🛡️ v10.7',
+    badge_convert_eq: '🔄 EXACT 432,0 Hz ({cents}) + 🎚️ 5-BANDS EQ • 🛡️ v10.7',
+    badge_convert: '🔄 EXACT 432,0 Hz ({cents}) • 🛡️ v10.7',
     st_direct: 'Actieve Stand: Direct 1:1 Zuiver (432 Hz = 432 Hz)',
-    st_convert: 'Actieve Stand: Afgestemd op A4 = 432 Hz (vanuit 440 Hz)',
+    st_convert: 'Actieve Stand: Exact afgestemd op A4 = 432,0 Hz',
     st_measuring: 'Stille achtergrond-meting bezig...',
     rs_measuring: 'Het geluid speelt ondertussen rustig en storingsvrij door.',
     rs_manual_direct: 'Handmatig op Direct 1:1 — zuivere ongewijzigde weergave.',
-    rs_manual_convert: 'Handmatig op 440 Hz → 432 Hz (-31,77 cents).',
+    rs_manual_convert: 'Handmatig exact op 432,0 Hz afgestemd.',
     rs_auto_wait: 'Automatisch: meet het bestand stil zodra je een nummer kiest.',
-    rs_large: 'Groot audiobestand → Direct 1:1 zonder geheugenbelasting (kies evt. handmatig 440→432).',
-    rs_silent: 'Stil stuk gedetecteerd → staat op Direct 1:1 (tik op Meet opnieuw zodra de muziek speelt).',
+    rs_large: 'Groot audiobestand → Direct 1:1 zonder geheugenbelasting (kies evt. handmatig 432 Hz).',
+    rs_silent: 'Stil stuk gedetecteerd → staat veilig op Direct 1:1.',
+    rs_exact_432: 'Bron ~{a4} Hz → Exact afgestemd op 432,0 Hz ({cents})',
+    rs_exact_already_432: 'Bron ~{a4} Hz → Al exact 432,0 Hz (puur Direct 1:1)',
     rs_err: 'Kon bestand niet op achtergrond lezen → veilig op Direct 1:1 (kies evt. handmatig).',
     rs_nontonal: 'Geen duidelijke muzikale toonhoogte (bijv. spraak/natuurgeluid) → veilig op Direct 1:1',
     rs_nonstd: 'Geen standaard 440/432-stemming (piek {f} Hz) → veilig op Direct 1:1',
@@ -2416,6 +3109,19 @@ const I18N = {
     synth_pre_choir: 'Koor / Stem',
     synth_pre_bowl: 'Klankschaal',
     synth_pre_organ: 'Rijk / Orgel',
+    hub_title: '🖥️ Live Schermen (Groot Scherm Studio)',
+    hub_btn_open: '⛶ Open volledig scherm',
+    hub_s_cym: '🌀 Cymatics',
+    hub_s_spec: '🌈 Spectrogram',
+    hub_s_stereo: '📡 Stereoscoop',
+    hub_s_formant: '🗣️ Formanten',
+    hub_s_harm: '🎼 Boventonen',
+    hub_s_pitch: '🎤 Toonhoogte',
+    hub_s_synth: '🎹 Synthesizer',
+    hub_tip: '💡 <strong>Tip:</strong> Klik op een scherm om alle schermen samen op 1 aparte pagina op volledig scherm te openen. Daar kun je elk afzonderlijk scherm (en de synthesizer-schuiven) apart op groot scherm zetten voor uitgebreide toepassingsmogelijkheden, zoals cymatics-projectie, zang- en stemtraining, harmonische analyse en eigen klankontwerp.',
+    studio_title: '🖥️ Live Studio — Volledig Scherm',
+    studio_close: '✕ Sluiten',
+    studio_solo_exit: '✕ Terug',
     src_mic: 'Microfoon',
     src_synth: 'Synth',
     src_track: 'Muziek',
@@ -2448,12 +3154,26 @@ const I18N = {
     status_reason_ready: 'Pure playback with silent background detection and direct 1:1 path.',
     canvas_ready: '432 Hz Smart DAC v10 ready (0% background noise)',
     mode_section: 'Tuning Mode',
+    raw_title: '🎯 True source input (unprocessed)',
+    raw_wait: 'Waiting to measure',
+    raw_measuring: 'Measuring silently...',
+    raw_measuring_det: 'Silently scanning multiple points across the full original file...',
+    raw_idle_det: 'Automatically scans the full original audio file silently.',
+    raw_silent: 'Silent / no tone',
+    raw_sure: 'Certain {t} Hz',
+    raw_likely: 'Likely {t} Hz',
+    raw_doubt: 'Uncertain ({t} Hz)',
+    raw_det: 'Deviation: 432 Hz ({d432}¢) vs 440 Hz ({d440}¢) • Votes: {v432}× 432 / {v440}× 440 ({n} slices)',
+    raw_done: 'Measurement complete.',
+    raw_out_title: '🔊 Output',
+    raw_out_tuned: 'Tuned',
+    raw_out_direct: 'Direct 1:1',
     mode_auto_title: '🤖 Automatic (Recommended)',
     mode_auto_desc: 'Silently analyzes in the background: 440 Hz is tuned to 432 Hz; 432 Hz, healing tones, and speech stay pure 1:1.',
     mode_direct_title: '💎 Always Direct 1:1',
     mode_direct_desc: '100% unmodified passthrough with zero pitch adjustment.',
-    mode_convert_title: '🔄 Always Convert 440 Hz → 432 Hz',
-    mode_convert_desc: 'Lowers standard 440 Hz music by the exact ratio 432/440 (-31.77 cents) to 432 Hz.',
+    mode_convert_title: '🔄 Always Exact 432 Hz',
+    mode_convert_desc: 'Measures the true source pitch and tunes the music to exact A4 = 432.0 Hz (ratio 432 / source Hz).',
     play_section: '📂 Play Music from Your Device',
     pick_files: '🎵 Choose files...',
     add_files: '➕ Add to list',
@@ -2486,7 +3206,6 @@ const I18N = {
     btn_pause: '⏸ Pause',
     btn_next: 'Next ⏭',
     vol_label: '🔊 Player volume (alongside your device volume)',
-    btn_remeasure: '🔍 Re-measure current track',
     eq_title: '🎚️ 5-Band Equalizer',
     eq_on: 'On',
     eq_off: 'Off',
@@ -2513,17 +3232,19 @@ const I18N = {
     badge_measure: '🔍 SILENT ANALYSIS BEFORE PLAY...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 5-BAND EQ • 🛡️ v10.7',
     badge_direct: '✅ DIRECT 1:1 PURE • 🛡️ v10.7',
-    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ 5-BAND EQ • 🛡️ v10.7',
-    badge_convert: '🔄 440 → 432 Hz (-31.77c) • 🛡️ v10.7',
+    badge_convert_eq: '🔄 EXACT 432.0 Hz ({cents}) + 🎚️ 5-BAND EQ • 🛡️ v10.7',
+    badge_convert: '🔄 EXACT 432.0 Hz ({cents}) • 🛡️ v10.7',
     st_direct: 'Active Mode: Direct 1:1 Pure (432 Hz = 432 Hz)',
-    st_convert: 'Active Mode: Tuned to A4 = 432 Hz (from 440 Hz)',
+    st_convert: 'Active Mode: Tuned to Exact A4 = 432.0 Hz',
     st_measuring: 'Silent background analysis running...',
     rs_measuring: 'Audio continues playing cleanly without interruption.',
     rs_manual_direct: 'Manually locked to Direct 1:1 — pure unmodified playback.',
-    rs_manual_convert: 'Manually locked to 440 Hz → 432 Hz (-31.77 cents).',
+    rs_manual_convert: 'Manually tuned to exact 432.0 Hz.',
     rs_auto_wait: 'Automatic: silently analyzes the file as soon as you pick a track.',
-    rs_large: 'Large audio file → Direct 1:1 without memory load (or choose 440→432 manually).',
-    rs_silent: 'Silent section detected → staying on Direct 1:1 (tap Re-measure once music plays).',
+    rs_large: 'Large audio file → Direct 1:1 without memory load (or choose 432 Hz manually).',
+    rs_silent: 'Silent section detected → safely staying on Direct 1:1.',
+    rs_exact_432: 'Source ~{a4} Hz → Tuned to exact 432.0 Hz ({cents})',
+    rs_exact_already_432: 'Source ~{a4} Hz → Already exact 432.0 Hz (pure Direct 1:1)',
     rs_err: 'Could not read file in background → safely on Direct 1:1 (or choose manually).',
     rs_nontonal: 'No clear musical pitch (e.g. speech/nature) → safely on Direct 1:1',
     rs_nonstd: 'Non-standard 440/432 tuning (peak {f} Hz) → safely on Direct 1:1',
@@ -2645,6 +3366,19 @@ const I18N = {
     synth_pre_choir: 'Choir / Voice',
     synth_pre_bowl: 'Singing Bowl',
     synth_pre_organ: 'Rich / Organ',
+    hub_title: '🖥️ Live Screens (Full-Screen Studio)',
+    hub_btn_open: '⛶ Open full screen',
+    hub_s_cym: '🌀 Cymatics',
+    hub_s_spec: '🌈 Spectrogram',
+    hub_s_stereo: '📡 Stereoscope',
+    hub_s_formant: '🗣️ Formants',
+    hub_s_harm: '🎼 Harmonics',
+    hub_s_pitch: '🎤 Pitch Tuner',
+    hub_s_synth: '🎹 Synthesizer',
+    hub_tip: '💡 <strong>Tip:</strong> Click any screen to open all screens together on one dedicated full-screen page. Inside, every individual screen (and the synthesizer sliders) has its own full-screen button (⛶) offering dedicated applications such as cymatics projection, vocal &amp; pitch training, harmonic analysis, and live sound design.',
+    studio_title: '🖥️ Live Studio — Full Screen',
+    studio_close: '✕ Close',
+    studio_solo_exit: '✕ Back',
     src_mic: 'Microphone',
     src_synth: 'Synth',
     src_track: 'Music',
@@ -2677,12 +3411,26 @@ const I18N = {
     status_reason_ready: 'Reine Wiedergabe mit stiller Hintergrund-Messung und direktem 1:1 Pfad.',
     canvas_ready: '432 Hz Smart DAC v10 bereit (0% Hintergrundrauschen)',
     mode_section: 'Stimmungs-Modus',
+    raw_title: '🎯 Echter Quell-Eingang (unbearbeitet)',
+    raw_wait: 'Wartet auf Messung',
+    raw_measuring: 'Stille Messung...',
+    raw_measuring_det: 'Prüft still mehrere Stellen über die gesamte Originaldatei...',
+    raw_idle_det: 'Misst automatisch still die gesamte Original-Audiodatei.',
+    raw_silent: 'Still / kein Ton',
+    raw_sure: 'Sicher {t} Hz',
+    raw_likely: 'Wahrscheinlich {t} Hz',
+    raw_doubt: 'Unsicher ({t} Hz)',
+    raw_det: 'Abweichung: 432 Hz ({d432}¢) vs 440 Hz ({d440}¢) • Stimmen: {v432}× 432 / {v440}× 440 ({n} Punkte)',
+    raw_done: 'Messung abgeschlossen.',
+    raw_out_title: '🔊 Ausgang',
+    raw_out_tuned: 'Gestimmt',
+    raw_out_direct: 'Direkt 1:1',
     mode_auto_title: '🤖 Automatisch (Empfohlen)',
     mode_auto_desc: 'Misst still im Hintergrund: 440 Hz wird 432 Hz; 432 Hz, Heilfrequenzen und Sprache bleiben rein 1:1.',
     mode_direct_title: '💎 Immer Direkt 1:1',
     mode_direct_desc: '100% unveränderte Durchgabe ohne Tonhöhenänderung.',
-    mode_convert_title: '🔄 Immer 440 Hz → 432 Hz Umwandeln',
-    mode_convert_desc: 'Senkt 440 Hz Musik exakt im Verhältnis 432/440 (-31,77 Cent) auf 432 Hz.',
+    mode_convert_title: '🔄 Immer exakt auf 432 Hz',
+    mode_convert_desc: 'Misst die echte Quellstimmung und stimmt die Musik exakt auf A4 = 432,0 Hz ab (Faktor 432 / Quell-Hz).',
     play_section: '📂 Musik vom Gerät abspielen',
     pick_files: '🎵 Dateien wählen...',
     add_files: '➕ Zur Liste hinzufügen',
@@ -2715,7 +3463,6 @@ const I18N = {
     btn_pause: '⏸ Pause',
     btn_next: 'Weiter ⏭',
     vol_label: '🔊 Player-Lautstärke (zusätzlich zur Gerätelautstärke)',
-    btn_remeasure: '🔍 Aktuellen Titel neu messen',
     eq_title: '🎚️ 5-Band Equalizer',
     eq_on: 'An',
     eq_off: 'Aus',
@@ -2736,17 +3483,19 @@ const I18N = {
     badge_measure: '🔍 STILLE HINTERGRUND-MESSUNG...',
     badge_direct_eq: '✅ DIREKT 1:1 + 🎚️ 5-BAND EQ • 🛡️ v10.7',
     badge_direct: '✅ DIREKT 1:1 REIN • 🛡️ v10.7',
-    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ 5-BAND EQ • 🛡️ v10.7',
-    badge_convert: '🔄 440 → 432 Hz (-31,77c) • 🛡️ v10.7',
+    badge_convert_eq: '🔄 EXAKT 432,0 Hz ({cents}) + 🎚️ 5-BAND EQ • 🛡️ v10.7',
+    badge_convert: '🔄 EXAKT 432,0 Hz ({cents}) • 🛡️ v10.7',
     st_direct: 'Aktiver Modus: Direkt 1:1 Rein (432 Hz = 432 Hz)',
-    st_convert: 'Aktiver Modus: Abgestimmt auf A4 = 432 Hz (von 440 Hz)',
+    st_convert: 'Aktiver Modus: Exakt auf A4 = 432,0 Hz abgestimmt',
     st_measuring: 'Stille Hintergrund-Messung läuft...',
     rs_measuring: 'Wiedergabe läuft unterbrechungsfrei weiter.',
     rs_manual_direct: 'Manuell auf Direkt 1:1 — unveränderte Wiedergabe.',
-    rs_manual_convert: 'Manuell auf 440 Hz → 432 Hz (-31,77 Cent).',
+    rs_manual_convert: 'Manuell exakt auf 432,0 Hz abgestimmt.',
     rs_auto_wait: 'Automatisch: misst die Datei still, sobald ein Titel gewählt wird.',
-    rs_large: 'Große Datei → Direkt 1:1 ohne Speicherlast (ggf. manuell 440→432 wählen).',
-    rs_silent: 'Stille erkannt → Direkt 1:1 (tippe auf Neu messen, sobald Musik spielt).',
+    rs_large: 'Große Datei → Direkt 1:1 ohne Speicherlast (ggf. manuell 432 Hz wählen).',
+    rs_silent: 'Stille erkannt → sicher auf Direkt 1:1.',
+    rs_exact_432: 'Quelle ~{a4} Hz → Exakt auf 432,0 Hz abgestimmt ({cents})',
+    rs_exact_already_432: 'Quelle ~{a4} Hz → Bereits exakt 432,0 Hz (pures Direkt 1:1)',
     rs_err: 'Hintergrund-Analyse nicht möglich → sicher auf Direkt 1:1.',
     rs_nontonal: 'Keine klare Tonhöhe (z.B. Sprache/Natur) → sicher auf Direkt 1:1',
     rs_nonstd: 'Keine Standard 440/432-Stimmung (Peak {f} Hz) → sicher auf Direkt 1:1',
@@ -2868,6 +3617,19 @@ const I18N = {
     synth_pre_choir: 'Chor / Stimme',
     synth_pre_bowl: 'Klangschale',
     synth_pre_organ: 'Reich / Orgel',
+    hub_title: '🖥️ Live-Ansichten (Vollbild-Studio)',
+    hub_btn_open: '⛶ Vollbild öffnen',
+    hub_s_cym: '🌀 Kymatik',
+    hub_s_spec: '🌈 Spektrogramm',
+    hub_s_stereo: '📡 Stereoskop',
+    hub_s_formant: '🗣️ Formanten',
+    hub_s_harm: '🎼 Obertöne',
+    hub_s_pitch: '🎤 Stimmgerät',
+    hub_s_synth: '🎹 Synthesizer',
+    hub_tip: '💡 <strong>Tipp:</strong> Klicke ein Fenster an, um alle Ansichten gemeinsam auf einer eigenen Vollbild-Seite zu öffnen. Dort hat jede einzelne Ansicht (auch die Synthesizer-Regler) ein eigenes Vollbild-Symbol (⛶) mit vielseitigen Anwendungen wie Kymatik-Projektion, Stimmtraining, Oberton-Analyse und Klanggestaltung.',
+    studio_title: '🖥️ Live-Studio — Vollbild',
+    studio_close: '✕ Schließen',
+    studio_solo_exit: '✕ Zurück',
     src_mic: 'Mikrofon',
     src_synth: 'Synth',
     src_track: 'Musik',
@@ -2900,12 +3662,26 @@ const I18N = {
     status_reason_ready: 'Lecture pure avec analyse silencieuse et chemin matériel direct 1:1.',
     canvas_ready: '432 Hz Smart DAC v10 prêt (0% bruit de fond)',
     mode_section: 'Mode d’Accordage',
+    raw_title: '🎯 Entrée source réelle (brute)',
+    raw_wait: 'En attente',
+    raw_measuring: 'Mesure silencieuse...',
+    raw_measuring_det: 'Analyse silencieusement plusieurs points sur tout le fichier original...',
+    raw_idle_det: 'Mesure automatiquement et silencieusement tout le fichier audio original.',
+    raw_silent: 'Silence / aucun ton',
+    raw_sure: 'Certain {t} Hz',
+    raw_likely: 'Probable {t} Hz',
+    raw_doubt: 'Incertain ({t} Hz)',
+    raw_det: 'Écart : 432 Hz ({d432}¢) vs 440 Hz ({d440}¢) • Votes : {v432}× 432 / {v440}× 440 ({n} points)',
+    raw_done: 'Mesure terminée.',
+    raw_out_title: '🔊 Sortie',
+    raw_out_tuned: 'Accordé',
+    raw_out_direct: 'Direct 1:1',
     mode_auto_title: '🤖 Automatique (Recommandé)',
     mode_auto_desc: 'Analyse en silence : le 440 Hz devient 432 Hz ; le 432 Hz, les fréquences harmoniques et la voix restent 1:1.',
     mode_direct_title: '💎 Toujours Direct 1:1',
     mode_direct_desc: 'Transmission 100% intacte sans modification de hauteur.',
-    mode_convert_title: '🔄 Toujours Convertir 440 Hz → 432 Hz',
-    mode_convert_desc: 'Abaisse la musique 440 Hz exactement selon le rapport 432/440 (-31,77 cents).',
+    mode_convert_title: '🔄 Toujours exact 432 Hz',
+    mode_convert_desc: 'Mesure l’accordage réel de la source et accorde la musique exactement sur La = 432,0 Hz.',
     play_section: '📂 Lire de la Musique depuis votre Appareil',
     pick_files: '🎵 Choisir fichiers...',
     add_files: '➕ Ajouter à la liste',
@@ -2938,7 +3714,6 @@ const I18N = {
     btn_pause: '⏸ Pause',
     btn_next: 'Suiv. ⏭',
     vol_label: '🔊 Volume du lecteur (en plus du volume de l’appareil)',
-    btn_remeasure: '🔍 Réanalyser la piste actuelle',
     eq_title: '🎚️ Égaliseur 5 Bandes',
     eq_on: 'Actif',
     eq_off: 'Coupé',
@@ -2959,17 +3734,19 @@ const I18N = {
     badge_measure: '🔍 ANALYSE SILENCIEUSE...',
     badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ EQ 5 BANDES • 🛡️ v10.7',
     badge_direct: '✅ DIRECT 1:1 PUR • 🛡️ v10.7',
-    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ EQ 5 BANDES • 🛡️ v10.7',
-    badge_convert: '🔄 440 → 432 Hz (-31,77c) • 🛡️ v10.7',
+    badge_convert_eq: '🔄 EXACT 432,0 Hz ({cents}) + 🎚️ EQ 5 BANDES • 🛡️ v10.7',
+    badge_convert: '🔄 EXACT 432,0 Hz ({cents}) • 🛡️ v10.7',
     st_direct: 'Mode actif : Direct 1:1 Pur (432 Hz = 432 Hz)',
-    st_convert: 'Mode actif : Accordé sur La = 432 Hz (depuis 440 Hz)',
+    st_convert: 'Mode actif : Accordé exactement sur La = 432,0 Hz',
     st_measuring: 'Analyse silencieuse en cours...',
     rs_measuring: 'La lecture continue sans aucune interruption.',
     rs_manual_direct: 'Verrouillé sur Direct 1:1 — lecture pure sans altération.',
-    rs_manual_convert: 'Verrouillé sur 440 Hz → 432 Hz (-31,77 cents).',
+    rs_manual_convert: 'Accordé manuellement sur exactement 432,0 Hz.',
     rs_auto_wait: 'Automatique : analyse le fichier en silence dès sa sélection.',
-    rs_large: 'Fichier volumineux → Direct 1:1 (ou choisissez 440→432 manuellement).',
-    rs_silent: 'Passage silencieux → reste sur Direct 1:1 (réanalysez pendant la musique).',
+    rs_large: 'Fichier volumineux → Direct 1:1 (ou choisissez 432 Hz manuellement).',
+    rs_silent: 'Passage silencieux → reste sur Direct 1:1 par sécurité.',
+    rs_exact_432: 'Source ~{a4} Hz → Accordé exactement sur 432,0 Hz ({cents})',
+    rs_exact_already_432: 'Source ~{a4} Hz → Déjà exactement 432,0 Hz (pur Direct 1:1)',
     rs_err: 'Analyse impossible → reste en sécurité sur Direct 1:1.',
     rs_nontonal: 'Pas de hauteur musicale claire (voix/nature) → Direct 1:1',
     rs_nonstd: 'Accordage non standard (pic {f} Hz) → Direct 1:1',
@@ -3091,6 +3868,19 @@ const I18N = {
     synth_pre_choir: 'Chœur / Voix',
     synth_pre_bowl: 'Bol Chantant',
     synth_pre_organ: 'Riche / Orgue',
+    hub_title: '🖥️ Écrans Live (Studio Plein Écran)',
+    hub_btn_open: '⛶ Ouvrir plein écran',
+    hub_s_cym: '🌀 Cymatique',
+    hub_s_spec: '🌈 Spectrogramme',
+    hub_s_stereo: '📡 Stéréoscope',
+    hub_s_formant: '🗣️ Formants',
+    hub_s_harm: '🎼 Harmoniques',
+    hub_s_pitch: '🎤 Accordeur',
+    hub_s_synth: '🎹 Synthétiseur',
+    hub_tip: '💡 <strong>Astuce :</strong> Cliquez sur un écran pour ouvrir tous les écrans ensemble sur une page dédiée en plein écran. Chaque écran (et les curseurs du synthétiseur) y dispose de son propre bouton plein écran (⛶) offrant de multiples applications : projection cymatique, entraînement vocal, analyse harmonique et création sonore.',
+    studio_title: '🖥️ Studio Live — Plein Écran',
+    studio_close: '✕ Fermer',
+    studio_solo_exit: '✕ Retour',
     src_mic: 'Micro',
     src_synth: 'Synth',
     src_track: 'Musique',
@@ -3123,12 +3913,26 @@ const I18N = {
     status_reason_ready: 'Reproducción pura con análisis silencioso y ruta directa 1:1.',
     canvas_ready: '432 Hz Smart DAC v10 listo (0% ruido de fondo)',
     mode_section: 'Modo de Afinación',
+    raw_title: '🎯 Entrada real original (sin procesar)',
+    raw_wait: 'Esperando medición',
+    raw_measuring: 'Midiendo en silencio...',
+    raw_measuring_det: 'Analiza en silencio varios puntos en todo el archivo original...',
+    raw_idle_det: 'Mide automáticamente en silencio todo el archivo de audio original.',
+    raw_silent: 'Silencio / sin tono',
+    raw_sure: 'Seguro {t} Hz',
+    raw_likely: 'Probable {t} Hz',
+    raw_doubt: 'Dudoso ({t} Hz)',
+    raw_det: 'Desviación: 432 Hz ({d432}¢) vs 440 Hz ({d440}¢) • Votos: {v432}× 432 / {v440}× 440 ({n} tramos)',
+    raw_done: 'Medición completada.',
+    raw_out_title: '🔊 Salida',
+    raw_out_tuned: 'Afinado',
+    raw_out_direct: 'Directo 1:1',
     mode_auto_title: '🤖 Automático (Recomendado)',
     mode_auto_desc: 'Analiza en silencio: 440 Hz pasa a 432 Hz; 432 Hz, tonos sanadores y voz permanecen 1:1.',
     mode_direct_title: '💎 Siempre Directo 1:1',
     mode_direct_desc: 'Reproducción 100% sin cambios en la afinación.',
-    mode_convert_title: '🔄 Siempre Convertir 440 Hz → 432 Hz',
-    mode_convert_desc: 'Baja la música en 440 Hz exactamente según el factor 432/440 (-31,77 cents).',
+    mode_convert_title: '🔄 Siempre exacto 432 Hz',
+    mode_convert_desc: 'Mide la afinación real de la fuente y afina la música exactamente a La = 432,0 Hz.',
     play_section: '📂 Reproducir Música desde tu Dispositivo',
     pick_files: '🎵 Elegir archivos...',
     add_files: '➕ Añadir a la lista',
@@ -3161,7 +3965,6 @@ const I18N = {
     btn_pause: '⏸ Pausa',
     btn_next: 'Sig. ⏭',
     vol_label: '🔊 Volumen del reproductor (junto al volumen del dispositivo)',
-    btn_remeasure: '🔍 Volver a analizar pista actual',
     eq_title: '🎚️ Ecualizador de 5 Bandas',
     eq_on: 'Sí',
     eq_off: 'No',
@@ -3182,17 +3985,19 @@ const I18N = {
     badge_measure: '🔍 ANÁLISIS SILENCIOSO...',
     badge_direct_eq: '✅ DIRECTO 1:1 + 🎚️ EQ 5 BANDAS • 🛡️ v10.7',
     badge_direct: '✅ DIRECTO 1:1 PURO • 🛡️ v10.7',
-    badge_convert_eq: '🔄 440 → 432 Hz + 🎚️ EQ 5 BANDAS • 🛡️ v10.7',
-    badge_convert: '🔄 440 → 432 Hz (-31,77c) • 🛡️ v10.7',
+    badge_convert_eq: '🔄 EXACTO 432,0 Hz ({cents}) + 🎚️ EQ 5 BANDAS • 🛡️ v10.7',
+    badge_convert: '🔄 EXACTO 432,0 Hz ({cents}) • 🛡️ v10.7',
     st_direct: 'Modo activo: Directo 1:1 Puro (432 Hz = 432 Hz)',
-    st_convert: 'Modo activo: Afinado a La = 432 Hz (desde 440 Hz)',
+    st_convert: 'Modo activo: Afinado exactamente a La = 432,0 Hz',
     st_measuring: 'Análisis silencioso en curso...',
     rs_measuring: 'El audio sigue sonando sin cortes.',
     rs_manual_direct: 'Bloqueado en Directo 1:1 — reproducción pura sin alteración.',
-    rs_manual_convert: 'Bloqueado en 440 Hz → 432 Hz (-31,77 cents).',
+    rs_manual_convert: 'Afinado manualmente a exactamente 432,0 Hz.',
     rs_auto_wait: 'Automático: analiza el archivo en silencio al elegir una pista.',
-    rs_large: 'Archivo grande → Directo 1:1 sin carga de memoria (o elige 440→432).',
-    rs_silent: 'Silencio detectado → Directo 1:1 (vuelve a analizar cuando suene música).',
+    rs_large: 'Archivo grande → Directo 1:1 sin carga de memoria (o elige 432 Hz).',
+    rs_silent: 'Silencio detectado → seguro en Directo 1:1.',
+    rs_exact_432: 'Fuente ~{a4} Hz → Afinado exactamente a 432,0 Hz ({cents})',
+    rs_exact_already_432: 'Fuente ~{a4} Hz → Ya está en 432,0 Hz exactos (puro Directo 1:1)',
     rs_err: 'No se pudo analizar en segundo plano → seguro en Directo 1:1.',
     rs_nontonal: 'Sin tono musical claro (voz/naturaleza) → Directo 1:1',
     rs_nonstd: 'Afinación no estándar (pico {f} Hz) → Directo 1:1',
@@ -3314,6 +4119,19 @@ const I18N = {
     synth_pre_choir: 'Coro / Voz',
     synth_pre_bowl: 'Cuenco Tibetano',
     synth_pre_organ: 'Rico / Órgano',
+    hub_title: '🖥️ Pantallas en Vivo (Estudio Pantalla Completa)',
+    hub_btn_open: '⛶ Abrir pantalla completa',
+    hub_s_cym: '🌀 Cimática',
+    hub_s_spec: '🌈 Espectrograma',
+    hub_s_stereo: '📡 Estereoscopio',
+    hub_s_formant: '🗣️ Formantes',
+    hub_s_harm: '🎼 Armónicos',
+    hub_s_pitch: '🎤 Afinador',
+    hub_s_synth: '🎹 Sintetizador',
+    hub_tip: '💡 <strong>Consejo:</strong> Haz clic en cualquier pantalla para abrir todas juntas en una página dedicada a pantalla completa. Allí cada pantalla individual (y los deslizadores del sintetizador) tiene su propio botón de pantalla completa (⛶) con múltiples aplicaciones: proyección cimática, entrenamiento vocal, análisis armónico y diseño sonoro.',
+    studio_title: '🖥️ Estudio en Vivo — Pantalla Completa',
+    studio_close: '✕ Cerrar',
+    studio_solo_exit: '✕ Volver',
     src_mic: 'Micrófono',
     src_synth: 'Synth',
     src_track: 'Música',
@@ -3358,8 +4176,23 @@ const EQ_STORAGE_KEY = 'smart_dac_432_eq_v1';
 
 let userMode = 'auto';
 let activeRoute = 'direct';
+let activeRatio = 1.0;
 let measureJobId = 0;
 let appVolumePct = 90;
+
+function computeExact432Ratio(estA4) {
+  if (typeof estA4 === 'number' && isFinite(estA4) && estA4 >= 420.0 && estA4 <= 456.0) {
+    if (Math.abs(estA4 - 432.0) <= 0.12) return 1.0;
+    return 432.0 / estA4;
+  }
+  return RATIO_432;
+}
+
+function formatCentsShift(ratio) {
+  const cents = 1200 * Math.log2(ratio || 1.0);
+  const sign = cents >= 0 ? '+' : '';
+  return `${sign}${cents.toFixed(1)}c`;
+}
 
 let testAudioCtx = null;
 let testOsc = null;
@@ -3420,7 +4253,7 @@ const eqToggleTextEl = document.getElementById('eqToggleText');
 const eqStatusLineEl = document.getElementById('eqStatusLine');
 const eqBodyEl = document.getElementById('eqBody');
 const canvas = document.getElementById('specCanvas');
-const ctx2d = canvas.getContext('2d');
+const ctx2d = canvas ? canvas.getContext('2d') : null;
 let isSeeking = false;
 
 if (IS_STANDALONE_OFFLINE_FILE) {
@@ -3486,6 +4319,7 @@ function applyAppLanguage(lang) {
   if (typeof refreshCymaticsLabels === 'function') refreshCymaticsLabels();
   if (typeof refreshExtraVisualsLabels === 'function') refreshExtraVisualsLabels();
   if (typeof updateRepeatBtnUI === 'function') updateRepeatBtnUI();
+  if (typeof refreshRawInputMeterLang === 'function') refreshRawInputMeterLang();
   updateEqUI();
   updateUI(null, null, false);
 }
@@ -3675,7 +4509,7 @@ const MAX_BROWSER_432_DECODE_FRAMES = 48000 * 60 * 14; // tot ~14 minuten (veili
  * zonder de audiodata te kopieren (0 MB extra geheugen, <1 ms).
  * Daardoor speelt ook 440 -> 432 Hz op Firefox Android gewoon op playbackRate = 1.0 (0% gestotter!).
  */
-async function createPatched432WavUrl(file) {
+async function createPatched432WavUrl(file, ratio = RATIO_432) {
   if (!file) return null;
   const nameLower = (file.name || '').toLowerCase();
   const isWav = nameLower.endsWith('.wav') || file.type === 'audio/wav' || file.type === 'audio/x-wav';
@@ -3704,7 +4538,8 @@ async function createPatched432WavUrl(file) {
     }
     if (fmtDataOffset < 0 || dataOffset < 0 || !sampleRate || !blockAlign) return null;
 
-    const newSr = Math.max(8000, Math.round(sampleRate * RATIO_432));
+    const useRatio = (typeof ratio === 'number' && isFinite(ratio) && ratio > 0.8 && ratio < 1.2) ? ratio : RATIO_432;
+    const newSr = Math.max(8000, Math.round(sampleRate * useRatio));
     const newByteRate = newSr * blockAlign;
     const patchedBytes = new Uint8Array(headerBuf.slice(0, dataOffset));
     const pv = new DataView(patchedBytes.buffer);
@@ -3721,11 +4556,11 @@ async function createPatched432WavUrl(file) {
 /**
  * Knettervrije 1.0x 432 Hz WAV-bouwer voor MP3 / M4A / OGG / FLAC op telefoon & browser:
  * Rendert het bestand eenmalig offline in 32-bit float naar een 100% standaard 44.1 / 48 kHz
- * 16-bit PCM WAV in exact 432 Hz (factor 432/440). Daardoor speelt ook een MP3 op Android/LG V30
+ * 16-bit PCM WAV op exact 432,0 Hz (factor 432 / bron-Hz). Daardoor speelt ook een MP3 op Android/LG V30
  * op playbackRate = 1.0 én op standaard sample-rate — 0% Gecko-geknetter en 0% Android-resampler!
  * Houdt maximaal 1 gedecodeerd nummer tegelijk in RAM.
  */
-async function createDecoded432WavUrl(file) {
+async function createDecoded432WavUrl(file, ratio = RATIO_432) {
   if (!file || !file.size || file.size > MAX_BROWSER_432_DECODE_BYTES) return null;
   const nameLower = (file.name || '').toLowerCase();
   const isWav = nameLower.endsWith('.wav') || file.type === 'audio/wav' || file.type === 'audio/x-wav';
@@ -3736,21 +4571,22 @@ async function createDecoded432WavUrl(file) {
     if (!decoded || !decoded.length || !decoded.sampleRate) return null;
     if (decoded.length > MAX_BROWSER_432_DECODE_FRAMES) return null;
 
+    const useRatio = (typeof ratio === 'number' && isFinite(ratio) && ratio > 0.8 && ratio < 1.2) ? ratio : RATIO_432;
     const numCh = Math.min(2, Math.max(1, decoded.numberOfChannels || 1));
     let outBuf = decoded;
-    let wavSr = Math.max(8000, Math.round(decoded.sampleRate * RATIO_432));
+    let wavSr = Math.max(8000, Math.round(decoded.sampleRate * useRatio));
 
-    // Rendert offline op 432/440 naar standaard 44.1/48 kHz zodat Android AudioFlinger niet hoeft te resamplen
+    // Rendert offline op exacte ratio naar standaard 44.1/48 kHz zodat Android AudioFlinger niet hoeft te resamplen
     const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     if (OfflineCtx) {
       try {
         const targetSr = decoded.sampleRate === 48000 ? 48000 : 44100;
-        const outFrames = Math.ceil((decoded.length / RATIO_432) * (targetSr / decoded.sampleRate));
+        const outFrames = Math.ceil((decoded.length / useRatio) * (targetSr / decoded.sampleRate));
         if (outFrames > 0 && outFrames <= MAX_BROWSER_432_DECODE_FRAMES + 48000 * 30) {
           const offline = new OfflineCtx(numCh, outFrames, targetSr);
           const src = offline.createBufferSource();
           src.buffer = decoded;
-          src.playbackRate.value = RATIO_432;
+          src.playbackRate.value = useRatio;
           src.connect(offline.destination);
           src.start(0);
           const rendered = await offline.startRendering();
@@ -3760,7 +4596,7 @@ async function createDecoded432WavUrl(file) {
           }
         }
       } catch (e) {
-        // Valt veilig terug op header-sample-rate (43298 Hz)
+        // Valt veilig terug op header-sample-rate
       }
     }
 
@@ -3830,11 +4666,14 @@ function releasePreviousDecoded432(keepTrack) {
   }
 }
 
-function applyPlayerRate(route) {
-  const isConvert = route === 'convert';
+let usingPatchedWavRatio = 1.0;
+
+function applyPlayerRate(route, ratio = activeRatio) {
+  const effRatio = (route === 'convert' && typeof ratio === 'number' && isFinite(ratio) && ratio > 0.8 && ratio < 1.2) ? ratio : 1.0;
+  const isConvert = route === 'convert' && Math.abs(effRatio - 1.0) > 1e-4;
   // Als we voor een WAV- of omgezette MP3-track de 432 Hz WAV-bron gebruiken, blijft playbackRate op 1.0 (0% Gecko-geknetter!)
   const useNativeOneX = !isConvert || usingPatchedWavSrc;
-  const targetRate = useNativeOneX ? 1.0 : RATIO_432;
+  const targetRate = useNativeOneX ? 1.0 : effRatio;
   const wantPreserve = useNativeOneX;
   if (player.preservesPitch !== wantPreserve) player.preservesPitch = wantPreserve;
   if ('mozPreservesPitch' in player && player.mozPreservesPitch !== wantPreserve) player.mozPreservesPitch = wantPreserve;
@@ -3843,17 +4682,24 @@ function applyPlayerRate(route) {
   applyEffectiveVolume();
 }
 
-async function ensureTrackSourceForRoute(track, route, preservePlayback) {
+async function ensureTrackSourceForRoute(track, route, preservePlayback, ratio = activeRatio) {
   if (!track) return;
   let wantUrl = track.url;
   let patched = false;
+  const effRatio = (route === 'convert' && typeof ratio === 'number' && isFinite(ratio) && ratio > 0.8 && ratio < 1.2) ? ratio : 1.0;
 
-  if (route === 'convert' && track.file) {
-    if (track.url432Wav === undefined) {
-      let url432 = await createPatched432WavUrl(track.file);
+  if (route === 'convert' && Math.abs(effRatio - 1.0) > 1e-4 && track.file) {
+    const ratioChanged = track.url432Wav && Math.abs((track.url432Ratio || 0) - effRatio) > 1e-5;
+    if (track.url432Wav === undefined || ratioChanged) {
+      if (ratioChanged && track.url432Wav) {
+        try { URL.revokeObjectURL(track.url432Wav); } catch (e) {}
+        track.url432Wav = undefined;
+        track.url432IsDecoded = false;
+      }
+      let url432 = await createPatched432WavUrl(track.file, effRatio);
       let isDecoded = false;
       if (!url432) {
-        url432 = await createDecoded432WavUrl(track.file);
+        url432 = await createDecoded432WavUrl(track.file, effRatio);
         isDecoded = Boolean(url432);
       }
       // Controleer of de gebruiker niet al naar een ander nummer is gegaan tijdens het omzetten
@@ -3869,6 +4715,7 @@ async function ensureTrackSourceForRoute(track, route, preservePlayback) {
       }
       track.url432Wav = url432;
       track.url432IsDecoded = isDecoded;
+      track.url432Ratio = effRatio;
     }
     if (track.url432Wav) {
       wantUrl = track.url432Wav;
@@ -3877,17 +4724,20 @@ async function ensureTrackSourceForRoute(track, route, preservePlayback) {
   }
 
   const oldPatched = usingPatchedWavSrc;
+  const oldPatchedRatio = usingPatchedWavRatio;
   usingPatchedWavSrc = patched;
+  usingPatchedWavRatio = patched ? effRatio : 1.0;
 
   if (player.getAttribute('src') !== wantUrl && player.src !== wantUrl) {
     const wasPlaying = preservePlayback && !player.paused && !player.ended;
     const savedTime = preservePlayback && isFinite(player.currentTime) ? player.currentTime : 0;
     let mappedTime = savedTime;
-    if (savedTime > 0 && oldPatched !== patched) {
-      mappedTime = patched ? savedTime / RATIO_432 : savedTime * RATIO_432;
+    if (savedTime > 0) {
+      const origTime = oldPatched ? (savedTime * oldPatchedRatio) : savedTime;
+      mappedTime = patched ? (origTime / effRatio) : origTime;
     }
     player.src = wantUrl;
-    applyPlayerRate(route);
+    applyPlayerRate(route, effRatio);
     if (mappedTime > 0.05) {
       const restore = () => {
         player.removeEventListener('loadedmetadata', restore);
@@ -3920,7 +4770,8 @@ if (!IS_STANDALONE_OFFLINE_FILE && 'serviceWorker' in navigator && (location.pro
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   navigator.serviceWorker.register('./sw.js').then(() => {
     if (!isStandalone) {
-      document.getElementById('installBanner').style.display = 'block';
+      const ib = document.getElementById('installBanner');
+      if (ib) ib.style.display = 'block';
     }
   }).catch(() => {});
 }
@@ -3935,6 +4786,7 @@ try {
 } catch (e) {}
 
 function clearCanvas(text) {
+  if (!ctx2d || !canvas) return;
   ctx2d.fillStyle = '#070b13';
   ctx2d.fillRect(0, 0, canvas.width, canvas.height);
   if (text) {
@@ -3946,59 +4798,78 @@ function clearCanvas(text) {
 }
 
 function drawSpectrum(avgPower, sampleRate, route) {
-  ctx2d.fillStyle = '#070b13';
-  ctx2d.fillRect(0, 0, canvas.width, canvas.height);
-  if (!avgPower || !sampleRate) return;
-  const binHz = sampleRate / FFT_SIZE;
-  const minBin = Math.max(1, Math.ceil(55.0 / binHz));
-  const maxBin = Math.min(avgPower.length - 2, Math.floor(2000.0 / binHz));
-  let maxPow = 1e-18;
-  for (let b = minBin; b <= maxBin; b++) if (avgPower[b] > maxPow) maxPow = avgPower[b];
-  const maxDb = 10 * Math.log10(maxPow);
-  ctx2d.strokeStyle = route === 'direct' ? '#10b981' : '#3b82f6';
-  ctx2d.lineWidth = 2;
-  ctx2d.beginPath();
-  for (let x = 0; x < canvas.width; x++) {
-    const b = minBin + Math.floor((x / canvas.width) * (maxBin - minBin));
-    const db = 10 * Math.log10(Math.max(1e-18, avgPower[b])) - maxDb;
-    const clamped = Math.max(-70, Math.min(0, db));
-    const y = canvas.height - ((clamped + 70) / 70) * (canvas.height - 10) - 4;
-    if (x === 0) ctx2d.moveTo(x, y);
-    else ctx2d.lineTo(x, y);
+  if (ctx2d && canvas) {
+    ctx2d.fillStyle = '#070b13';
+    ctx2d.fillRect(0, 0, canvas.width, canvas.height);
+    if (avgPower && sampleRate) {
+      const binHz = sampleRate / FFT_SIZE;
+      const minBin = Math.max(1, Math.ceil(55.0 / binHz));
+      const maxBin = Math.min(avgPower.length - 2, Math.floor(2000.0 / binHz));
+      let maxPow = 1e-18;
+      for (let b = minBin; b <= maxBin; b++) if (avgPower[b] > maxPow) maxPow = avgPower[b];
+      const maxDb = 10 * Math.log10(maxPow);
+      ctx2d.strokeStyle = route === 'direct' ? '#10b981' : '#3b82f6';
+      ctx2d.lineWidth = 2;
+      ctx2d.beginPath();
+      for (let x = 0; x < canvas.width; x++) {
+        const b = minBin + Math.floor((x / canvas.width) * (maxBin - minBin));
+        const db = 10 * Math.log10(Math.max(1e-18, avgPower[b])) - maxDb;
+        const clamped = Math.max(-70, Math.min(0, db));
+        const y = canvas.height - ((clamped + 70) / 70) * (canvas.height - 10) - 4;
+        if (x === 0) ctx2d.moveTo(x, y);
+        else ctx2d.lineTo(x, y);
+      }
+      ctx2d.stroke();
+    }
   }
-  ctx2d.stroke();
-  if (typeof onTrackSpectrumReady === 'function') onTrackSpectrumReady(avgPower, sampleRate, route);
+  if (avgPower && sampleRate && typeof onTrackSpectrumReady === 'function') {
+    onTrackSpectrumReady(avgPower, sampleRate, route);
+  }
 }
 
 function updateUI(title, reason, measuring) {
   const badge = document.getElementById('modeBadge');
-  if (measuring) {
-    badge.className = 'badge badge-measure';
-    badge.textContent = T('badge_measure');
-  } else if (activeRoute === 'direct') {
-    badge.className = 'badge badge-direct';
-    badge.textContent = eqEnabled ? T('badge_direct_eq') : T('badge_direct');
-  } else {
-    badge.className = 'badge badge-convert';
-    badge.textContent = eqEnabled ? T('badge_convert_eq') : T('badge_convert');
+  if (badge) {
+    if (measuring) {
+      badge.className = 'badge badge-measure';
+      badge.textContent = T('badge_measure');
+    } else if (activeRoute === 'direct') {
+      badge.className = 'badge badge-direct';
+      badge.textContent = eqEnabled ? T('badge_direct_eq') : T('badge_direct');
+    } else {
+      badge.className = 'badge badge-convert';
+      const cents = formatCentsShift(activeRatio);
+      badge.textContent = eqEnabled ? T('badge_convert_eq', { cents }) : T('badge_convert', { cents });
+    }
   }
-  if (title) document.getElementById('statusTitle').textContent = title;
-  if (reason) document.getElementById('statusReason').textContent = reason;
+  const stTitle = document.getElementById('statusTitle');
+  if (title && stTitle) stTitle.textContent = title;
+  const stReason = document.getElementById('statusReason');
+  if (reason && stReason) stReason.textContent = reason;
 }
 
-async function applyRoute(route, reasonText, preservePlayback = true) {
+async function applyRoute(route, reasonText, preservePlayback = true, ratioOverride = null) {
   activeRoute = route;
+  if (route === 'direct') {
+    activeRatio = 1.0;
+  } else if (typeof ratioOverride === 'number' && isFinite(ratioOverride) && ratioOverride > 0.8 && ratioOverride < 1.2) {
+    activeRatio = ratioOverride;
+  } else {
+    activeRatio = RATIO_432;
+  }
   if (currentTrackIndex >= 0 && playlist[currentTrackIndex]) {
-    await ensureTrackSourceForRoute(playlist[currentTrackIndex], route, preservePlayback);
+    await ensureTrackSourceForRoute(playlist[currentTrackIndex], route, preservePlayback, activeRatio);
   } else {
     usingPatchedWavSrc = false;
-    applyPlayerRate(route);
+    usingPatchedWavRatio = 1.0;
+    applyPlayerRate(route, activeRatio);
   }
   if (testOsc && testOsc._baseFreq && testAudioCtx) {
-    const targetFreq = route === 'convert' ? testOsc._baseFreq * RATIO_432 : testOsc._baseFreq;
+    const targetFreq = route === 'convert' ? testOsc._baseFreq * activeRatio : testOsc._baseFreq;
     testOsc.frequency.setValueAtTime(targetFreq, testAudioCtx.currentTime);
   }
   updateUI(route === 'direct' ? T('st_direct') : T('st_convert'), reasonText, false);
+  if (typeof refreshRawInputMeterLang === 'function') refreshRawInputMeterLang();
   updateMediaPositionState();
 }
 
@@ -4009,18 +4880,24 @@ function setUserMode(mode) {
   try { localStorage.setItem('smart_dac_432_mode', mode); } catch (e) {}
   cancelMeasurement();
   if (mode === 'direct') {
-    applyRoute('direct', T('rs_manual_direct'));
-  } else if (mode === 'convert') {
-    applyRoute('convert', T('rs_manual_convert'));
+    applyRoute('direct', T('rs_manual_direct'), true, 1.0);
   } else {
     if (testOsc && testOsc._baseFreq) {
-      const is432 = Math.abs(testOsc._baseFreq - 432) < Math.abs(testOsc._baseFreq - 440);
-      const out = is432 ? testOsc._baseFreq : testOsc._baseFreq * RATIO_432;
-      applyRoute(is432 ? 'direct' : 'convert', T(is432 ? 'rs_test_dir' : 'rs_test_conv', { f: testOsc._baseFreq, out: out.toFixed(1) }));
+      const exactRatio = computeExact432Ratio(testOsc._baseFreq);
+      const isDirect = Math.abs(exactRatio - 1.0) <= 1e-4;
+      const out = testOsc._baseFreq * exactRatio;
+      applyRoute(
+        isDirect ? 'direct' : 'convert',
+        T(isDirect ? 'rs_test_dir' : 'rs_test_conv', { f: testOsc._baseFreq, out: out.toFixed(1) }),
+        true,
+        exactRatio
+      );
     } else if (currentTrackIndex >= 0 && playlist[currentTrackIndex]) {
-      measureTrackInBackground(playlist[currentTrackIndex], false);
+      measureTrackInBackground(playlist[currentTrackIndex], false, true);
+    } else if (mode === 'convert') {
+      applyRoute('convert', T('rs_manual_convert'), true, RATIO_432);
     } else {
-      applyRoute('direct', T('rs_auto_wait'));
+      applyRoute('direct', T('rs_auto_wait'), true, 1.0);
     }
   }
 }
@@ -4100,23 +4977,15 @@ async function readWavSamplesFromFile(file, targetTimeSec) {
   if (totalFrames < FFT_SIZE) return null;
 
   const durationSec = totalFrames / sampleRate;
-  // Supersnelle, vederlichte WAV-meting: lees alleen 8 kleine gerichte hapjes van exact 16.384 samples (~512 KB totaal i.p.v. 10 MB!)
-  const numSlices = 8;
+  // Brede, stille en vederlichte WAV-meting over het hele nummer (geen 4 lokale hapjes die per seconde omslaan!)
+  const numSlices = targetTimeSec === 'deep' ? 18 : 12;
   const sliceFrames = FFT_SIZE;
   const startFrames = [];
-  if (typeof targetTimeSec === 'number' && targetTimeSec > 0 && targetTimeSec < durationSec - 0.5) {
-    const base = Math.max(0, Math.min(totalFrames - sliceFrames, Math.floor(targetTimeSec * sampleRate)));
-    for (let k = 0; k < 4; k++) {
-      const f = Math.min(totalFrames - sliceFrames, base + k * Math.floor(sampleRate * 1.2));
-      if (!startFrames.length || f > startFrames[startFrames.length - 1]) startFrames.push(f);
-    }
-  } else {
-    const minF = Math.min(totalFrames - sliceFrames, Math.floor(Math.min(1.5, durationSec * 0.05) * sampleRate));
-    const maxF = Math.max(minF, Math.min(totalFrames - sliceFrames, Math.floor(Math.min(durationSec * 0.65, 90) * sampleRate)));
-    for (let k = 0; k < numSlices; k++) {
-      const f = minF + Math.floor(((maxF - minF) * k) / Math.max(1, numSlices - 1));
-      if (!startFrames.length || f >= startFrames[startFrames.length - 1] + sliceFrames) startFrames.push(f);
-    }
+  const minF = Math.min(totalFrames - sliceFrames, Math.floor(Math.min(2.0, durationSec * 0.05) * sampleRate));
+  const maxF = Math.max(minF, Math.min(totalFrames - sliceFrames, Math.floor(Math.min(durationSec * 0.88, 210) * sampleRate)));
+  for (let k = 0; k < numSlices; k++) {
+    const f = minF + Math.floor(((maxF - minF) * k) / Math.max(1, numSlices - 1));
+    if (!startFrames.length || f >= startFrames[startFrames.length - 1] + sliceFrames) startFrames.push(f);
   }
 
   const chunks = [];
@@ -4197,55 +5066,51 @@ function audioBufferToMonoSlice(audioBuffer, offsetSec, maxSec) {
   return { samples: out, sampleRate: sr };
 }
 
-async function extractSamplesForAnalysis(file, preferCurrentTime) {
+async function extractSamplesForAnalysis(file, deepScan) {
   if (!file) return null;
   const nameLower = (file.name || '').toLowerCase();
   const isWav = nameLower.endsWith('.wav') || file.type === 'audio/wav' || file.type === 'audio/x-wav';
   const isMp3 = nameLower.endsWith('.mp3') || file.type === 'audio/mpeg';
-  const curTime = preferCurrentTime && isFinite(player.currentTime) ? player.currentTime : 0;
 
   if (isWav) {
-    try { const w = await readWavSamplesFromFile(file, preferCurrentTime ? curTime : null); if (w) return w; } catch (e) {}
+    try { const w = await readWavSamplesFromFile(file, deepScan ? 'deep' : null); if (w) return w; } catch (e) {}
   }
-  // Lichtgewicht maar meervoudige MP3-meting (~650 KB start + ~450 KB dieper in het nummer)
+  // Brede, stabiele MP3-meting verspreid over het hele nummer (begin + midden + verderop -> rotsvaste uitslag!)
   if (isMp3 && file.size > 1.2 * 1024 * 1024) {
-    const sliceBytes = 500 * 1024;
-    if (preferCurrentTime && isFinite(player.duration) && player.duration > 5 && curTime > 10) {
-      try {
-        const estOffset = Math.max(0, Math.min(file.size - sliceBytes, Math.floor((curTime / player.duration) * file.size)));
-        const raw = await file.slice(estOffset, estOffset + sliceBytes).arrayBuffer();
-        const syncPos = findMp3FrameSync(new Uint8Array(raw));
-        const decoded = await decodeAudioSilently(syncPos > 0 ? raw.slice(syncPos) : raw);
-        return audioBufferToMonoSlice(decoded, 0, 20);
-      } catch (e) {}
-    }
+    const sliceBytes = deepScan ? 520 * 1024 : 420 * 1024;
     try {
       const startLen = Math.min(file.size, 650 * 1024);
       const rawStart = await file.slice(0, startLen).arrayBuffer();
       const dec1 = await decodeAudioSilently(rawStart);
-      const part1 = audioBufferToMonoSlice(dec1, 0, 35);
+      const parts = [audioBufferToMonoSlice(dec1, 0, 30)];
 
-      if (file.size > 3.5 * 1024 * 1024) {
+      const fractions = file.size > 3.0 * 1024 * 1024 ? [0.32, 0.64] : [0.45];
+      for (const frac of fractions) {
+        const off = Math.max(startLen, Math.min(file.size - sliceBytes, Math.floor(file.size * frac)));
+        if (off + 32768 >= file.size) continue;
         try {
-          const midOffset = Math.max(startLen, Math.min(file.size - sliceBytes, Math.floor(file.size * 0.22)));
-          const rawMid = await file.slice(midOffset, midOffset + sliceBytes).arrayBuffer();
+          const rawMid = await file.slice(off, off + sliceBytes).arrayBuffer();
           const syncPos = findMp3FrameSync(new Uint8Array(rawMid));
-          const dec2 = await decodeAudioSilently(syncPos > 0 ? rawMid.slice(syncPos) : rawMid);
-          const part2 = audioBufferToMonoSlice(dec2, 0, 20);
-          if (part2.sampleRate === part1.sampleRate && part2.samples.length >= FFT_SIZE) {
-            const combined = new Float32Array(part1.samples.length + part2.samples.length);
-            combined.set(part1.samples, 0);
-            combined.set(part2.samples, part1.samples.length);
-            return { samples: combined, sampleRate: part1.sampleRate };
+          const decM = await decodeAudioSilently(syncPos > 0 ? rawMid.slice(syncPos) : rawMid);
+          const partM = audioBufferToMonoSlice(decM, 0, 22);
+          if (partM.sampleRate === parts[0].sampleRate && partM.samples.length >= FFT_SIZE) {
+            parts.push(partM);
           }
         } catch (e) {}
       }
-      return part1;
+
+      if (parts.length === 1) return parts[0];
+      const totalLen = parts.reduce((acc, p) => acc + p.samples.length, 0);
+      const combined = new Float32Array(totalLen);
+      let writeAt = 0;
+      for (const p of parts) { combined.set(p.samples, writeAt); writeAt += p.samples.length; }
+      return { samples: combined, sampleRate: parts[0].sampleRate };
     } catch (e) {}
   }
   if (file.size > 25 * 1024 * 1024) return { tooLarge: true };
   const decoded = await decodeAudioSilently(await file.arrayBuffer());
-  return audioBufferToMonoSlice(decoded, preferCurrentTime && curTime > 0 ? curTime : 0, 45);
+  // Gebruik tot 90 seconden uit het originele bestand voor een stabiele meting over het hele nummer
+  return audioBufferToMonoSlice(decoded, 0, Math.min(90, decoded.duration || 90));
 }
 
 function scoreSpectrumPower(powerArr, binHz, minBin, maxBin) {
@@ -4271,22 +5136,29 @@ function scoreSpectrumPower(powerArr, binHz, minBin, maxBin) {
   if (!peaks.length) return null;
   peaks.sort((a, b) => b.power - a.power);
   const topPeaks = peaks.slice(0, 12);
-  let sumW = 0, dev440 = 0, dev432 = 0;
+  let sumW = 0, dev440 = 0, dev432 = 0, a4Sum = 0, a4Weight = 0;
   for (const pk of topPeaks) {
     const w = pk.power; sumW += w;
     const m440 = 69 + 12 * Math.log2(pk.freq / 440.0);
     const m432 = 69 + 12 * Math.log2(pk.freq / 432.0);
     dev440 += Math.abs(m440 - Math.round(m440)) * 100 * w;
     dev432 += Math.abs(m432 - Math.round(m432)) * 100 * w;
+    const midiNear = Math.round(69 + 12 * Math.log2(pk.freq / 436.0));
+    const estA4 = pk.freq * Math.pow(2, (69 - midiNear) / 12);
+    if (estA4 >= 424.0 && estA4 <= 448.5) {
+      a4Sum += estA4 * w;
+      a4Weight += w;
+    }
   }
   dev440 /= sumW; dev432 /= sumW;
-  return { domFreq: topPeaks[0].freq, domRatio: topPeaks[0].power / sumW, dev440, dev432, tonality: maxPow / Math.max(1e-18, meanPow) };
+  const estA4 = a4Weight > 0 ? (a4Sum / a4Weight) : null;
+  return { domFreq: topPeaks[0].freq, domRatio: topPeaks[0].power / sumW, dev440, dev432, estA4, tonality: maxPow / Math.max(1e-18, meanPow) };
 }
 
 async function analyzePcmSamples(samples, sampleRate, jobId) {
   if (!samples || samples.length < FFT_SIZE) return { silent: true, avgPower: null };
-  // Verdeel over tot 24 posities en kies tot 10 krachtige frames (met korte ademruimte na elke FFT -> 0% gestotter!)
-  const hop = Math.max(FFT_SIZE >> 1, Math.floor((samples.length - FFT_SIZE) / 24));
+  // Verdeel over tot 36 posities en kies tot 16 krachtige frames (stil op de achtergrond, rotsvast!)
+  const hop = Math.max(FFT_SIZE >> 1, Math.floor((samples.length - FFT_SIZE) / 36));
   const candidates = [];
   for (let pos = 0; pos + FFT_SIZE <= samples.length; pos += hop) {
     let sumSq = 0;
@@ -4296,17 +5168,18 @@ async function analyzePcmSamples(samples, sampleRate, jobId) {
   }
   if (candidates.length === 0) return { silent: true, avgPower: null };
 
+  const targetFrames = 16;
   let chosen;
-  if (candidates.length <= 10) {
+  if (candidates.length <= targetFrames) {
     chosen = candidates;
   } else {
     const sortedRms = candidates.map((c) => c.rms).sort((a, b) => a - b);
-    const minKeep = Math.max(0.009, sortedRms[Math.floor(sortedRms.length * 0.5)] * 0.35);
+    const minKeep = Math.max(0.009, sortedRms[Math.floor(sortedRms.length * 0.45)] * 0.35);
     const strong = candidates.filter((c) => c.rms >= minKeep);
-    const pool = strong.length >= 4 ? strong : candidates;
+    const pool = strong.length >= 6 ? strong : candidates;
     chosen = [];
-    for (let k = 0; k < 10; k++) {
-      const idx = Math.min(pool.length - 1, Math.floor((k * (pool.length - 1)) / 9));
+    for (let k = 0; k < targetFrames; k++) {
+      const idx = Math.min(pool.length - 1, Math.floor((k * (pool.length - 1)) / (targetFrames - 1)));
       if (!chosen.length || chosen[chosen.length - 1] !== pool[idx]) chosen.push(pool[idx]);
     }
   }
@@ -4320,6 +5193,7 @@ async function analyzePcmSamples(samples, sampleRate, jobId) {
   const framePower = new Float64Array(halfN);
   const re = new Float32Array(FFT_SIZE), im = new Float32Array(FFT_SIZE);
   let votes432 = 0, votes440 = 0;
+  const frameA4s = [];
 
   for (const frame of chosen) {
     if (typeof jobId === 'number' && jobId !== measureJobId) return null;
@@ -4334,6 +5208,7 @@ async function analyzePcmSamples(samples, sampleRate, jobId) {
     if (fScore && Math.min(fScore.dev432, fScore.dev440) <= 20.0) {
       if (fScore.dev432 + 2.5 < fScore.dev440) votes432++;
       else if (fScore.dev440 + 2.5 < fScore.dev432) votes440++;
+      if (typeof fScore.estA4 === 'number') frameA4s.push(fScore.estA4);
     }
     // Geef de telefoon-processor kort ademruimte tussen elke FFT
     await new Promise((r) => setTimeout(r, 0));
@@ -4344,87 +5219,266 @@ async function analyzePcmSamples(samples, sampleRate, jobId) {
     let maxPow = 0;
     for (let b = minBin; b <= maxBin; b++) if (avgPower[b] > maxPow) maxPow = avgPower[b];
     if (maxPow <= 1e-12) return { silent: true, avgPower };
-    return { silent: false, tuning: '432', avgPower, reason: T('rs_nontonal') };
+    return { silent: false, tuning: '432', avgPower, reason: T('rs_nontonal'), framesUsed: chosen.length, votes432, votes440, confidence: 'low', estA4: null };
+  }
+
+  // Gebruik mediaan van frame-A4 schattingen (ongevoelig voor losse uitschieters/vibrato!)
+  let estA4 = scored.estA4;
+  if (frameA4s.length >= 3) {
+    frameA4s.sort((a, b) => a - b);
+    const mid = Math.floor(frameA4s.length / 2);
+    estA4 = frameA4s.length % 2 === 1 ? frameA4s[mid] : (frameA4s[mid - 1] + frameA4s[mid]) * 0.5;
   }
 
   const { domFreq, domRatio, dev440, dev432 } = scored;
   const fStr = domFreq.toFixed(1);
-  if (domRatio > 0.65) {
-    if (Math.abs(domFreq - 432.0) < 2.5 || dev432 < 8.5) return { silent: false, tuning: '432', avgPower, reason: T('rs_pure432', { f: fStr }) };
-    if (Math.abs(domFreq - 440.0) < 2.5 || dev440 < 8.5) return { silent: false, tuning: '440', avgPower, reason: T('rs_pure440', { f: fStr }) };
-  }
-  if (Math.min(dev432, dev440) > 22.0) return { silent: false, tuning: '432', avgPower, reason: T('rs_nonstd', { f: fStr }) };
-
+  const diffCents = Math.abs(dev432 - dev440);
   const totalVotes = votes432 + votes440;
+  const majorityRatio = totalVotes > 0 ? Math.max(votes432, votes440) / totalVotes : 0;
+
+  let confidence = 'low';
+  if ((domRatio > 0.65 && Math.min(dev432, dev440) < 8.5) || (diffCents >= 8.0 && (totalVotes === 0 || majorityRatio >= 0.7))) {
+    confidence = 'high';
+  } else if (diffCents >= 3.5 || (totalVotes >= 4 && majorityRatio >= 0.65)) {
+    confidence = 'medium';
+  }
+
+  const meta = {
+    avgPower,
+    domFreq,
+    dev432,
+    dev440,
+    estA4,
+    votes432,
+    votes440,
+    framesUsed: chosen.length,
+    confidence
+  };
+
+  if (domRatio > 0.65) {
+    if (Math.abs(domFreq - 432.0) < 2.5 || dev432 < 8.5) return { silent: false, tuning: '432', reason: T('rs_pure432', { f: fStr }), ...meta };
+    if (Math.abs(domFreq - 440.0) < 2.5 || dev440 < 8.5) return { silent: false, tuning: '440', reason: T('rs_pure440', { f: fStr }), ...meta };
+  }
+  if (Math.min(dev432, dev440) > 22.0) return { silent: false, tuning: '432', reason: T('rs_nonstd', { f: fStr }), ...meta, confidence: 'low' };
+
   if (dev432 + 2.0 < dev440) {
-    return { silent: false, tuning: '432', avgPower, reason: T('rs_mus432', { f: fStr }) };
+    return { silent: false, tuning: '432', reason: T('rs_mus432', { f: fStr }), ...meta };
   }
   if (dev440 + 2.5 < dev432) {
-    // Extra controle via meerderheidsstemming over alle meetpunten: voorkom onterecht schakelen als latere delen 432 Hz zijn
     if (totalVotes >= 4 && votes432 > votes440) {
-      return { silent: false, tuning: '432', avgPower, reason: T('rs_mus432', { f: fStr }) };
+      return { silent: false, tuning: '432', reason: T('rs_mus432', { f: fStr }), ...meta, confidence: 'low' };
     }
-    return { silent: false, tuning: '440', avgPower, reason: T('rs_mus440', { f: fStr }) };
+    return { silent: false, tuning: '440', reason: T('rs_mus440', { f: fStr }), ...meta };
   }
   if (totalVotes >= 4 && votes432 >= votes440 + 2) {
-    return { silent: false, tuning: '432', avgPower, reason: T('rs_mus432', { f: fStr }) };
+    return { silent: false, tuning: '432', reason: T('rs_mus432', { f: fStr }), ...meta };
   }
   if (totalVotes >= 4 && votes440 >= votes432 + 2) {
-    return { silent: false, tuning: '440', avgPower, reason: T('rs_mus440', { f: fStr }) };
+    return { silent: false, tuning: '440', reason: T('rs_mus440', { f: fStr }), ...meta };
   }
-  return { silent: false, tuning: '432', avgPower, reason: T('rs_unclear', { f: fStr }) };
+  return { silent: false, tuning: '432', reason: T('rs_unclear', { f: fStr }), ...meta, confidence: 'low' };
 }
 
-async function measureTrackInBackground(track, preferCurrentTime, preservePlayback = true) {
-  if (!track || userMode !== 'auto') return false;
-  if (!preferCurrentTime && track.measuredResult) {
+let lastRawMeterRes = null;
+let lastRawMeterState = 'idle';
+
+function refreshRawInputMeterLang() {
+  updateRawInputMeter(lastRawMeterRes, lastRawMeterState);
+}
+
+function updateRawInputMeter(res, state = 'idle') {
+  lastRawMeterRes = res;
+  lastRawMeterState = state;
+  const hzEl = document.getElementById('rawInputHz');
+  const badgeEl = document.getElementById('rawInputBadge');
+  const dotEl = document.getElementById('rawInputDot');
+  const outHzEl = document.getElementById('rawOutputHz');
+  const outBadgeEl = document.getElementById('rawOutputBadge');
+  const outDotEl = document.getElementById('rawOutputDot');
+  const detEl = document.getElementById('rawInputDetails');
+  if (!hzEl || !badgeEl || !dotEl || !detEl) return;
+
+  hzEl.classList.remove('is-432', 'is-440', 'is-uncertain');
+  badgeEl.classList.remove('is-432', 'is-440', 'is-uncertain');
+  dotEl.classList.remove('active', 'is-432', 'is-440', 'is-uncertain');
+  if (outHzEl) outHzEl.classList.remove('is-432', 'is-440', 'is-uncertain');
+  if (outBadgeEl) outBadgeEl.classList.remove('is-432', 'is-440', 'is-uncertain');
+  if (outDotEl) outDotEl.classList.remove('active', 'is-432', 'is-440', 'is-uncertain');
+
+  if (state === 'measuring') {
+    hzEl.textContent = '... Hz';
+    badgeEl.textContent = T('raw_measuring');
+    dotEl.style.left = '50%';
+    if (outHzEl) outHzEl.textContent = '... Hz';
+    if (outBadgeEl) outBadgeEl.textContent = T('raw_measuring');
+    if (outDotEl) outDotEl.style.left = '50%';
+    detEl.textContent = T('raw_measuring_det');
+    return;
+  }
+
+  if (!res || res.silent) {
+    hzEl.textContent = '— Hz';
+    badgeEl.textContent = res && res.silent ? T('raw_silent') : T('raw_wait');
+    dotEl.style.left = '50%';
+    if (outHzEl) outHzEl.textContent = '— Hz';
+    if (outBadgeEl) outBadgeEl.textContent = res && res.silent ? T('raw_silent') : T('raw_wait');
+    if (outDotEl) outDotEl.style.left = '50%';
+    detEl.textContent = T('raw_idle_det');
+    return;
+  }
+
+  const a4 = typeof res.estA4 === 'number' ? res.estA4 : (res.tuning === '440' ? 440.0 : 432.0);
+  const pct = Math.max(2, Math.min(98, ((a4 - 432.0) / 8.0) * 100));
+  const isUncertain = res.confidence === 'low';
+  const cls = isUncertain ? 'is-uncertain' : (res.tuning === '440' ? 'is-440' : 'is-432');
+
+  hzEl.textContent = `~${a4.toFixed(1)} Hz`;
+  hzEl.classList.add(cls);
+  dotEl.style.left = `${pct.toFixed(1)}%`;
+  dotEl.classList.add('active', cls);
+
+  if (isUncertain) {
+    badgeEl.textContent = T('raw_doubt', { t: res.tuning });
+  } else if (res.confidence === 'high') {
+    badgeEl.textContent = T('raw_sure', { t: res.tuning });
+  } else {
+    badgeEl.textContent = T('raw_likely', { t: res.tuning });
+  }
+  badgeEl.classList.add(cls);
+
+  // Output balkje: berekent de echte uitgangsfrequentie op basis van activeRatio (altijd exact 432,0 Hz behalve in Direct 1:1)
+  if (outHzEl && outBadgeEl && outDotEl) {
+    const outA4 = activeRoute === 'convert' ? (a4 * activeRatio) : a4;
+    const outPct = Math.max(2, Math.min(98, ((outA4 - 432.0) / 8.0) * 100));
+    const isExact432 = Math.abs(outA4 - 432.0) <= 0.15;
+    const outCls = Math.abs(outA4 - 432.0) <= 2.2
+      ? 'is-432'
+      : (Math.abs(outA4 - 440.0) <= 2.2 ? 'is-440' : 'is-uncertain');
+    outHzEl.textContent = isExact432 ? '432.0 Hz' : `~${outA4.toFixed(1)} Hz`;
+    outHzEl.classList.add(outCls);
+    outDotEl.style.left = `${outPct.toFixed(1)}%`;
+    outDotEl.classList.add('active', outCls);
+    outBadgeEl.textContent = activeRoute === 'convert' ? T('raw_out_tuned') : T('raw_out_direct');
+    outBadgeEl.classList.add(outCls);
+  }
+
+  if (typeof res.dev432 === 'number' && typeof res.dev440 === 'number') {
+    const v432 = res.votes432 || 0;
+    const v440 = res.votes440 || 0;
+    const nFrames = res.framesUsed || (v432 + v440);
+    detEl.textContent = T('raw_det', {
+      d432: res.dev432.toFixed(1),
+      d440: res.dev440.toFixed(1),
+      v432,
+      v440,
+      n: nFrames
+    });
+  } else {
+    detEl.textContent = res.reason || T('raw_done');
+  }
+}
+
+async function measureRawInputDisplayOnly(track) {
+  if (!track || !track.file) return;
+  if (track.measuredResult) {
+    updateRawInputMeter(track.measuredResult, 'done');
+    return;
+  }
+  const jobId = ++measureJobId;
+  updateRawInputMeter(null, 'measuring');
+  try {
+    const extracted = await extractSamplesForAnalysis(track.file, false);
+    if (jobId !== measureJobId) return;
+    if (!extracted || extracted.tooLarge) {
+      updateRawInputMeter(null, 'idle');
+      return;
+    }
+    const res = await analyzePcmSamples(extracted.samples, extracted.sampleRate, jobId);
+    if (!res || jobId !== measureJobId) return;
+    res.sampleRate = extracted.sampleRate;
+    track.measuredResult = res;
+    updateRawInputMeter(res, 'done');
+  } catch (e) {
+    if (jobId === measureJobId) updateRawInputMeter(null, 'idle');
+  }
+}
+
+function resolveExact432FromResult(res) {
+  if (res && typeof res.estA4 === 'number' && isFinite(res.estA4)) {
+    const exactRatio = computeExact432Ratio(res.estA4);
+    if (Math.abs(exactRatio - 1.0) <= 1e-4) {
+      return { route: 'direct', ratio: 1.0, reason: T('rs_exact_already_432', { a4: res.estA4.toFixed(1) }) };
+    }
+    return {
+      route: 'convert',
+      ratio: exactRatio,
+      reason: T('rs_exact_432', { a4: res.estA4.toFixed(1), cents: formatCentsShift(exactRatio) })
+    };
+  }
+  if (userMode === 'convert') {
+    return { route: 'convert', ratio: RATIO_432, reason: T('rs_manual_convert') };
+  }
+  return { route: 'direct', ratio: 1.0, reason: (res && res.reason) || T('rs_nontonal') };
+}
+
+async function measureTrackInBackground(track, deepScan = false, preservePlayback = true) {
+  if (!track || userMode === 'direct') return false;
+  if (!deepScan && track.measuredResult) {
     const cached = track.measuredResult;
-    const route = cached.tuning === '440' ? 'convert' : 'direct';
-    await applyRoute(route, cached.reason, preservePlayback);
-    if (cached.avgPower && cached.sampleRate) drawSpectrum(cached.avgPower, cached.sampleRate, route);
+    const plan = resolveExact432FromResult(cached);
+    await applyRoute(plan.route, plan.reason, preservePlayback, plan.ratio);
+    updateRawInputMeter(cached, 'done');
+    if (cached.avgPower && cached.sampleRate) drawSpectrum(cached.avgPower, cached.sampleRate, plan.route);
     return true;
   }
   const jobId = ++measureJobId;
   updateUI(T('st_measuring'), T('rs_measuring'), true);
+  updateRawInputMeter(null, 'measuring');
   try {
-    const extracted = await extractSamplesForAnalysis(track.file, preferCurrentTime);
-    if (jobId !== measureJobId || userMode !== 'auto') return false;
+    const extracted = await extractSamplesForAnalysis(track.file, deepScan);
+    if (jobId !== measureJobId || userMode === 'direct') return false;
     if (!extracted || extracted.tooLarge) {
-      await applyRoute('direct', T('rs_large'), preservePlayback);
-      clearCanvas('Direct 1:1');
+      if (userMode === 'convert') {
+        await applyRoute('convert', T('rs_manual_convert'), preservePlayback, RATIO_432);
+        clearCanvas('Exact 432 Hz');
+      } else {
+        await applyRoute('direct', T('rs_large'), preservePlayback, 1.0);
+        clearCanvas('Direct 1:1');
+      }
+      updateRawInputMeter(null, 'idle');
       return true;
     }
     const res = await analyzePcmSamples(extracted.samples, extracted.sampleRate, jobId);
-    if (!res || jobId !== measureJobId || userMode !== 'auto') return false;
+    if (!res || jobId !== measureJobId || userMode === 'direct') return false;
     if (res.silent) {
-      await applyRoute('direct', T('rs_silent'), preservePlayback);
-      clearCanvas('Direct 1:1');
+      if (userMode === 'convert') {
+        await applyRoute('convert', T('rs_manual_convert'), preservePlayback, RATIO_432);
+        clearCanvas('Exact 432 Hz');
+      } else {
+        await applyRoute('direct', T('rs_silent'), preservePlayback, 1.0);
+        clearCanvas('Direct 1:1');
+      }
+      updateRawInputMeter(res, 'done');
       return true;
     }
     res.sampleRate = extracted.sampleRate;
     track.measuredResult = res;
-    const route = res.tuning === '440' ? 'convert' : 'direct';
-    await applyRoute(route, res.reason, preservePlayback);
-    drawSpectrum(res.avgPower, extracted.sampleRate, route);
+    const plan = resolveExact432FromResult(res);
+    await applyRoute(plan.route, plan.reason, preservePlayback, plan.ratio);
+    updateRawInputMeter(res, 'done');
+    drawSpectrum(res.avgPower, extracted.sampleRate, plan.route);
     return true;
   } catch (err) {
-    if (jobId !== measureJobId || userMode !== 'auto') return false;
-    await applyRoute('direct', T('rs_err'), preservePlayback);
-    clearCanvas('Direct 1:1');
+    if (jobId !== measureJobId || userMode === 'direct') return false;
+    if (userMode === 'convert') {
+      await applyRoute('convert', T('rs_manual_convert'), preservePlayback, RATIO_432);
+      clearCanvas('Exact 432 Hz');
+    } else {
+      await applyRoute('direct', T('rs_err'), preservePlayback, 1.0);
+      clearCanvas('Direct 1:1');
+    }
+    updateRawInputMeter(null, 'idle');
     return true;
-  }
-}
-
-function remeasureCurrent() {
-  if (userMode !== 'auto') {
-    const autoRadio = document.querySelector('input[name="dacmode"][value="auto"]');
-    if (autoRadio) autoRadio.checked = true;
-    userMode = 'auto';
-    try { localStorage.setItem('smart_dac_432_mode', 'auto'); } catch (e) {}
-  }
-  if (currentTrackIndex >= 0 && playlist[currentTrackIndex]) {
-    playlist[currentTrackIndex].measuredResult = null;
-    measureTrackInBackground(playlist[currentTrackIndex], true);
   }
 }
 
@@ -5095,14 +6149,12 @@ async function loadTrack(index, autoPlay) {
     if (currentTrackIndex !== index) return;
   }
 
-  if (userMode === 'convert') {
-    await applyRoute('convert', T('rs_manual_convert'), false);
-    clearCanvas('440 Hz → 432 Hz');
-  } else if (userMode === 'direct') {
-    await applyRoute('direct', T('rs_manual_direct'), false);
+  if (userMode === 'direct') {
+    await applyRoute('direct', T('rs_manual_direct'), false, 1.0);
     clearCanvas('Direct 1:1');
+    measureRawInputDisplayOnly(track);
   } else {
-    // Meet eerst stil in ~0,15s VOORDAT het afspelen start: 0% gestotter tijdens muziek en direct op de juiste stemming!
+    // Meet eerst stil in ~0,15s VOORDAT het afspelen start: 0% gestotter tijdens muziek en direct exact op 432,0 Hz!
     const ok = await measureTrackInBackground(track, false, false);
     if (!ok || currentTrackIndex !== index) return;
   }
@@ -5599,10 +6651,13 @@ function playTestTone(freq) {
   testOsc._baseFreq = freq;
 
   let route = 'direct';
-  if (userMode === 'convert') route = 'convert';
-  else if (userMode === 'auto') route = Math.abs(freq - 440) < Math.abs(freq - 432) ? 'convert' : 'direct';
+  let exactRatio = 1.0;
+  if (userMode !== 'direct') {
+    exactRatio = computeExact432Ratio(freq);
+    route = Math.abs(exactRatio - 1.0) <= 1e-4 ? 'direct' : 'convert';
+  }
 
-  const outFreq = route === 'convert' ? freq * RATIO_432 : freq;
+  const outFreq = route === 'convert' ? freq * exactRatio : freq;
   testOsc.frequency.setValueAtTime(outFreq, testAudioCtx.currentTime);
   testGain.gain.setValueAtTime(0.0001, testAudioCtx.currentTime);
   testGain.gain.exponentialRampToValueAtTime(0.22 * Math.max(0.1, appVolumePct / 100), testAudioCtx.currentTime + 0.08);
@@ -5611,7 +6666,7 @@ function playTestTone(freq) {
   testOsc.start();
 
   const msg = T(route === 'convert' ? 'rs_test_conv' : 'rs_test_dir', { f: freq, out: outFreq.toFixed(1) });
-  applyRoute(route, msg);
+  applyRoute(route, msg, true, exactRatio);
   clearCanvas(msg);
   testOsc._stopTimer = setTimeout(stopTestTone, 5000);
 }
@@ -6978,7 +8033,7 @@ function extractCymaticsInput() {
 
   // 2. Ingebouwde 432/440 Hz Test-Generator
   if (testOsc && testOsc._baseFreq) {
-    const f = activeRoute === 'convert' ? testOsc._baseFreq * RATIO_432 : testOsc._baseFreq;
+    const f = activeRoute === 'convert' ? testOsc._baseFreq * activeRatio : testOsc._baseFreq;
     return { active: true, source: 'live', freq: f, bass: 0.35, mid: 0.85, high: 0.25, energy: 0.85 };
   }
 
@@ -6986,7 +8041,7 @@ function extractCymaticsInput() {
   const playing = player && !player.paused && !player.ended;
   if (playing) {
     const tr = currentTrackIndex >= 0 ? playlist[currentTrackIndex] : null;
-    const rateScale = activeRoute === 'convert' ? RATIO_432 : 1.0;
+    const rateScale = activeRoute === 'convert' ? activeRatio : 1.0;
 
     // 3-special: Exacte Chladni 20 Hz -> 2 kHz Zand-Sweep tijdlijn (milliseconde-nauwkeurig!)
     if (tr && tr.demoId === 'chladniSweep') {
@@ -7246,6 +8301,9 @@ function drawCymaticsFrame(forceDraw) {
 
 let cymLastTick = 0;
 let extraVizTickCount = 0;
+let lastTouchScrollMs = 0;
+window.addEventListener('scroll', () => { lastTouchScrollMs = performance.now(); }, { passive: true });
+window.addEventListener('touchmove', () => { lastTouchScrollMs = performance.now(); }, { passive: true });
 function cymaticsTick(ts) {
   const active = (player && !player.paused && !player.ended) || Boolean(micStream) || Boolean(testOsc) || Boolean(window.synthRunning);
   if (!active) {
@@ -7254,11 +8312,13 @@ function cymaticsTick(ts) {
     if (typeof drawExtraVisualizersIdle === 'function') drawExtraVisualizersIdle();
     return;
   }
-  if (ts - cymLastTick >= 34) { // ~29 fps: zijdezacht én accu-vriendelijk
+  const scrollingNow = (ts - lastTouchScrollMs) < 160;
+  const minInterval = scrollingNow ? 120 : 34; // Geef voorrang aan soepel scrollen op telefoons!
+  if (ts - cymLastTick >= minInterval) {
     cymLastTick = ts;
     extraVizTickCount++;
     drawCymaticsFrame(false);
-    if (typeof updateAllExtraVisualizers === 'function') updateAllExtraVisualizers(extraVizTickCount);
+    if (!scrollingNow && typeof updateAllExtraVisualizers === 'function') updateAllExtraVisualizers(extraVizTickCount);
   }
   cymRafId = requestAnimationFrame(cymaticsTick);
 }
@@ -8177,7 +9237,7 @@ function updateAllExtraVisualizers(tickNum) {
   // 3. Test-toon (432 / 440 Hz)
   else if (testOsc && testOsc._baseFreq) {
     srcName = T('src_test');
-    const f = activeRoute === 'convert' ? testOsc._baseFreq * RATIO_432 : testOsc._baseFreq;
+    const f = activeRoute === 'convert' ? testOsc._baseFreq * activeRatio : testOsc._baseFreq;
     const spec64 = buildSynthSpec64ForFreq(f, [1.0]);
     drawSpectrogramColumn(spec64);
     const v = buildVocalFromSpec64(spec64);
@@ -8192,7 +9252,7 @@ function updateAllExtraVisualizers(tickNum) {
   else if (player && !player.paused && !player.ended) {
     srcName = T('src_track');
     const tr = currentTrackIndex >= 0 ? playlist[currentTrackIndex] : null;
-    const rateScale = activeRoute === 'convert' ? RATIO_432 : 1.0;
+    const rateScale = activeRoute === 'convert' ? activeRatio : 1.0;
 
     if (window.eqCymAnalyser && eqAudioCtx) {
       const sr = eqAudioCtx.sampleRate || 48000;
@@ -8297,6 +9357,149 @@ function refreshExtraVisualsLabels() {
   if (!active) drawExtraVisualizersIdle();
 }
 
+// =========================================================================
+// VOLLEDIG SCHERM STUDIO-PAGINA, INDIVIDUEEL GROOT SCHERM & MINI-PREVIEWS
+// =========================================================================
+let studioOpen = false;
+let activeSoloPanelId = null;
+
+const STUDIO_PORTALS = [
+  { elId: 'formantStage', homeId: 'formantStageHome', slotId: 'studioSlotFormant' },
+  { elId: 'harmonicsVisualWrap', homeId: 'harmonicsVisualHome', slotId: 'studioSlotHarm' },
+  { elId: 'pitchTunerBox', homeId: 'pitchTunerHome', slotId: 'studioSlotPitch' },
+  { elId: 'synthBodyWrap', homeId: 'synthBodyHome', slotId: 'studioSlotSynth' }
+];
+
+function syncStudioTopbar() {
+  const btn = document.getElementById('studioPlayBtn');
+  if (btn && playPauseBtn) btn.textContent = playPauseBtn.textContent || '▶';
+  const lbl = document.getElementById('studioTrackLabel');
+  if (lbl && nowPlayingTitle) lbl.textContent = nowPlayingTitle.textContent || '';
+}
+
+function openStudioOverlay(focusPanelId) {
+  const overlay = document.getElementById('studioOverlay');
+  if (!overlay) return;
+  if (!studioOpen) {
+    studioOpen = true;
+    for (const p of STUDIO_PORTALS) {
+      const node = document.getElementById(p.elId);
+      const slot = document.getElementById(p.slotId);
+      if (node && slot) slot.appendChild(node);
+    }
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  syncStudioTopbar();
+  if (typeof ensureCymaticsLoopRunning === 'function') ensureCymaticsLoopRunning();
+  if (typeof drawCymaticsFrame === 'function') drawCymaticsFrame(true);
+  if (focusPanelId && ['studioPanelFormant', 'studioPanelHarm', 'studioPanelPitch', 'studioPanelSynth'].includes(focusPanelId)) {
+    const target = document.getElementById(focusPanelId);
+    if (target) {
+      setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    }
+  } else {
+    overlay.scrollTop = 0;
+  }
+}
+
+function exitSoloPanel() {
+  if (!activeSoloPanelId) return;
+  const panel = document.getElementById(activeSoloPanelId);
+  if (panel) {
+    panel.classList.remove('is-solo-fs');
+    const btn = panel.querySelector('[data-solo-for]');
+    if (btn) btn.textContent = '⛶';
+  }
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  }
+  activeSoloPanelId = null;
+}
+
+function toggleSoloPanel(panelId) {
+  const panel = document.getElementById(panelId);
+  if (!panel) return;
+  if (activeSoloPanelId === panelId) {
+    exitSoloPanel();
+    return;
+  }
+  exitSoloPanel();
+  activeSoloPanelId = panelId;
+  panel.classList.add('is-solo-fs');
+  const btn = panel.querySelector('[data-solo-for]');
+  if (btn) btn.textContent = T('studio_solo_exit');
+  if (typeof drawCymaticsFrame === 'function') drawCymaticsFrame(true);
+}
+
+function closeStudioOverlay() {
+  exitSoloPanel();
+  const overlay = document.getElementById('studioOverlay');
+  if (studioOpen) {
+    studioOpen = false;
+    for (const p of STUDIO_PORTALS) {
+      const node = document.getElementById(p.elId);
+      const home = document.getElementById(p.homeId);
+      if (node && home) home.appendChild(node);
+    }
+    if (overlay) overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape') {
+    if (activeSoloPanelId) {
+      exitSoloPanel();
+    } else if (studioOpen) {
+      closeStudioOverlay();
+    }
+  }
+});
+
+function mirrorCanvasToMini(srcId, dstId) {
+  const src = document.getElementById(srcId);
+  const dst = document.getElementById(dstId);
+  if (!src || !dst || !src.width || !src.height) return;
+  const ctx = dst.getContext('2d');
+  if (!ctx) return;
+  ctx.clearRect(0, 0, dst.width, dst.height);
+  ctx.drawImage(src, 0, 0, dst.width, dst.height);
+}
+
+function syncMiniHubPreviews() {
+  if (document.hidden) return;
+  if (studioOpen) {
+    syncStudioTopbar();
+    return;
+  }
+  mirrorCanvasToMini('cymaticsCanvas', 'miniCymCanvas');
+  mirrorCanvasToMini('spectrogramCanvas', 'miniSpecCanvas');
+  mirrorCanvasToMini('stereoCanvas', 'miniStereoCanvas');
+  mirrorCanvasToMini('formantCanvas', 'miniFormantCanvas');
+  mirrorCanvasToMini('harmonicsCanvas', 'miniHarmCanvas');
+
+  const pNote = document.getElementById('pitchNoteVal');
+  const pHz = document.getElementById('pitchHzVal');
+  const mNote = document.getElementById('miniPitchNote');
+  const mHz = document.getElementById('miniPitchHz');
+  if (pNote && mNote) mNote.textContent = pNote.textContent || '—';
+  if (pHz && mHz) mHz.textContent = pHz.textContent || `${pitchRefHz || 432} Hz`;
+
+  const sBars = document.getElementById('miniSynthBars');
+  const sHz = document.getElementById('miniSynthHz');
+  const sRead = document.getElementById('synthFreqReadout');
+  if (sHz && sRead) sHz.textContent = sRead.textContent || '432.0 Hz';
+  if (sBars) {
+    const spans = sBars.children;
+    for (let i = 0; i < 8 && i < spans.length; i++) {
+      const rng = document.getElementById(`shRng${i}`);
+      const pct = rng ? Math.max(4, Number(rng.value) || 0) : 4;
+      spans[i].style.height = `${pct}%`;
+    }
+  }
+}
+
 // Initialisatie
 initCymaticsGrid();
 clearSpectrogram();
@@ -8310,6 +9513,8 @@ updateRepeatBtnUI();
 applyEffectiveVolume();
 initDefaultTestPlaylist();
 refreshSavedPlaylists();
+syncMiniHubPreviews();
+setInterval(syncMiniHubPreviews, 150);
 </script>
 </body>
 </html>
