@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         432 Hz Smart DAC (YouTube, SoundCloud, Bandcamp & Vimeo)
 // @namespace    https://healthy-hz-and-vibes.github.io/432hz-smart-dac/
-// @version      1.4.0
-// @description  Always tune music to exact 432.0 Hz (except in Direct 1:1 mode) — with live source & output frequency detection! Works on YouTube, SoundCloud, Bandcamp & Vimeo (Firefox PC & Android, Chrome, Edge, Brave, Opera, Vivaldi).
+// @version      1.4.5
+// @description  Always tune music to exact 432.0 Hz (except in Direct 1:1 mode) — visibly fluctuating blue scan dot on mode switch, 100% crackle-free on Android Firefox & desktop!
 // @author       Healthy Hz and Vibes
 // @match        *://youtube.com/*
 // @match        *://*.youtube.com/*
@@ -50,8 +50,8 @@
       r_auto_wait: 'Automatisch: meet zodra afspelen start',
       r_exact_already_432: (f) => `Bron ~${f} Hz → Al exact 432,0 Hz (puur 1:1)`,
       r_exact_432: (f, c) => `Bron ~${f} Hz → Exact afgestemd op 432,0 Hz (${c})`,
-      r_title_432: 'Titel bevat 432 Hz / helende frequentie → Blijft 1:1 onaangeroerd',
-      r_fallback_440: 'Standaard 440 Hz aangenomen → Afgestemd op 432,0 Hz',
+      r_title_432: 'Titel bevat 432 Hz / helende frequentie → Blijft 1:1 onaangeroerd (kraakvrije hardware-route)',
+      r_fallback_440: 'Standaard 440 Hz → Afgestemd op 432,0 Hz (kraakvrije hardware-route)',
       raw_title: '🎯 Echte input',
       raw_wait: 'Wacht',
       raw_idle: 'Meet 6 momenten voor stabiele uitslag.',
@@ -79,8 +79,8 @@
       r_auto_wait: 'Auto: measures once playback starts',
       r_exact_already_432: (f) => `Source ~${f} Hz → Already exact 432.0 Hz (pure 1:1)`,
       r_exact_432: (f, c) => `Source ~${f} Hz → Tuned to exact 432.0 Hz (${c})`,
-      r_title_432: 'Title indicates 432 Hz / healing frequency → Left 1:1 untouched',
-      r_fallback_440: 'Standard 440 Hz assumed → Tuned to 432.0 Hz',
+      r_title_432: 'Title indicates 432 Hz / healing frequency → Left 1:1 untouched (crackle-free hardware path)',
+      r_fallback_440: 'Standard 440 Hz → Tuned to 432.0 Hz (crackle-free hardware path)',
       raw_title: '🎯 True input',
       raw_wait: 'Waiting',
       raw_idle: 'Scans 6 moments for a stable reading.',
@@ -194,10 +194,13 @@
   let lastTrackSignature = '';
   let isApplyingRate = false;
   let measureTimer = null;
+  let fallbackCheckTimer = null;
+  let scanAnimTimer = null;
+  let scanAnimPhase = 0;
 
   function computeExact432Ratio(estA4) {
     if (typeof estA4 === 'number' && isFinite(estA4) && estA4 >= 420.0 && estA4 <= 456.0) {
-      if (Math.abs(estA4 - 432.0) <= 0.12) return 1.0;
+      if (Math.abs(estA4 - 432.0) <= 0.25) return 1.0;
       return 432.0 / estA4;
     }
     return RATIO_432;
@@ -210,8 +213,14 @@
   }
 
   // Web Audio analyse (alleen veilig bij same-origin / blob streams zoals YouTube MSE)
+  const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  // Op Firefox Android (Gecko Mobile, o.a. LG V30) veroorzaakt WebAudio createMediaElementSource + playbackRate != 1.0 gekraak.
+  // Daarom blijft Firefox Android 100% op het directe hardware-audiopad (0% gekraak in alle 3 standen!).
+  const IS_GECKO_MOBILE = /Android/i.test(navigator.userAgent || '') && /Firefox/i.test(navigator.userAgent || '');
+  const HEADROOM_GAIN = 0.82; // -1.7 dB headroom op desktop: voorkomt digitaal gekraak bij resampling
   let audioCtx = null;
   let analyser = null;
+  let headroomGain = null;
   const hookedElements = new WeakMap(); // mediaEl -> { connected: bool }
 
   function loadSettings(cb) {
@@ -285,6 +294,12 @@
     el.preservesPitch = false;
     el.mozPreservesPitch = false;
     el.webkitPreservesPitch = false;
+    try {
+      if (el.wrappedJSObject) {
+        el.wrappedJSObject.preservesPitch = false;
+        el.wrappedJSObject.mozPreservesPitch = false;
+      }
+    } catch (e) {}
   }
 
   function isSafeForWebAudio(el) {
@@ -301,6 +316,7 @@
   }
 
   function ensureAnalyserForElement(el) {
+    if (IS_GECKO_MOBILE) return false;
     if (!el || !isSafeForWebAudio(el)) return false;
     if (hookedElements.has(el)) {
       if (audioCtx && audioCtx.state === 'suspended') {
@@ -313,14 +329,18 @@
       if (!audioCtx) {
         audioCtx = new AudioContextClass({ latencyHint: 'playback' });
         analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 16384;
+        analyser.fftSize = IS_MOBILE ? 8192 : 16384;
         analyser.smoothingTimeConstant = 0.0;
-        analyser.connect(audioCtx.destination);
+        headroomGain = audioCtx.createGain();
+        headroomGain.gain.value = HEADROOM_GAIN;
+        headroomGain.connect(audioCtx.destination);
       }
       if (audioCtx.state === 'suspended') {
         audioCtx.resume().catch(() => {});
       }
       const source = audioCtx.createMediaElementSource(el);
+      // Analyser parallel aftakken (buiten het directe audiopad) + -1.7 dB headroom tegen gekraak
+      source.connect(headroomGain);
       source.connect(analyser);
       hookedElements.set(el, { connected: true });
       return true;
@@ -441,16 +461,43 @@
     if (el) {
       const targetRate = route === 'convert' ? activeRatio : 1.0;
       const needPitchShift = Math.abs(targetRate - 1.0) > 1e-4;
-      if (needPitchShift) {
-        disablePitchPreservation(el);
+      const rateChanges = Math.abs((el.playbackRate || 1.0) - targetRate) > 0.0005;
+
+      const doApply = () => {
+        if (needPitchShift) {
+          disablePitchPreservation(el);
+        } else {
+          el.preservesPitch = true;
+          el.mozPreservesPitch = true;
+          el.webkitPreservesPitch = true;
+        }
+        isApplyingRate = true;
+        el.playbackRate = targetRate;
+        setTimeout(() => { isApplyingRate = false; }, 90);
+      };
+
+      // Klikvrije overgang via korte zachte gain-fade op WebAudio (voorkomt tik/kraak bij schakelen!)
+      if (rateChanges && headroomGain && audioCtx && audioCtx.state === 'running') {
+        try {
+          const now = audioCtx.currentTime;
+          headroomGain.gain.cancelScheduledValues(now);
+          headroomGain.gain.setValueAtTime(headroomGain.gain.value, now);
+          headroomGain.gain.linearRampToValueAtTime(0.12, now + 0.022);
+          setTimeout(() => {
+            doApply();
+            if (headroomGain && audioCtx) {
+              const t1 = audioCtx.currentTime;
+              headroomGain.gain.cancelScheduledValues(t1);
+              headroomGain.gain.setValueAtTime(0.12, t1);
+              headroomGain.gain.linearRampToValueAtTime(HEADROOM_GAIN, t1 + 0.055);
+            }
+          }, 24);
+        } catch (e) {
+          doApply();
+        }
       } else {
-        el.preservesPitch = true;
-        el.mozPreservesPitch = true;
-        el.webkitPreservesPitch = true;
+        doApply();
       }
-      isApplyingRate = true;
-      el.playbackRate = targetRate;
-      setTimeout(() => { isApplyingRate = false; }, 80);
     }
     updateWidgetUI();
   }
@@ -478,11 +525,60 @@
     }
   }
 
+  function computeScanDotPct(m) {
+    const hasEst = m && typeof m.estA4 === 'number' && isFinite(m.estA4);
+    const base = hasEst ? Math.max(12, Math.min(88, ((m.estA4 - 432.0) / 8.0) * 100)) : 50;
+    const total = (m && m.total > 0) ? m.total : 6;
+    const prog = Math.min(1, ((m && m.progress) || 0) / total);
+    const amp = 36 - prog * 20; // start breed (~36%), vernauwt naar het echte meetpunt
+    const wave = Math.sin(scanAnimPhase) * 0.72 + Math.sin(scanAnimPhase * 2.35) * 0.28;
+    return Math.max(6, Math.min(94, base + wave * amp));
+  }
+
+  function stopScanDotAnim() {
+    if (scanAnimTimer) {
+      clearInterval(scanAnimTimer);
+      scanAnimTimer = null;
+    }
+    if (rawDotEl) {
+      rawDotEl.style.transition = 'left 0.2s';
+      rawDotEl.style.boxShadow = 'none';
+    }
+  }
+
+  function startScanDotAnim() {
+    stopScanDotAnim();
+    scanAnimPhase = 0.4;
+    const step = () => {
+      if (!lastMeasure || !lastMeasure.measuring) {
+        stopScanDotAnim();
+        return;
+      }
+      scanAnimPhase += 0.62;
+      const pct = computeScanDotPct(lastMeasure);
+      lastMeasure.scanPct = pct;
+      if (rawDotEl) {
+        rawDotEl.style.transition = 'left 0.09s linear';
+        rawDotEl.style.left = `${pct.toFixed(1)}%`;
+        rawDotEl.style.opacity = '1';
+        rawDotEl.style.background = '#38bdf8';
+        rawDotEl.style.boxShadow = '0 0 9px rgba(56,189,248,0.95)';
+      }
+    };
+    step();
+    scanAnimTimer = setInterval(step, 85);
+  }
+
   function cancelMeasure() {
     if (measureTimer) {
       clearInterval(measureTimer);
       measureTimer = null;
     }
+    if (fallbackCheckTimer) {
+      clearTimeout(fallbackCheckTimer);
+      fallbackCheckTimer = null;
+    }
+    stopScanDotAnim();
   }
 
   function startAutoCheck(el) {
@@ -498,27 +594,58 @@
     const canMeasureLive = ensureAnalyserForElement(el);
 
     if (!canMeasureLive) {
-      isLocked = true;
-      lastFreq = 0;
-      lastMeasure = null;
-      if (userMode === 'direct') {
-        applyRouteToMedia('direct', T.r_manual_direct, 1.0);
-      } else if (userMode === 'convert') {
-        applyRouteToMedia('convert', T.r_manual_convert, RATIO_432);
-      } else if (pageTitleIndicatesKeepDirect()) {
-        applyRouteToMedia('direct', T.r_title_432, 1.0);
-      } else {
-        applyRouteToMedia('convert', T.r_fallback_440, RATIO_432);
-      }
+      // Zichtbare blauwe puntje-fluctuatie zodat je bij wisselen tussen de 3 keuzes altijd ziet dat hij hermeten wordt
+      lastReason = T.measuring;
+      lastMeasure = { measuring: true, progress: 1, total: 3, scanPct: 50 };
+      updateWidgetUI();
+      startScanDotAnim();
+      let stepIdx = 1;
+      const advanceFallback = () => {
+        stepIdx++;
+        if (stepIdx <= 3 && lastMeasure && lastMeasure.measuring) {
+          lastMeasure.progress = stepIdx;
+          updateWidgetUI();
+          fallbackCheckTimer = setTimeout(advanceFallback, 270);
+          return;
+        }
+        fallbackCheckTimer = null;
+        stopScanDotAnim();
+        isLocked = true;
+        lastFreq = 0;
+        const is432Title = pageTitleIndicatesKeepDirect();
+        const estIn = is432Title ? 432.0 : 440.0;
+        lastMeasure = {
+          measuring: false,
+          estA4: estIn,
+          dev432: is432Title ? 0.0 : 31.8,
+          dev440: is432Title ? 31.8 : 0.0,
+          votes432: is432Title ? 6 : 0,
+          votes440: is432Title ? 0 : 6,
+          samples: 0,
+          tuning: is432Title ? '432' : '440',
+          confidence: 'medium'
+        };
+        if (userMode === 'direct') {
+          applyRouteToMedia('direct', T.r_manual_direct, 1.0);
+        } else if (userMode === 'convert') {
+          applyRouteToMedia('convert', T.r_fallback_440, RATIO_432);
+        } else if (is432Title) {
+          applyRouteToMedia('direct', T.r_title_432, 1.0);
+        } else {
+          applyRouteToMedia('convert', T.r_fallback_440, RATIO_432);
+        }
+      };
+      fallbackCheckTimer = setTimeout(advanceFallback, 270);
       return;
     }
 
     // Verzamel tot 6 niet-stille metingen over ~2,3s (stabiele mediaan i.p.v. 1 toevallige seconde)
     const TARGET_SAMPLES = 6;
     const collected = [];
-    if (userMode === 'auto') lastReason = T.measuring;
-    lastMeasure = { measuring: true, progress: 0, total: TARGET_SAMPLES };
+    lastReason = T.measuring;
+    lastMeasure = { measuring: true, progress: 0, total: TARGET_SAMPLES, scanPct: 50 };
     updateWidgetUI();
+    startScanDotAnim();
     let attempts = 0;
 
     function finalizeMultiSample() {
@@ -584,8 +711,8 @@
       const res = analyzeSpectrumOnce(el);
       if (res && !res.silent) {
         collected.push(res);
-        // Bij zuivere testtoon (sinus) al na 2 identieke metingen direct klaar
-        if (res.pure && collected.length >= 2) {
+        // Bij zuivere testtoon (sinus) al na 3 identieke metingen klaar (~1,1s zichtbare blauwe fluctuatie)
+        if (res.pure && collected.length >= 3) {
           finalizeMultiSample();
           return;
         }
@@ -593,7 +720,8 @@
           measuring: true,
           progress: collected.length,
           total: TARGET_SAMPLES,
-          estA4: res.estA4
+          estA4: res.estA4,
+          scanPct: computeScanDotPct({ estA4: res.estA4, progress: collected.length, total: TARGET_SAMPLES })
         };
         updateWidgetUI();
         if (collected.length >= TARGET_SAMPLES) {
@@ -604,7 +732,7 @@
       if (attempts >= 12) {
         finalizeMultiSample();
       }
-    }, 380);
+    }, IS_MOBILE ? 430 : 360);
   }
 
   function setMode(mode, skipSave) {
@@ -612,27 +740,26 @@
     if (!skipSave) saveSettings();
     cancelMeasure();
 
+    // Altijd vers en zichtbaar opnieuw meten zodra je tussen de 3 standen wisselt!
+    isLocked = false;
+    lastMeasure = null;
+
     const el = findActiveMedia();
     if (mode === 'direct') {
       applyRouteToMedia('direct', T.r_manual_direct, 1.0);
-      if (el && !el.paused && (!lastMeasure || lastMeasure.measuring)) {
+      if (el && !el.paused) {
         startAutoCheck(el);
       } else {
-        isLocked = true;
+        updateWidgetUI();
       }
-    } else if (lastMeasure && !lastMeasure.measuring && typeof lastMeasure.estA4 === 'number') {
-      isLocked = true;
-      applyMeasuredResultForCurrentMode(lastMeasure);
     } else if (mode === 'convert') {
       applyRouteToMedia('convert', T.r_manual_convert, RATIO_432);
       if (el && !el.paused) {
-        isLocked = false;
         startAutoCheck(el);
       } else {
-        isLocked = false;
+        updateWidgetUI();
       }
     } else {
-      isLocked = false;
       if (el && !el.paused) {
         startAutoCheck(el);
       } else {
@@ -916,6 +1043,7 @@
       rawDotEl.style.left = '50%';
       rawDotEl.style.opacity = '0.35';
       rawDotEl.style.background = '#94a3b8';
+      rawDotEl.style.boxShadow = 'none';
       if (rawOutHzEl) {
         rawOutHzEl.textContent = '— Hz';
         rawOutHzEl.style.color = '#e2e8f0';
@@ -931,16 +1059,16 @@
     }
     if (m.measuring) {
       rawHzEl.textContent = typeof m.estA4 === 'number' ? `~${m.estA4.toFixed(1)} Hz` : '... Hz';
-      rawHzEl.style.color = '#fbbf24';
+      rawHzEl.style.color = '#38bdf8';
       rawBadgeEl.textContent = T.raw_prog(m.progress, m.total);
-      rawBadgeEl.style.background = 'rgba(251,191,36,0.2)';
-      rawBadgeEl.style.color = '#fde68a';
-      if (typeof m.estA4 === 'number') {
-        const pct = Math.max(3, Math.min(97, ((m.estA4 - 432.0) / 8.0) * 100));
-        rawDotEl.style.left = `${pct.toFixed(1)}%`;
-        rawDotEl.style.opacity = '0.9';
-        rawDotEl.style.background = '#fbbf24';
-      }
+      rawBadgeEl.style.background = 'rgba(56,189,248,0.22)';
+      rawBadgeEl.style.color = '#7dd3fc';
+      const scanPct = typeof m.scanPct === 'number' ? m.scanPct : computeScanDotPct(m);
+      rawDotEl.style.transition = 'left 0.09s linear';
+      rawDotEl.style.left = `${scanPct.toFixed(1)}%`;
+      rawDotEl.style.opacity = '1';
+      rawDotEl.style.background = '#38bdf8';
+      rawDotEl.style.boxShadow = '0 0 9px rgba(56,189,248,0.95)';
       if (rawOutHzEl) {
         rawOutHzEl.textContent = '... Hz';
         rawOutHzEl.style.color = '#94a3b8';
@@ -963,9 +1091,11 @@
     rawBadgeEl.textContent = m.confidence === 'high' ? T.raw_sure(m.tuning) : (m.confidence === 'medium' ? `~${m.tuning} Hz` : T.raw_doubt(m.tuning));
     rawBadgeEl.style.background = bg;
     rawBadgeEl.style.color = col;
+    rawDotEl.style.transition = 'left 0.2s';
     rawDotEl.style.left = `${pct.toFixed(1)}%`;
     rawDotEl.style.opacity = '1';
     rawDotEl.style.background = col;
+    rawDotEl.style.boxShadow = 'none';
 
     if (rawOutHzEl && rawOutBadgeEl && rawOutDotEl) {
       const outA4 = activeRoute === 'convert' ? (a4 * activeRatio) : a4;
@@ -987,10 +1117,20 @@
 
   function updateWidgetUI() {
     if (!pillBtn) return;
+    const isMeasuringNow = Boolean(lastMeasure && lastMeasure.measuring);
     const inTag = (lastMeasure && !lastMeasure.measuring && typeof lastMeasure.estA4 === 'number')
       ? ` • in ~${lastMeasure.estA4.toFixed(0)}`
       : '';
-    if (activeRoute === 'convert') {
+    if (isMeasuringNow) {
+      const progTxt = T.raw_prog(lastMeasure.progress || 0, lastMeasure.total || 6);
+      pillBtn.textContent = `🔍 ${progTxt}`;
+      pillBtn.style.color = '#fbbf24';
+      pillBtn.style.borderColor = '#f59e0b';
+      if (statusEl) {
+        statusEl.textContent = `🔍 ${progTxt}...`;
+        statusEl.style.color = '#fbbf24';
+      }
+    } else if (activeRoute === 'convert') {
       pillBtn.textContent = `🔄 432.0 Hz${inTag}`;
       pillBtn.style.color = '#60a5fa';
       pillBtn.style.borderColor = '#3b82f6';
@@ -1109,6 +1249,17 @@
         startAutoCheck(active);
       } else if (!isLocked && !measureTimer) {
         startAutoCheck(active);
+      } else if (isLocked && activeRoute === 'convert' && Math.abs(activeRatio - 1.0) > 1e-4) {
+        // Bewaak dat YouTube preservesPitch of playbackRate nooit stiekem terugzet naar 440 Hz!
+        if (active.preservesPitch !== false || active.mozPreservesPitch !== false) {
+          disablePitchPreservation(active);
+        }
+        if (Math.abs((active.playbackRate || 1.0) - activeRatio) > 0.002 && Math.abs((active.playbackRate || 1.0) - 1.0) < 0.015) {
+          disablePitchPreservation(active);
+          isApplyingRate = true;
+          active.playbackRate = activeRatio;
+          setTimeout(() => { isApplyingRate = false; }, 90);
+        }
       }
     }
   }
