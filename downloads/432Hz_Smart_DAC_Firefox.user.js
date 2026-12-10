@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         432 Hz Smart DAC (YouTube, SoundCloud, Bandcamp & Vimeo)
 // @namespace    https://healthy-hz-and-vibes.github.io/432hz-smart-dac/
-// @version      1.3.1
+// @version      1.3.2
 // @description  Drop 440Hz to 432Hz, leave 432Hz tracks untouched — with smart frequency detection! Works live on YouTube, SoundCloud, Bandcamp & Vimeo (Firefox PC & Android, Chrome, Edge, Brave, Opera, Vivaldi).
 // @author       Healthy Hz and Vibes
 // @match        *://youtube.com/*
@@ -39,7 +39,7 @@
       measuring: 'Éénmalige frequentiemeting bij start...',
       auto_btn: '🤖 Automatisch (Slimme detectie)',
       convert_btn: '🔄 Altijd 440 → 432 Hz',
-      direct_btn: '💎 Direct 1:1 (432 = 432)',
+      direct_btn: '💎 Altijd Direct 1:1',
       remeasure_btn: '🔍 Meet nu opnieuw',
       status_convert: '🔄 Actief: 440 Hz → 432 Hz (-31,77c)',
       status_direct: '✅ Actief: Direct 1:1 (432 Hz = 432 Hz)',
@@ -69,7 +69,7 @@
       measuring: 'One-time frequency check on start...',
       auto_btn: '🤖 Auto (Smart detection)',
       convert_btn: '🔄 Always 440 → 432 Hz',
-      direct_btn: '💎 Direct 1:1 (432 = 432)',
+      direct_btn: '💎 Always Direct 1:1',
       remeasure_btn: '🔍 Re-measure now',
       status_convert: '🔄 Active: 440 Hz → 432 Hz (-31.77c)',
       status_direct: '✅ Active: Direct 1:1 (432 Hz = 432 Hz)',
@@ -99,7 +99,7 @@
       measuring: 'Einmalige Frequenzmessung beim Start...',
       auto_btn: '🤖 Automatisch (Smarte Erkennung)',
       convert_btn: '🔄 Immer 440 → 432 Hz',
-      direct_btn: '💎 Direkt 1:1 (432 = 432)',
+      direct_btn: '💎 Immer Direkt 1:1',
       remeasure_btn: '🔍 Jetzt neu messen',
       status_convert: '🔄 Aktiv: 440 Hz → 432 Hz (-31,77c)',
       status_direct: '✅ Aktiv: Direkt 1:1 (432 Hz = 432 Hz)',
@@ -129,7 +129,7 @@
       measuring: 'Analyse unique de fréquence au démarrage...',
       auto_btn: '🤖 Auto (Détection intelligente)',
       convert_btn: '🔄 Toujours 440 → 432 Hz',
-      direct_btn: '💎 Direct 1:1 (432 = 432)',
+      direct_btn: '💎 Toujours Direct 1:1',
       remeasure_btn: '🔍 Remesurer maintenant',
       status_convert: '🔄 Actif : 440 Hz → 432 Hz (-31,77c)',
       status_direct: '✅ Actif : Direct 1:1 (432 Hz = 432 Hz)',
@@ -159,7 +159,7 @@
       measuring: 'Medición única de frecuencia al iniciar...',
       auto_btn: '🤖 Automático (Detección inteligente)',
       convert_btn: '🔄 Siempre 440 → 432 Hz',
-      direct_btn: '💎 Directo 1:1 (432 = 432)',
+      direct_btn: '💎 Siempre Directo 1:1',
       remeasure_btn: '🔍 Volver a medir ahora',
       status_convert: '🔄 Activo: 440 Hz → 432 Hz (-31,77c)',
       status_direct: '✅ Activo: Directo 1:1 (432 Hz = 432 Hz)',
