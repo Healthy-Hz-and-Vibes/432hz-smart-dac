@@ -2155,7 +2155,7 @@
   </div>
 
   <div class="app-columns">
-    <!-- KOLOM 1 (LINKS): Afstemmings-Modus, Test Tracks & Afspeellijst, Boventonen-Schermpje & Zuivere WAV-Recorder -->
+    <!-- KOLOM 1 (LINKS): Afstemmings-Modus, Live Schermen (Groot Scherm Studio), Speciale Cymatics Testtracks, Boventonen-Schermpje & Zuivere WAV-Recorder -->
     <div class="app-col">
       <div class="card" id="modeCard">
         <div class="section-title" data-t="mode_section"></div>
@@ -2214,37 +2214,75 @@
         </div>
       </div>
 
-      <div class="card" id="playlistCard">
-        <div class="pl-test-banner">
-          <div>
-            <strong data-t="pl_test_box_title">🎵 Test Tracks</strong>
-            <span style="color:#cbd5e1;margin-left:5px;" data-t="pl_test_box_sub"></span>
-          </div>
-          <button type="button" class="mini-btn primary" onclick="loadAllTestTracks()" data-t="pl_test_box_btn"></button>
-        </div>
-        <div class="pl-toolbar">
-          <span id="plCountLabel" class="pl-count"></span>
-          <div class="pl-toolbar-btns">
-            <button type="button" class="mini-btn primary" onclick="toggleSavePlaylistBar()" data-t="btn_pl_save"></button>
-            <button type="button" class="mini-btn" onclick="clearPlaylist()" data-t="btn_pl_clear"></button>
-          </div>
+      <!-- COMPACT SCHERMEN-VAK (alle 7 schermen in het klein -> open klikken op 1 aparte full-screen Studio-bladzijde) -->
+      <div class="card" id="screensHubCard">
+        <div class="hub-header">
+          <div class="section-title" style="margin-bottom:0;" data-t="hub_title">🖥️ Live Schermen (Groot Scherm Studio)</div>
+          <button type="button" class="hub-open-btn" onclick="openStudioOverlay()" data-t="hub_btn_open">⛶ Open volledig scherm</button>
         </div>
 
-        <div id="plSaveRow" class="pl-save-row">
-          <input type="text" id="plNameInput" class="pl-name-input" maxlength="80" />
-          <button type="button" class="mini-btn primary" onclick="saveCurrentPlaylist()" data-t="btn_pl_confirm_save"></button>
-          <button type="button" class="mini-btn" onclick="toggleSavePlaylistBar(false)" data-t="btn_pl_cancel"></button>
+        <div class="hub-grid">
+          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelCym')">
+            <div class="hub-tile-head"><span data-t="hub_s_cym">🌀 Cymatics</span><span class="hub-tile-fs">⛶</span></div>
+            <div class="hub-tile-preview is-square"><canvas id="miniCymCanvas" width="108" height="108"></canvas></div>
+          </button>
+
+          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelSpec')">
+            <div class="hub-tile-head"><span data-t="hub_s_spec">🌈 Spectrogram</span><span class="hub-tile-fs">⛶</span></div>
+            <div class="hub-tile-preview"><canvas id="miniSpecCanvas" width="160" height="64"></canvas></div>
+          </button>
+
+          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelStereo')">
+            <div class="hub-tile-head"><span data-t="hub_s_stereo">📡 Stereoscoop</span><span class="hub-tile-fs">⛶</span></div>
+            <div class="hub-tile-preview"><canvas id="miniStereoCanvas" width="140" height="64"></canvas></div>
+          </button>
+
+          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelFormant')">
+            <div class="hub-tile-head"><span data-t="hub_s_formant">🗣️ Formanten</span><span class="hub-tile-fs">⛶</span></div>
+            <div class="hub-tile-preview"><canvas id="miniFormantCanvas" width="160" height="64"></canvas></div>
+          </button>
+
+          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelHarm')">
+            <div class="hub-tile-head"><span data-t="hub_s_harm">🎼 Boventonen</span><span class="hub-tile-fs">⛶</span></div>
+            <div class="hub-tile-preview"><canvas id="miniHarmCanvas" width="160" height="64"></canvas></div>
+          </button>
+
+          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelPitch')">
+            <div class="hub-tile-head"><span data-t="hub_s_pitch">🎤 Toonhoogte</span><span class="hub-tile-fs">⛶</span></div>
+            <div class="hub-tile-preview">
+              <div class="hub-mini-pitch">
+                <span id="miniPitchNote" class="hub-mini-pitch-note">—</span>
+                <span id="miniPitchHz" class="hub-mini-pitch-hz">432 Hz</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelSynth')" style="grid-column: span 2;">
+            <div class="hub-tile-head"><span data-t="hub_s_synth">🎹 Synthesizer</span><span class="hub-tile-fs">⛶</span></div>
+            <div class="hub-tile-preview">
+              <div class="hub-mini-synth">
+                <div id="miniSynthBars" class="hub-mini-bars">
+                  <span style="height:100%;"></span><span style="height:35%;"></span><span style="height:20%;"></span><span style="height:10%;"></span>
+                  <span style="height:5%;"></span><span style="height:4%;"></span><span style="height:4%;"></span><span style="height:4%;"></span>
+                </div>
+                <div id="miniSynthHz" class="hub-mini-synth-hz">432.0 Hz</div>
+              </div>
+            </div>
+          </button>
         </div>
-        <div id="plFeedback" class="pl-feedback"></div>
 
-        <ul id="playlistEl" class="playlist"></ul>
+        <div class="hub-tip-box" data-t-html="hub_tip"></div>
+      </div>
 
-        <div class="saved-pl-box">
-          <div class="saved-pl-title">
-            <span data-t="saved_pl_title"></span>
-            <span style="font-weight:400;font-size:0.73rem;" data-t="saved_pl_sub"></span>
+      <!-- SPECIALE CYMATICS TESTTRACKS direct onder het Schermen-vak -->
+      <div class="card" id="cymTracksCard">
+        <div class="cym-tracks-box" style="margin-top:0;padding:0;background:none;border:none;">
+          <div class="cym-tracks-title" style="margin-bottom:8px;" data-t="cym_tracks_title"></div>
+          <div class="cym-tracks-row">
+            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('chladniSweep')" data-t="cym_btn_t1"></button>
+            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('cym440')" data-t="cym_btn_t2"></button>
+            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('cym528')" data-t="cym_btn_t3"></button>
           </div>
-          <div id="savedPlaylistsWrap" class="saved-pl-list"></div>
         </div>
       </div>
 
@@ -2342,7 +2380,7 @@
       </div>
     </div>
 
-    <!-- KOLOM 2 (RECHTS): Speel Muziek, Compact Schermen-vak (uitklapbaar), Speciale Cymatics Testtracks, Zang-formanten, Boventoon-Synthesizer, 5-Bands Equalizer -->
+    <!-- KOLOM 2 (RECHTS): Speel Muziek, Test Tracks & Afspeellijst, Zang-formanten, Boventoon-Synthesizer, 5-Bands Equalizer -->
     <div class="app-col">
       <div class="card" id="audioCard">
         <div class="section-title" data-t="play_section"></div>
@@ -2396,75 +2434,37 @@
         </div>
       </div>
 
-      <!-- COMPACT SCHERMEN-VAK (alle 7 schermen in het klein -> open klikken op 1 aparte full-screen Studio-bladzijde) -->
-      <div class="card" id="screensHubCard">
-        <div class="hub-header">
-          <div class="section-title" style="margin-bottom:0;" data-t="hub_title">🖥️ Live Schermen (Groot Scherm Studio)</div>
-          <button type="button" class="hub-open-btn" onclick="openStudioOverlay()" data-t="hub_btn_open">⛶ Open volledig scherm</button>
-        </div>
-
-        <div class="hub-grid">
-          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelCym')">
-            <div class="hub-tile-head"><span data-t="hub_s_cym">🌀 Cymatics</span><span class="hub-tile-fs">⛶</span></div>
-            <div class="hub-tile-preview is-square"><canvas id="miniCymCanvas" width="108" height="108"></canvas></div>
-          </button>
-
-          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelSpec')">
-            <div class="hub-tile-head"><span data-t="hub_s_spec">🌈 Spectrogram</span><span class="hub-tile-fs">⛶</span></div>
-            <div class="hub-tile-preview"><canvas id="miniSpecCanvas" width="160" height="64"></canvas></div>
-          </button>
-
-          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelStereo')">
-            <div class="hub-tile-head"><span data-t="hub_s_stereo">📡 Stereoscoop</span><span class="hub-tile-fs">⛶</span></div>
-            <div class="hub-tile-preview"><canvas id="miniStereoCanvas" width="140" height="64"></canvas></div>
-          </button>
-
-          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelFormant')">
-            <div class="hub-tile-head"><span data-t="hub_s_formant">🗣️ Formanten</span><span class="hub-tile-fs">⛶</span></div>
-            <div class="hub-tile-preview"><canvas id="miniFormantCanvas" width="160" height="64"></canvas></div>
-          </button>
-
-          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelHarm')">
-            <div class="hub-tile-head"><span data-t="hub_s_harm">🎼 Boventonen</span><span class="hub-tile-fs">⛶</span></div>
-            <div class="hub-tile-preview"><canvas id="miniHarmCanvas" width="160" height="64"></canvas></div>
-          </button>
-
-          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelPitch')">
-            <div class="hub-tile-head"><span data-t="hub_s_pitch">🎤 Toonhoogte</span><span class="hub-tile-fs">⛶</span></div>
-            <div class="hub-tile-preview">
-              <div class="hub-mini-pitch">
-                <span id="miniPitchNote" class="hub-mini-pitch-note">—</span>
-                <span id="miniPitchHz" class="hub-mini-pitch-hz">432 Hz</span>
-              </div>
-            </div>
-          </button>
-
-          <button type="button" class="hub-tile" onclick="openStudioOverlay('studioPanelSynth')" style="grid-column: span 2;">
-            <div class="hub-tile-head"><span data-t="hub_s_synth">🎹 Synthesizer</span><span class="hub-tile-fs">⛶</span></div>
-            <div class="hub-tile-preview">
-              <div class="hub-mini-synth">
-                <div id="miniSynthBars" class="hub-mini-bars">
-                  <span style="height:100%;"></span><span style="height:35%;"></span><span style="height:20%;"></span><span style="height:10%;"></span>
-                  <span style="height:5%;"></span><span style="height:4%;"></span><span style="height:4%;"></span><span style="height:4%;"></span>
-                </div>
-                <div id="miniSynthHz" class="hub-mini-synth-hz">432.0 Hz</div>
-              </div>
-            </div>
-          </button>
-        </div>
-
-        <div class="hub-tip-box" data-t-html="hub_tip"></div>
-      </div>
-
-      <!-- SPECIALE CYMATICS TESTTRACKS direct onder het Schermen-vak -->
-      <div class="card" id="cymTracksCard">
-        <div class="cym-tracks-box" style="margin-top:0;padding:0;background:none;border:none;">
-          <div class="cym-tracks-title" style="margin-bottom:8px;" data-t="cym_tracks_title"></div>
-          <div class="cym-tracks-row">
-            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('chladniSweep')" data-t="cym_btn_t1"></button>
-            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('cym440')" data-t="cym_btn_t2"></button>
-            <button type="button" class="cym-track-btn" onclick="playCymaticsDemo('cym528')" data-t="cym_btn_t3"></button>
+      <div class="card" id="playlistCard">
+        <div class="pl-test-banner">
+          <div>
+            <strong data-t="pl_test_box_title">🎵 Test Tracks</strong>
+            <span style="color:#cbd5e1;margin-left:5px;" data-t="pl_test_box_sub"></span>
           </div>
+          <button type="button" class="mini-btn primary" onclick="loadAllTestTracks()" data-t="pl_test_box_btn"></button>
+        </div>
+        <div class="pl-toolbar">
+          <span id="plCountLabel" class="pl-count"></span>
+          <div class="pl-toolbar-btns">
+            <button type="button" class="mini-btn primary" onclick="toggleSavePlaylistBar()" data-t="btn_pl_save"></button>
+            <button type="button" class="mini-btn" onclick="clearPlaylist()" data-t="btn_pl_clear"></button>
+          </div>
+        </div>
+
+        <div id="plSaveRow" class="pl-save-row">
+          <input type="text" id="plNameInput" class="pl-name-input" maxlength="80" />
+          <button type="button" class="mini-btn primary" onclick="saveCurrentPlaylist()" data-t="btn_pl_confirm_save"></button>
+          <button type="button" class="mini-btn" onclick="toggleSavePlaylistBar(false)" data-t="btn_pl_cancel"></button>
+        </div>
+        <div id="plFeedback" class="pl-feedback"></div>
+
+        <ul id="playlistEl" class="playlist"></ul>
+
+        <div class="saved-pl-box">
+          <div class="saved-pl-title">
+            <span data-t="saved_pl_title"></span>
+            <span style="font-weight:400;font-size:0.73rem;" data-t="saved_pl_sub"></span>
+          </div>
+          <div id="savedPlaylistsWrap" class="saved-pl-list"></div>
         </div>
       </div>
 
