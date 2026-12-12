@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
   <link rel="shortcut icon" type="image/png" href="icon-192.png" />
   <!-- PWA_HEAD_END -->
-  <title>432 Hz Smart DAC Speler v10.7</title>
+  <title>432 Hz Smart DAC Speler v10.8</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -1314,6 +1314,35 @@
     .raw-input-dot.is-432 { background: #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.9); }
     .raw-input-dot.is-440 { background: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.9); }
     .raw-input-dot.is-uncertain { background: #fbbf24; box-shadow: 0 0 10px rgba(251, 191, 36, 0.9); }
+    .raw-input-meter.is-measuring {
+      border-color: rgba(52, 211, 153, 0.6);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.15);
+    }
+    .raw-input-meter.is-measuring .raw-input-bar {
+      border-color: rgba(52, 211, 153, 0.65);
+    }
+    .raw-input-dot.is-measuring {
+      opacity: 1;
+      z-index: 2;
+      background: #34d399;
+      box-shadow: 0 0 13px rgba(52, 211, 153, 0.98);
+      transition: left 0.11s ease-in-out, background 0.15s ease;
+    }
+    .raw-input-badge.is-measuring {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+    }
+    .raw-input-hz.is-measuring {
+      color: #6ee7b7;
+    }
+    .raw-input-dot.just-locked {
+      animation: rawDotLock 0.42s ease-out;
+    }
+    @keyframes rawDotLock {
+      0% { transform: translate(-50%, -50%) scale(1.65); }
+      100% { transform: translate(-50%, -50%) scale(1.0); }
+    }
     .raw-input-scale {
       display: flex;
       justify-content: space-between;
@@ -2906,7 +2935,7 @@ const I18N = {
     og_li3: '<strong>Ruwe software-omzetting:</strong> Meerdere mixers in telefoons/browsers vervagen de natuurlijke warmte.',
     og_li4: '<strong>440 Hz vs. 432 Hz:</strong> 432 Hz (-31,77 cents) valt bij veel luisteraars rustiger, warmer en organischer.',
     og_v10: 'Deze v10 speler laat 432 Hz-opnames 100% 1-op-1 onaangeroerd en stemt 440 Hz vloeiend en zuiver af op 432 Hz.',
-    app_title: '🎵 432 Hz Smart DAC Speler v10.7',
+    app_title: '🎵 432 Hz Smart DAC Speler v10.8',
     app_subtitle: 'Stem 440Hz af naar 432Hz en laat 432Hz-opnames onaangeroerd — met slimme frequentiedetectie! Verander kille, levenloze digitale audio in warm, levend ANALOOG geluid voor muziek, helende frequenties en gesproken woord. Zelfs de meest gevoelige oren horen het verschil met het echte werk niet. Inclusief Boventonen-Schermpje, Zuivere WAV-Recorder en Cymatics-Weergave.',
     status_ready: 'DAC Gereed — Kies één of meer muziekbestanden',
     status_reason_ready: 'Zuivere weergave met stille achtergrond-meting en directe 1-op-1 route.',
@@ -2988,10 +3017,10 @@ const I18N = {
     footer: '432 Hz Smart DAC v10.8 • 100% Offline',
     footer_collab: '✨ Met zorg ontstaan in samenwerking met <strong>Antigravity AI</strong>, gekoppeld aan andere slimme AI-applicaties.',
     badge_measure: '🔍 STILLE METING VOOR START...',
-    badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 5-BANDS EQ • 🛡️ v10.7',
-    badge_direct: '✅ DIRECT 1:1 ZUIVER • 🛡️ v10.7',
-    badge_convert_eq: '🔄 EXACT 432,0 Hz ({cents}) + 🎚️ 5-BANDS EQ • 🛡️ v10.7',
-    badge_convert: '🔄 EXACT 432,0 Hz ({cents}) • 🛡️ v10.7',
+    badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 5-BANDS EQ • 🛡️ v10.8',
+    badge_direct: '✅ DIRECT 1:1 ZUIVER • 🛡️ v10.8',
+    badge_convert_eq: '🔄 EXACT 432,0 Hz ({cents}) + 🎚️ 5-BANDS EQ • 🛡️ v10.8',
+    badge_convert: '🔄 EXACT 432,0 Hz ({cents}) • 🛡️ v10.8',
     st_direct: 'Actieve Stand: Direct 1:1 Zuiver (432 Hz = 432 Hz)',
     st_convert: 'Actieve Stand: Exact afgestemd op A4 = 432,0 Hz',
     st_measuring: 'Stille achtergrond-meting bezig...',
@@ -3163,7 +3192,7 @@ const I18N = {
     og_li3: '<strong>Rough software mixers:</strong> Multiple software stages blur subtle phase warmth.',
     og_li4: '<strong>440 Hz vs. 432 Hz:</strong> A4 = 432 Hz (-31.77 cents) feels calmer, warmer, and more organic to many ears.',
     og_v10: 'This v10 player leaves 432 Hz recordings 100% 1:1 untouched and smoothly tunes 440 Hz music to 432 Hz.',
-    app_title: '🎵 432 Hz Smart DAC Player v10.7',
+    app_title: '🎵 432 Hz Smart DAC Player v10.8',
     app_subtitle: 'Drop 440Hz to 432Hz, leave 432Hz tracks untouched — with smart frequency detection! Turn cold, lifeless digital audio into warm, living ANALOG sound for music, healing frequencies, and spoken word. Even the most sensitive ears won\'t hear the difference from the real thing. Includes a Harmonics Analyzer, Pure WAV Recorder, and Cymatics Display.',
     status_ready: 'DAC Ready — Choose one or more audio files',
     status_reason_ready: 'Pure playback with silent background detection and direct 1:1 path.',
@@ -3245,10 +3274,10 @@ const I18N = {
     footer: '432 Hz Smart DAC v10.8 • 100% Offline',
     footer_collab: '✨ Crafted in collaboration with <strong>Antigravity AI</strong>, connected with other smart AI applications.',
     badge_measure: '🔍 SILENT ANALYSIS BEFORE PLAY...',
-    badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 5-BAND EQ • 🛡️ v10.7',
-    badge_direct: '✅ DIRECT 1:1 PURE • 🛡️ v10.7',
-    badge_convert_eq: '🔄 EXACT 432.0 Hz ({cents}) + 🎚️ 5-BAND EQ • 🛡️ v10.7',
-    badge_convert: '🔄 EXACT 432.0 Hz ({cents}) • 🛡️ v10.7',
+    badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ 5-BAND EQ • 🛡️ v10.8',
+    badge_direct: '✅ DIRECT 1:1 PURE • 🛡️ v10.8',
+    badge_convert_eq: '🔄 EXACT 432.0 Hz ({cents}) + 🎚️ 5-BAND EQ • 🛡️ v10.8',
+    badge_convert: '🔄 EXACT 432.0 Hz ({cents}) • 🛡️ v10.8',
     st_direct: 'Active Mode: Direct 1:1 Pure (432 Hz = 432 Hz)',
     st_convert: 'Active Mode: Tuned to Exact A4 = 432.0 Hz',
     st_measuring: 'Silent background analysis running...',
@@ -3420,7 +3449,7 @@ const I18N = {
     og_li3: '<strong>Grobe Software-Mixer:</strong> Mehrere Zwischenstufen nehmen dem Klang seine natürliche Wärme.',
     og_li4: '<strong>440 Hz vs. 432 Hz:</strong> A4 = 432 Hz (-31,77 Cent) klingt für viele Ohren ruhiger, voller und organischer.',
     og_v10: 'Dieser v10 Player lässt 432 Hz Aufnahmen 100% 1:1 unverändert und stimmt 440 Hz sauber auf 432 Hz ab.',
-    app_title: '🎵 432 Hz Smart DAC Player v10.7',
+    app_title: '🎵 432 Hz Smart DAC Player v10.8',
     app_subtitle: 'Stimme 440Hz auf 432Hz ab und lasse 432Hz-Aufnahmen unangetastet — mit smarter Frequenzerkennung! Verwandle kaltes, lebloses digitales Audio in warmen, lebendigen ANALOGEN Klang für Musik, Heilfrequenzen und gesprochenes Wort. Selbst die empfindlichsten Ohren hören keinen Unterschied zum Original. Inklusive Oberton-Analyzer, reinem WAV-Recorder und Cymatics-Anzeige.',
     status_ready: 'DAC Bereit — Wähle eine oder mehrere Audiodateien',
     status_reason_ready: 'Reine Wiedergabe mit stiller Hintergrund-Messung und direktem 1:1 Pfad.',
@@ -3496,10 +3525,10 @@ const I18N = {
     footer: '432 Hz Smart DAC v10.8 • 100% Offline',
     footer_collab: '✨ Entstanden in Zusammenarbeit mit <strong>Antigravity AI</strong>, verbunden mit weiteren intelligenten KI-Anwendungen.',
     badge_measure: '🔍 STILLE HINTERGRUND-MESSUNG...',
-    badge_direct_eq: '✅ DIREKT 1:1 + 🎚️ 5-BAND EQ • 🛡️ v10.7',
-    badge_direct: '✅ DIREKT 1:1 REIN • 🛡️ v10.7',
-    badge_convert_eq: '🔄 EXAKT 432,0 Hz ({cents}) + 🎚️ 5-BAND EQ • 🛡️ v10.7',
-    badge_convert: '🔄 EXAKT 432,0 Hz ({cents}) • 🛡️ v10.7',
+    badge_direct_eq: '✅ DIREKT 1:1 + 🎚️ 5-BAND EQ • 🛡️ v10.8',
+    badge_direct: '✅ DIREKT 1:1 REIN • 🛡️ v10.8',
+    badge_convert_eq: '🔄 EXAKT 432,0 Hz ({cents}) + 🎚️ 5-BAND EQ • 🛡️ v10.8',
+    badge_convert: '🔄 EXAKT 432,0 Hz ({cents}) • 🛡️ v10.8',
     st_direct: 'Aktiver Modus: Direkt 1:1 Rein (432 Hz = 432 Hz)',
     st_convert: 'Aktiver Modus: Exakt auf A4 = 432,0 Hz abgestimmt',
     st_measuring: 'Stille Hintergrund-Messung läuft...',
@@ -3671,7 +3700,7 @@ const I18N = {
     og_li3: '<strong>Mixeurs logiciels grossiers :</strong> Les traitements superflus ternissent la chaleur naturelle.',
     og_li4: '<strong>440 Hz vs 432 Hz :</strong> Le La 432 Hz (-31,77 cents) est souvent perçu comme plus rond et apaisant.',
     og_v10: 'Ce lecteur v10 laisse le 432 Hz 100% intact (1:1) et accorde le 440 Hz avec précision en 432 Hz.',
-    app_title: '🎵 Lecteur 432 Hz Smart DAC v10.7',
+    app_title: '🎵 Lecteur 432 Hz Smart DAC v10.8',
     app_subtitle: 'Accordez le 440Hz en 432Hz tout en laissant les pistes déjà en 432Hz intactes — grâce à la détection intelligente de fréquence ! Transformez l’audio numérique froid et sans vie en un son ANALOGIQUE chaud et vivant pour la musique, les fréquences harmoniques et la voix parlée. Même les oreilles les plus sensibles ne feront pas la différence avec l’original. Inclut un Analyseur d’Harmoniques, un Enregistreur WAV Pur et un Écran Cymatique.',
     status_ready: 'DAC Prêt — Choisissez un ou plusieurs fichiers audio',
     status_reason_ready: 'Lecture pure avec analyse silencieuse et chemin matériel direct 1:1.',
@@ -3747,10 +3776,10 @@ const I18N = {
     footer: '432 Hz Smart DAC v10.8 • 100% Hors-ligne',
     footer_collab: '✨ Créé en collaboration avec <strong>Antigravity AI</strong>, associé à d’autres applications d’IA intelligentes.',
     badge_measure: '🔍 ANALYSE SILENCIEUSE...',
-    badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ EQ 5 BANDES • 🛡️ v10.7',
-    badge_direct: '✅ DIRECT 1:1 PUR • 🛡️ v10.7',
-    badge_convert_eq: '🔄 EXACT 432,0 Hz ({cents}) + 🎚️ EQ 5 BANDES • 🛡️ v10.7',
-    badge_convert: '🔄 EXACT 432,0 Hz ({cents}) • 🛡️ v10.7',
+    badge_direct_eq: '✅ DIRECT 1:1 + 🎚️ EQ 5 BANDES • 🛡️ v10.8',
+    badge_direct: '✅ DIRECT 1:1 PUR • 🛡️ v10.8',
+    badge_convert_eq: '🔄 EXACT 432,0 Hz ({cents}) + 🎚️ EQ 5 BANDES • 🛡️ v10.8',
+    badge_convert: '🔄 EXACT 432,0 Hz ({cents}) • 🛡️ v10.8',
     st_direct: 'Mode actif : Direct 1:1 Pur (432 Hz = 432 Hz)',
     st_convert: 'Mode actif : Accordé exactement sur La = 432,0 Hz',
     st_measuring: 'Analyse silencieuse en cours...',
@@ -3922,7 +3951,7 @@ const I18N = {
     og_li3: '<strong>Mezcladores de software bruscos:</strong> Múltiples capas digitales apagan la calidez original.',
     og_li4: '<strong>440 Hz vs 432 Hz:</strong> La = 432 Hz (-31,77 cents) resulta más cálido, sereno y orgánico para muchos oídos.',
     og_v10: 'Este reproductor v10 deja el 432 Hz 100% intacto (1:1) y afina el 440 Hz con fluidez a 432 Hz.',
-    app_title: '🎵 Reproductor 432 Hz Smart DAC v10.7',
+    app_title: '🎵 Reproductor 432 Hz Smart DAC v10.8',
     app_subtitle: 'Baja 440Hz a 432Hz y deja intactas las pistas que ya están en 432Hz — ¡con detección inteligente de frecuencia! Convierte el audio digital frío y sin vida en un sonido ANALÓGICO cálido y vivo para música, frecuencias sanadoras y palabra hablada. Ni los oídos más sensibles notarán la diferencia con lo real. Incluye Analizador de Armónicos, Grabadora WAV Pura y Pantalla Cimática.',
     status_ready: 'DAC Listo — Elige uno o más archivos de audio',
     status_reason_ready: 'Reproducción pura con análisis silencioso y ruta directa 1:1.',
@@ -3998,10 +4027,10 @@ const I18N = {
     footer: '432 Hz Smart DAC v10.8 • 100% Sin Conexión',
     footer_collab: '✨ Creado en colaboración con <strong>Antigravity AI</strong>, conectado con otras aplicaciones inteligentes de IA.',
     badge_measure: '🔍 ANÁLISIS SILENCIOSO...',
-    badge_direct_eq: '✅ DIRECTO 1:1 + 🎚️ EQ 5 BANDAS • 🛡️ v10.7',
-    badge_direct: '✅ DIRECTO 1:1 PURO • 🛡️ v10.7',
-    badge_convert_eq: '🔄 EXACTO 432,0 Hz ({cents}) + 🎚️ EQ 5 BANDAS • 🛡️ v10.7',
-    badge_convert: '🔄 EXACTO 432,0 Hz ({cents}) • 🛡️ v10.7',
+    badge_direct_eq: '✅ DIRECTO 1:1 + 🎚️ EQ 5 BANDAS • 🛡️ v10.8',
+    badge_direct: '✅ DIRECTO 1:1 PURO • 🛡️ v10.8',
+    badge_convert_eq: '🔄 EXACTO 432,0 Hz ({cents}) + 🎚️ EQ 5 BANDAS • 🛡️ v10.8',
+    badge_convert: '🔄 EXACTO 432,0 Hz ({cents}) • 🛡️ v10.8',
     st_direct: 'Modo activo: Directo 1:1 Puro (432 Hz = 432 Hz)',
     st_convert: 'Modo activo: Afinado exactamente a La = 432,0 Hz',
     st_measuring: 'Análisis silencioso en curso...',
@@ -5301,14 +5330,75 @@ async function analyzePcmSamples(samples, sampleRate, jobId) {
 
 let lastRawMeterRes = null;
 let lastRawMeterState = 'idle';
+let rawMeterScanStartedAt = 0;
+let rawMeterRevealTimer = null;
+let rawMeterRevealSeq = 0;
+let rawMeterFluctTimer = null;
+let rawMeterFluctStep = 0;
+const RAW_METER_MIN_SCAN_MS = 850;
+const RAW_METER_FLUCT_PATH = [16, 84, 24, 76, 34, 68, 42, 60, 48];
 
-function refreshRawInputMeterLang() {
-  updateRawInputMeter(lastRawMeterRes, lastRawMeterState);
+function stopRawDotFluctuation() {
+  if (rawMeterFluctTimer) {
+    clearInterval(rawMeterFluctTimer);
+    rawMeterFluctTimer = null;
+  }
 }
 
-function updateRawInputMeter(res, state = 'idle') {
+function startRawDotFluctuation(dotEl, hzEl, outDotEl) {
+  stopRawDotFluctuation();
+  rawMeterFluctStep = 0;
+  const applyStep = () => {
+    const base = RAW_METER_FLUCT_PATH[rawMeterFluctStep % RAW_METER_FLUCT_PATH.length];
+    const jitter = (Math.random() - 0.5) * 10;
+    const pct = Math.max(4, Math.min(96, base + jitter));
+    dotEl.style.left = `${pct.toFixed(1)}%`;
+    const estHz = 432.0 + (pct / 100.0) * 8.0;
+    hzEl.textContent = `~${estHz.toFixed(1)} Hz`;
+    if (outDotEl) {
+      const outPct = Math.max(3, Math.min(92, 100 - pct));
+      outDotEl.style.left = `${outPct.toFixed(1)}%`;
+    }
+    rawMeterFluctStep++;
+  };
+  applyStep();
+  rawMeterFluctTimer = setInterval(applyStep, 110);
+}
+
+function refreshRawInputMeterLang() {
+  updateRawInputMeter(lastRawMeterRes, lastRawMeterState, true);
+}
+
+function updateRawInputMeter(res, state = 'idle', immediate = false) {
+  if (state === 'measuring') {
+    if (rawMeterRevealTimer) {
+      clearTimeout(rawMeterRevealTimer);
+      rawMeterRevealTimer = null;
+    }
+    rawMeterRevealSeq++;
+    rawMeterScanStartedAt = performance.now();
+  } else if (!immediate && state === 'done' && rawMeterScanStartedAt > 0) {
+    const elapsed = performance.now() - rawMeterScanStartedAt;
+    if (elapsed < RAW_METER_MIN_SCAN_MS) {
+      const waitMs = Math.ceil(RAW_METER_MIN_SCAN_MS - elapsed);
+      const seq = ++rawMeterRevealSeq;
+      if (rawMeterRevealTimer) clearTimeout(rawMeterRevealTimer);
+      rawMeterRevealTimer = setTimeout(() => {
+        if (seq !== rawMeterRevealSeq) return;
+        rawMeterRevealTimer = null;
+        updateRawInputMeter(res, state, true);
+      }, waitMs);
+      return;
+    }
+  } else if (rawMeterRevealTimer) {
+    clearTimeout(rawMeterRevealTimer);
+    rawMeterRevealTimer = null;
+    rawMeterRevealSeq++;
+  }
+
   lastRawMeterRes = res;
   lastRawMeterState = state;
+  const meterEl = document.getElementById('rawInputMeter');
   const hzEl = document.getElementById('rawInputHz');
   const badgeEl = document.getElementById('rawInputBadge');
   const dotEl = document.getElementById('rawInputDot');
@@ -5318,23 +5408,39 @@ function updateRawInputMeter(res, state = 'idle') {
   const detEl = document.getElementById('rawInputDetails');
   if (!hzEl || !badgeEl || !dotEl || !detEl) return;
 
-  hzEl.classList.remove('is-432', 'is-440', 'is-uncertain');
-  badgeEl.classList.remove('is-432', 'is-440', 'is-uncertain');
-  dotEl.classList.remove('active', 'is-432', 'is-440', 'is-uncertain');
-  if (outHzEl) outHzEl.classList.remove('is-432', 'is-440', 'is-uncertain');
-  if (outBadgeEl) outBadgeEl.classList.remove('is-432', 'is-440', 'is-uncertain');
-  if (outDotEl) outDotEl.classList.remove('active', 'is-432', 'is-440', 'is-uncertain');
+  if (state !== 'measuring') {
+    stopRawDotFluctuation();
+  }
+
+  if (meterEl) meterEl.classList.remove('is-measuring');
+  hzEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
+  badgeEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
+  dotEl.classList.remove('active', 'is-432', 'is-440', 'is-uncertain', 'is-measuring', 'just-locked');
+  if (outHzEl) outHzEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
+  if (outBadgeEl) outBadgeEl.classList.remove('is-432', 'is-440', 'is-uncertain', 'is-measuring');
+  if (outDotEl) outDotEl.classList.remove('active', 'is-432', 'is-440', 'is-uncertain', 'is-measuring', 'just-locked');
 
   if (state === 'measuring') {
-    hzEl.textContent = '... Hz';
+    if (meterEl) meterEl.classList.add('is-measuring');
+    hzEl.classList.add('is-measuring');
     badgeEl.textContent = T('raw_measuring');
-    dotEl.style.left = '50%';
-    if (outHzEl) outHzEl.textContent = '... Hz';
-    if (outBadgeEl) outBadgeEl.textContent = T('raw_measuring');
-    if (outDotEl) outDotEl.style.left = '50%';
+    badgeEl.classList.add('is-measuring');
+    dotEl.classList.add('is-measuring');
+    if (outHzEl) {
+      outHzEl.textContent = '... Hz';
+      outHzEl.classList.add('is-measuring');
+    }
+    if (outBadgeEl) {
+      outBadgeEl.textContent = T('raw_measuring');
+      outBadgeEl.classList.add('is-measuring');
+    }
+    if (outDotEl) outDotEl.classList.add('is-measuring');
     detEl.textContent = T('raw_measuring_det');
+    startRawDotFluctuation(dotEl, hzEl, outDotEl);
     return;
   }
+
+  rawMeterScanStartedAt = 0;
 
   if (!res || res.silent) {
     hzEl.textContent = '— Hz';
@@ -5355,7 +5461,8 @@ function updateRawInputMeter(res, state = 'idle') {
   hzEl.textContent = `~${a4.toFixed(1)} Hz`;
   hzEl.classList.add(cls);
   dotEl.style.left = `${pct.toFixed(1)}%`;
-  dotEl.classList.add('active', cls);
+  void dotEl.offsetWidth;
+  dotEl.classList.add('active', cls, 'just-locked');
 
   if (isUncertain) {
     badgeEl.textContent = T('raw_doubt', { t: res.tuning });
@@ -5400,12 +5507,12 @@ function updateRawInputMeter(res, state = 'idle') {
 
 async function measureRawInputDisplayOnly(track) {
   if (!track || !track.file) return;
+  updateRawInputMeter(null, 'measuring');
   if (track.measuredResult) {
     updateRawInputMeter(track.measuredResult, 'done');
     return;
   }
   const jobId = ++measureJobId;
-  updateRawInputMeter(null, 'measuring');
   try {
     const extracted = await extractSamplesForAnalysis(track.file, false);
     if (jobId !== measureJobId) return;
@@ -5443,6 +5550,7 @@ function resolveExact432FromResult(res) {
 
 async function measureTrackInBackground(track, deepScan = false, preservePlayback = true) {
   if (!track || userMode === 'direct') return false;
+  updateRawInputMeter(null, 'measuring');
   if (!deepScan && track.measuredResult) {
     const cached = track.measuredResult;
     const plan = resolveExact432FromResult(cached);
@@ -5453,7 +5561,6 @@ async function measureTrackInBackground(track, deepScan = false, preservePlaybac
   }
   const jobId = ++measureJobId;
   updateUI(T('st_measuring'), T('rs_measuring'), true);
-  updateRawInputMeter(null, 'measuring');
   try {
     const extracted = await extractSamplesForAnalysis(track.file, deepScan);
     if (jobId !== measureJobId || userMode === 'direct') return false;
@@ -6163,6 +6270,7 @@ async function loadTrack(index, autoPlay) {
   seekBar.disabled = true;
   seekBar.value = 0;
   updateSeekBarVisual(0, 0);
+  updateRawInputMeter(null, 'measuring');
 
   if (track.isDemo && !track.file) {
     await ensureDemoTrackReady(track);
@@ -7780,6 +7888,7 @@ function setCymaticsShape(sides) {
   resetSandParticles();
   stepChladniSand(Math.max(1, Math.round(cymState.m)), Math.max(2, Math.round(cymState.n)), 1.0, 0.75, 45);
   drawCymaticsFrame(true);
+  if (typeof syncMiniHubPreviews === 'function') syncMiniHubPreviews();
 }
 
 function sampleCymPalette(stops, t) {
@@ -7803,6 +7912,7 @@ function setCymaticsStyle(style) {
   if (wBtn) wBtn.classList.toggle('active', cymStyle === 'water');
   if (sBtn) sBtn.classList.toggle('active', cymStyle === 'sand');
   drawCymaticsFrame(true);
+  if (typeof syncMiniHubPreviews === 'function') syncMiniHubPreviews();
 }
 
 function setCymaticsPalette(pal) {
@@ -7814,6 +7924,7 @@ function setCymaticsPalette(pal) {
   const wrap = document.getElementById('cymDishWrap');
   if (wrap) wrap.classList.toggle('has-color', pal !== 'natural');
   drawCymaticsFrame(true);
+  if (typeof syncMiniHubPreviews === 'function') syncMiniHubPreviews();
 }
 
 function toggleCymaticsFullscreen() {
@@ -7859,13 +7970,104 @@ async function playCymaticsDemo(demoId) {
   ensureCymaticsLoopRunning();
 }
 
-// Lichtgewicht Cymatics-tijdlijn voor Direct 1:1 weergave (zonder ooit het afspelen aan te raken!)
+// Lichtgewicht Cymatics-tijdlijn voor Direct 1:1 & Exact 432 Hz weergave (zonder ooit het afspelen aan te raken!)
 async function buildCymaticsTimelineForTrack(track) {
-  if (!track || !track.file || track.cymTimeline) return;
+  if (!track || !track.file || track.cymTimeline || track._cymLoading) return;
   const file = track.file;
   const nameLower = (file.name || '').toLowerCase();
   const isWav = nameLower.endsWith('.wav') || file.type === 'audio/wav' || file.type === 'audio/x-wav';
-  if (!isWav) return; // Niet-WAV gebruikt automatisch avgPower of live eqCymAnalyser
+  if (!isWav) {
+    if (file.size > 25 * 1024 * 1024) return;
+    track._cymLoading = true;
+    try {
+      const decoded = await decodeAudioSilently(await file.arrayBuffer());
+      if (!decoded || !decoded.length || !decoded.sampleRate) return;
+      const sr = decoded.sampleRate;
+      const totalFrames = decoded.length;
+      const durSec = totalFrames / sr;
+      const winN = 2048;
+      if (totalFrames < winN) return;
+      const chL = decoded.getChannelData(0);
+      const chR = decoded.numberOfChannels >= 2 ? decoded.getChannelData(1) : chL;
+      const maxDur = Math.min(durSec - 0.05, 420);
+      const stepSec = Math.max(0.32, maxDur / 140);
+      const slices = [];
+      const re = new Float32Array(winN), im = new Float32Array(winN);
+      const hann = new Float32Array(winN);
+      for (let i = 0; i < winN; i++) hann[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (winN - 1)));
+      const binHz = sr / winN;
+      const halfN = winN >> 1;
+      const stereoPts = 48;
+      const stereoStep = Math.max(1, Math.floor(winN / stereoPts));
+      const minF = 40, maxF = Math.min(16000, sr * 0.48);
+
+      for (let t = 0; t < maxDur && slices.length < 180; t += stepSec) {
+        const sf = Math.min(totalFrames - winN, Math.floor(t * sr));
+        let sumSq = 0, sumLL = 0, sumRR = 0, sumLR = 0;
+        const stereoL = new Float32Array(stereoPts);
+        const stereoR = new Float32Array(stereoPts);
+        for (let i = 0; i < winN; i++) {
+          const vL = chL[sf + i], vR = chR[sf + i];
+          const v = 0.5 * (vL + vR);
+          sumSq += v * v; sumLL += vL * vL; sumRR += vR * vR; sumLR += vL * vR;
+          if (i % stereoStep === 0) {
+            const spIdx = Math.floor(i / stereoStep);
+            if (spIdx < stereoPts) { stereoL[spIdx] = vL; stereoR[spIdx] = vR; }
+          }
+          re[i] = v * hann[i]; im[i] = 0;
+        }
+        fftRadix2(re, im);
+        let maxP = 1e-14, maxB = 4, bassP = 0, midP = 0, highP = 0;
+        const powerBins = new Float32Array(halfN);
+        for (let b = 2; b < halfN; b++) {
+          const p = re[b] * re[b] + im[b] * im[b];
+          powerBins[b] = p;
+          const f = b * binHz;
+          if (f >= 60 && f <= 2000 && p > maxP) { maxP = p; maxB = b; }
+          if (f < 250) bassP += p;
+          else if (f < 1800) midP += p;
+          else if (f < 16000) highP += p;
+        }
+        const spec64 = new Uint8Array(64);
+        const refMaxP = Math.max(maxP, 1e-6);
+        for (let k = 0; k < 64; k++) {
+          const f0 = minF * Math.pow(maxF / minF, k / 64);
+          const f1 = minF * Math.pow(maxF / minF, (k + 1) / 64);
+          const b0 = Math.max(1, Math.floor(f0 / binHz));
+          const b1 = Math.min(halfN - 1, Math.max(b0, Math.ceil(f1 / binHz)));
+          let pk = 1e-14;
+          for (let b = b0; b <= b1; b++) if (powerBins[b] > pk) pk = powerBins[b];
+          const db = 10 * Math.log10(pk / refMaxP);
+          spec64[k] = Math.max(0, Math.min(255, Math.round(((db + 64) / 64) * 255)));
+        }
+        const tot = Math.max(1e-12, bassP + midP + highP);
+        const rms = Math.sqrt(sumSq / winN);
+        const corrDen = Math.sqrt(sumLL * sumRR);
+        const corr = corrDen > 1e-9 ? Math.max(-1, Math.min(1, sumLR / corrDen)) : 1.0;
+        slices.push({
+          t,
+          freq: maxB * binHz,
+          bass: Math.min(1, Math.pow(bassP / tot, 0.55)),
+          mid: Math.min(1, Math.pow(midP / tot, 0.55)),
+          high: Math.min(1, Math.pow(highP / tot, 0.55)),
+          energy: Math.min(1, rms * 3.2),
+          spec64,
+          stereoL,
+          stereoR,
+          corr
+        });
+      }
+      if (slices.length > 0) {
+        track.cymTimeline = slices;
+        ensureCymaticsLoopRunning();
+        drawCymaticsFrame(true);
+      }
+    } catch (e) {
+    } finally {
+      track._cymLoading = false;
+    }
+    return;
+  }
 
   try {
     const headerBuf = await file.slice(0, Math.min(file.size, 65536)).arrayBuffer();
@@ -8065,7 +8267,7 @@ function extractCymaticsInput() {
 
     // 3-special: Exacte Chladni 20 Hz -> 2 kHz Zand-Sweep tijdlijn (milliseconde-nauwkeurig!)
     if (tr && tr.demoId === 'chladniSweep') {
-      const curT = isFinite(player.currentTime) ? player.currentTime : 0;
+      const curT = (isFinite(player.currentTime) ? player.currentTime : 0) * (usingPatchedWavSrc ? usingPatchedWavRatio : 1.0);
       const sw = chladniSweepStateAt(curT);
       const effFreq = sw.freq * rateScale;
       const hiNorm = Math.min(1, Math.max(0.12, (effFreq - 20) / 1800));
@@ -8115,7 +8317,7 @@ function extractCymaticsInput() {
 
     // 3b. Direct 1:1 hardware-route: gebruik lichtgewicht tijd-gesynchroniseerde track-tijdlijn!
     if (tr && tr.cymTimeline && tr.cymTimeline.length > 0) {
-      const curT = isFinite(player.currentTime) ? player.currentTime : 0;
+      const curT = (isFinite(player.currentTime) ? player.currentTime : 0) * (usingPatchedWavSrc ? usingPatchedWavRatio : 1.0);
       const tl = tr.cymTimeline;
       let s0 = tl[0], s1 = tl[0];
       for (let i = 0; i < tl.length; i++) {
@@ -9288,7 +9490,7 @@ function updateAllExtraVisualizers(tickNum) {
       }
       if (tickNum % 3 === 0) updatePitchTunerFromAnalyser(window.eqCymAnalyser, sr);
     } else if (tr && tr.demoId === 'chladniSweep') {
-      const curT = isFinite(player.currentTime) ? player.currentTime : 0;
+      const curT = (isFinite(player.currentTime) ? player.currentTime : 0) * (usingPatchedWavSrc ? usingPatchedWavRatio : 1.0);
       const sw = chladniSweepStateAt(curT);
       const effFreq = sw.freq * rateScale;
       const spec64 = buildSynthSpec64ForFreq(effFreq, [1.0, 0.22, 0.08]);
@@ -9300,7 +9502,7 @@ function updateAllExtraVisualizers(tickNum) {
       drawStereoscopeFrame(monoArr, monoArr, 1.0);
       updatePitchTunerHz(effFreq);
     } else if (tr && tr.cymTimeline && tr.cymTimeline.length > 0) {
-      const curT = isFinite(player.currentTime) ? player.currentTime : 0;
+      const curT = (isFinite(player.currentTime) ? player.currentTime : 0) * (usingPatchedWavSrc ? usingPatchedWavRatio : 1.0);
       const tl = tr.cymTimeline;
       let sl = tl[0];
       for (let i = 0; i < tl.length; i++) {

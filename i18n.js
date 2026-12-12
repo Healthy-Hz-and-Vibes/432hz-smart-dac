@@ -67,7 +67,7 @@
 
       dl_heading: '⬇️ Kies jouw gewenste vorm (2 opties)',
       dl_sub:
-        'Beide opties bevatten exact dezelfde v10.7 geluidskwaliteit — inclusief stille meting, Meerkleurig Cymatics-scherm, Boventonen-schermpje (20 Hz–22+ kHz), Zuivere WAV-Recorder, 8 testtracks, eigen afspeellijsten, 5-bands Equalizer en 5 talen.',
+        'Beide opties bevatten exact dezelfde v10.8 geluidskwaliteit — inclusief stille meting, Meerkleurig Cymatics-scherm, Boventonen-schermpje (20 Hz–22+ kHz), Zuivere WAV-Recorder, 8 testtracks, eigen afspeellijsten, 5-bands Equalizer en 5 talen.',
 
       card1_tag: 'Aanbevolen • Android, iPhone & iPad',
       card1_title: '1. Direct als App installeren (Web-App)',
@@ -76,12 +76,12 @@
       card1_li1: 'Android (Firefox / Chrome): tik op ⋮ → App installeren',
       card1_li2: 'iPhone / iPad (Safari): tik op Delen → Zet op beginscherm',
       card1_li3: 'Slaat eigen afspeellijsten betrouwbaar op, Cymatics, WAV-recorder & 100% offline',
-      card1_btn: '🚀 Open & Installeer App (v10.7)',
+      card1_btn: '🚀 Open & Installeer App (v10.8)',
 
       card2_tag: 'Computer & Delen • Windows, Mac & Linux',
       card2_title: '2. Los Offline Bestand (.html)',
       card2_desc:
-        'De volledige v10.7 speler + Meerkleurig Cymatics-scherm + Boventonen-schermpje + Zuivere WAV-Recorder in één klein bestandje (~262 KB) met 100% ongewijzigde geluidskwaliteit. Ideaal voor computer of om door te sturen.',
+        'De volledige v10.8 speler + Meerkleurig Cymatics-scherm + Boventonen-schermpje + Zuivere WAV-Recorder in één klein bestandje (~389 KB) met 100% ongewijzigde geluidskwaliteit. Ideaal voor computer of om door te sturen.',
       card2_li1: 'Windows, Mac & Linux: gewoon dubbelklikken — opent direct in je browser',
       card2_li2: '100% zelfstandig — geen internet, geen uitpakken en geen installatie nodig',
       card2_li3: 'Volledige geluidskwaliteit, 8 testtracks (incl. 3 Cymatics), 5-bands EQ & 5 talen',
@@ -283,7 +283,7 @@
 
       dl_heading: '⬇️ Choose your preferred format (2 options)',
       dl_sub:
-        'Both options deliver the exact same v10.7 audio quality — with silent analysis, Multi-Color Cymatics Screen, Harmonics Analyzer (20 Hz–22+ kHz), Pure WAV Recorder, 8 test tracks, custom playlists, 5-band EQ, and 5 languages.',
+        'Both options deliver the exact same v10.8 audio quality — with silent analysis, Multi-Color Cymatics Screen, Harmonics Analyzer (20 Hz–22+ kHz), Pure WAV Recorder, 8 test tracks, custom playlists, 5-band EQ, and 5 languages.',
 
       card1_tag: 'Recommended • Android, iPhone & iPad',
       card1_title: '1. Install directly as an App (Web App)',
@@ -292,12 +292,12 @@
       card1_li1: 'Android (Firefox / Chrome): tap ⋮ → Install App / Add to Home Screen',
       card1_li2: 'iPhone / iPad (Safari): tap Share → Add to Home Screen',
       card1_li3: 'Reliably saves playlists, Multi-Color Cymatics, Pure WAV Recorder & 100% offline',
-      card1_btn: '🚀 Open & Install App (v10.7)',
+      card1_btn: '🚀 Open & Install App (v10.8)',
 
       card2_tag: 'Desktop & Sharing • Windows, Mac & Linux',
       card2_title: '2. Single Offline File (.html)',
       card2_desc:
-        'The complete v10.7 player + Multi-Color Cymatics + Harmonics Analyzer + Pure WAV Recorder inside one tiny self-contained file (~262 KB) with 100% full audio quality. Ideal for computers or sharing.',
+        'The complete v10.8 player + Multi-Color Cymatics + Harmonics Analyzer + Pure WAV Recorder inside one tiny self-contained file (~389 KB) with 100% full audio quality. Ideal for computers or sharing.',
       card2_li1: 'Windows, Mac & Linux: simply double-click — opens right in your browser',
       card2_li2: '100% standalone — no internet, no unzipping, and no installation needed',
       card2_li3: 'Full sound quality, 8 test tracks (incl. 3 Cymatics), 5-band EQ & 5 languages',
@@ -498,7 +498,7 @@
 
       dl_heading: '⬇️ Wähle dein gewünschtes Format (2 Optionen)',
       dl_sub:
-        'Beide Optionen bieten exakt dieselbe v10.7 Klangqualität — mit stiller Messung, mehrfarbigem Cymatics-Bildschirm, Oberton-Anzeige (20 Hz–22+ kHz), reinem WAV-Recorder, 8 Testtracks, Playlists, 5-Band EQ und 5 Sprachen.',
+        'Beide Optionen bieten exakt dieselbe v10.8 Klangqualität — mit stiller Messung, mehrfarbigem Cymatics-Bildschirm, Oberton-Anzeige (20 Hz–22+ kHz), reinem WAV-Recorder, 8 Testtracks, Playlists, 5-Band EQ und 5 Sprachen.',
 
       card1_tag: 'Empfohlen • Android, iPhone & iPad',
       card1_title: '1. Direkt als App installieren (Web-App)',
@@ -506,11 +506,11 @@
       card1_li1: 'Android (Firefox / Chrome): tippe auf ⋮ → App installieren',
       card1_li2: 'iPhone / iPad (Safari): tippe auf Teilen → Zum Home-Bildschirm',
       card1_li3: 'Speichert Playlists zuverlässig, Cymatics, WAV-Recorder & 100% offline',
-      card1_btn: '🚀 App öffnen & installieren (v10.7)',
+      card1_btn: '🚀 App öffnen & installieren (v10.8)',
 
       card2_tag: 'Computer & Teilen • Windows, Mac & Linux',
       card2_title: '2. Einzelne Offline-Datei (.html)',
-      card2_desc: 'Der komplette v10.7 Player + mehrfarbiges Cymatics + Oberton-Anzeige + WAV-Recorder in einer einzigen kleinen Datei (~262 KB) mit 100% voller Klangqualität. Ideal für Computer oder zum Weitergeben.',
+      card2_desc: 'Der komplette v10.8 Player + mehrfarbiges Cymatics + Oberton-Anzeige + WAV-Recorder in einer einzigen kleinen Datei (~389 KB) mit 100% voller Klangqualität. Ideal für Computer oder zum Weitergeben.',
       card2_li1: 'Windows, Mac & Linux: einfach doppelklicken — öffnet direkt im Browser',
       card2_li2: '100% eigenständig — kein Internet, kein Entpacken und keine Installation nötig',
       card2_li3: 'Volle Klangqualität, 8 Testtracks (inkl. 3 Cymatics), 5-Band EQ & 5 Sprachen',
@@ -688,7 +688,7 @@
       teaser_btn: 'Voir le guide + l’image d’exemple →',
 
       dl_heading: '⬇️ Choisissez votre format (2 options)',
-      dl_sub: 'Les deux options offrent exactement la même qualité audio v10.7 : analyse silencieuse, Écran Cymatique multicolore, Harmoniques (20 Hz–22+ kHz), Enregistreur WAV pur, 8 pistes de test, listes, EQ 5 bandes et 5 langues.',
+      dl_sub: 'Les deux options offrent exactement la même qualité audio v10.8 : analyse silencieuse, Écran Cymatique multicolore, Harmoniques (20 Hz–22+ kHz), Enregistreur WAV pur, 8 pistes de test, listes, EQ 5 bandes et 5 langues.',
 
       card1_tag: 'Recommandé • Android, iPhone & iPad',
       card1_title: '1. Installer directement en tant qu’App (Web-App)',
@@ -696,11 +696,11 @@
       card1_li1: 'Android (Firefox / Chrome) : appuyez sur ⋮ → Installer l’application',
       card1_li2: 'iPhone / iPad (Safari) : appuyez sur Partager → Sur l’écran d’accueil',
       card1_li3: 'Sauvegarde fiable des listes, Cymatique multicolore, WAV pur & 100% hors-ligne',
-      card1_btn: '🚀 Ouvrir & Installer l’App (v10.7)',
+      card1_btn: '🚀 Ouvrir & Installer l’App (v10.8)',
 
       card2_tag: 'Ordinateur & Partage • Windows, Mac & Linux',
       card2_title: '2. Fichier Unique Hors-ligne (.html)',
-      card2_desc: 'Tout le lecteur v10.7 + Cymatique multicolore + Harmoniques + Enregistreur WAV pur dans un seul petit fichier autonome (~262 Ko) avec 100% de la qualité audio. Idéal sur ordinateur ou à partager.',
+      card2_desc: 'Tout le lecteur v10.8 + Cymatique multicolore + Harmoniques + Enregistreur WAV pur dans un seul petit fichier autonome (~389 Ko) avec 100% de la qualité audio. Idéal sur ordinateur ou à partager.',
       card2_li1: 'Windows, Mac & Linux : double-cliquez simplement — s’ouvre dans votre navigateur',
       card2_li2: '100% autonome — sans internet, sans décompression ni installation',
       card2_li3: 'Qualité sonore intégrale, 8 pistes de test (dont 3 Cymatiques), EQ 5 bandes & 5 langues',
@@ -878,7 +878,7 @@
       teaser_btn: 'Ver guía + imagen de ejemplo →',
 
       dl_heading: '⬇️ Elige tu formato preferido (2 opciones)',
-      dl_sub: 'Ambas opciones ofrecen exactamente la misma calidad de sonido v10.7: análisis silencioso, Pantalla Cimática multicolor, Visor de Armónicos (20 Hz–22+ kHz), Grabadora WAV pura, 8 pistas de prueba, listas, EQ 5 bandas y 5 idiomas.',
+      dl_sub: 'Ambas opciones ofrecen exactamente la misma calidad de sonido v10.8: análisis silencioso, Pantalla Cimática multicolor, Visor de Armónicos (20 Hz–22+ kHz), Grabadora WAV pura, 8 pistas de prueba, listas, EQ 5 bandas y 5 idiomas.',
 
       card1_tag: 'Recomendado • Android, iPhone y iPad',
       card1_title: '1. Instalar directamente como App (Web-App)',
@@ -886,11 +886,11 @@
       card1_li1: 'Android (Firefox / Chrome): toca ⋮ → Instalar aplicación',
       card1_li2: 'iPhone / iPad (Safari): toca Compartir → Añadir a pantalla de inicio',
       card1_li3: 'Guarda listas de forma fiable, Cimática multicolor, WAV pura y 100% sin conexión',
-      card1_btn: '🚀 Abrir e Instalar App (v10.7)',
+      card1_btn: '🚀 Abrir e Instalar App (v10.8)',
 
       card2_tag: 'Ordenador y Compartir • Windows, Mac y Linux',
       card2_title: '2. Archivo Único Sin Conexión (.html)',
-      card2_desc: 'El reproductor v10.7 completo + Cimática multicolor + Armónicos + Grabadora WAV pura en un solo archivo ligero (~262 KB) con 100% de calidad de sonido. Ideal para ordenador o para compartir.',
+      card2_desc: 'El reproductor v10.8 completo + Cimática multicolor + Armónicos + Grabadora WAV pura en un solo archivo ligero (~389 KB) con 100% de calidad de sonido. Ideal para ordenador o para compartir.',
       card2_li1: 'Windows, Mac y Linux: haz doble clic — se abre al instante en tu navegador',
       card2_li2: '100% independiente — sin internet, sin descomprimir ni instalar nada',
       card2_li3: 'Máxima calidad de sonido, 8 pistas de prueba (3 Cimáticas), EQ 5 bandas y 5 idiomas',
